@@ -64,6 +64,9 @@ vcgencmd measure_temp
 
 Servo rail must come from the buck converter, never the Pi 5 V pin.
 
+To turn hard brownouts into clean shutdowns (SD card safe), install the
+undervoltage watchdog: `sudo cp tools/undervoltage-watchdog.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now undervoltage-watchdog`. It polls `vcgencmd get_throttled` and does a graceful `systemctl poweroff` after ~6 s of sustained undervoltage (`tools/undervoltage_watchdog.py`, log: `/var/log/undervoltage-watchdog.log`).
+
 ## The deferred reply never arrives
 
 After a tool call (web search, camera, script) TARS says a holding line but the final answer never comes:

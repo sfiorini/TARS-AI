@@ -1,0 +1,14 @@
+[Unit]
+Description=TARS-AI undervoltage watchdog (graceful poweroff on sustained 5V sag)
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/stefano/TARS-AI/tools/undervoltage_watchdog.py
+Restart=always
+RestartSec=5
+# Environment=UV_WATCHDOG_INTERVAL=2
+# Environment=UV_WATCHDOG_SUSTAINED=3
+
+[Install]
+WantedBy=multi-user.target
