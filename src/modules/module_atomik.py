@@ -1083,7 +1083,16 @@ class WakeWordSystem:
             self._last_exit = "vad"
             return False, 0.0
 
-        current_mfcc = self.mfcc_extractor.extract_mfcc(audio_window)
+        # Compare like with like: templates are MFCC of the VAD-trimmed
+        # utterance (_record_template), so trim the trailing window the same
+        # way before extracting features. A raw noise-padded window
+        # CMVN-normalizes over the noise frames and cosine-scores ~0 against
+        # the speech-only templates — detection could never cross threshold.
+        speech = self.vad.trim_silence(audio_window)
+        if len(speech) < int(self.sample_rate * 0.3):
+            self._last_exit = "vad"
+            return False, 0.0
+        current_mfcc = self.mfcc_extractor.extract_mfcc(speech)
         if current_mfcc is None:
             self._last_exit = "feature"
             return False, 0.0
