@@ -427,7 +427,13 @@ class SkillManager:
                             f"requires {meta['required_params']}")
                         return ToolResult(content="", is_error=False)
                     result = self.execute(n, params, dict(ctx.__dict__))
-                    return ToolResult(content=result or "")
+                    if isinstance(result, ToolResult):
+                        return result
+                    tool_result = ToolResult(content=result or "")
+                    if getattr(result, "deterministic_speech", False):
+                        tool_result.structured = {
+                            "deterministic_speech": True}
+                    return tool_result
                 return _exec
 
             yield ToolDescriptor(

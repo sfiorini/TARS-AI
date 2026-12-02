@@ -92,6 +92,14 @@ class TestResolveUiConfigValues(unittest.TestCase):
         self.assertIn("user_name", out["CHAR"])
         self.assertIn("thinking_refresh_enabled", out["CHAR"])
 
+    def test_legacy_config_renders_temperature_unit_default(self):
+        with open(_TEMPLATE) as fh:
+            tpl = _parser(fh.read())
+        out = resolve_ui_config_values(
+            _parser("[CHAR]\nuser_name = stefano\n"), tpl,
+            {"CHAR": {"temperature_unit": {}}})
+        self.assertEqual(out["CHAR"]["temperature_unit"], "celsius")
+
 
 class TestTemplateCoversEveryUiField(unittest.TestCase):
     """The fallback is only as good as the template. If a feature adds a

@@ -521,6 +521,8 @@ def load_config():
             "character_name": character_name,
             "character_card_path": config['CHAR']['character_card_path'],
             "location_name": config.get('CHAR', 'location_name', fallback=''),
+            "temperature_unit": config.get(
+                'CHAR', 'temperature_unit', fallback='celsius').strip().lower(),
             "latitude": config.get('CHAR', 'latitude', fallback=''),
             "longitude": config.get('CHAR', 'longitude', fallback=''),
             "user_name": config['CHAR']['user_name'],
@@ -822,6 +824,11 @@ CONFIG_METADATA = {
         },
         'location_name': {
             'description': 'The name of your city/area in plain text. TARS shows this to the AI alongside the coordinates so it has a human-readable name for where you are. Format it like: "City, State/Province, Country". For example: "Los Angeles, California, USA"'
+        },
+        'temperature_unit': {
+            'label': 'Temperature Unit',
+            'options': ['celsius', 'fahrenheit'],
+            'description': 'Unit TARS speaks for weather temperatures. Celsius is the default and keeps existing installs unchanged; choose Fahrenheit for US-style temperatures. The spoken answer always names the unit (for example, "68 degrees Fahrenheit"). This does not affect the dashboard screensaver, which has its own [Weather] temp_unit in dashboard.ini.'
         },
         'latitude': {
             'description': 'Your latitude coordinate (the north/south part of your GPS location). TARS uses this to know where you are in the world so it can answer questions about your local weather, time zone, nearby places, etc. You can find your coordinates by searching "my coordinates" on Google. For example, New York City is about 40.7128. Just put the number here, no letters or symbols.'

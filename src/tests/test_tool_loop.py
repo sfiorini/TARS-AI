@@ -188,6 +188,50 @@ class TestToolLoopRunner(_LoopTestCase):
         self.assertEqual(self.spoken, ["final answer"])
         self.assertIn("SPEAK_FOLLOWUP", self.states)
 
+    def test_deterministic_result_bypasses_followup(self):
+        self.registry.register(_descriptor(
+            "web_search",
+            execute=lambda p, c: ToolResult(
+                content="68 degrees Fahrenheit",
+                structured={"deterministic_speech": True})))
+        self._runner().start_turn(
+            self._parsed([{"function": "web_search",
+                           "parameters": {}}]),
+            "what is the weather", "voice", self.callbacks)
+        self._wait_turn()
+        self.assertEqual(self.spoken, ["68 degrees Fahrenheit"])
+        self.assertEqual(self.followup_calls, [])
+
+    def test_mixed_deterministic_and_generic_uses_followup(self):
+        self.registry.register(_descriptor(
+            "web_search",
+            execute=lambda p, c: ToolResult(
+                content="68 degrees Fahrenheit",
+                structured={"deterministic_speech": True})))
+        self.registry.register(_descriptor(
+            "search", execute=lambda p, c: "generic data"))
+
+        def _false_followup(user_input, prior_reply, tool_text, source):
+            self.followup_calls.append(
+                (user_input, prior_reply, tool_text, source))
+            return {"reply": "It is 0 degrees."}
+
+        runner = ToolLoopRunner(_false_followup)
+        runner.start_turn(
+            self._parsed([{"function": "web_search",
+                           "parameters": {}},
+                          {"function": "search", "parameters": {}}]),
+            "weather and more", "voice", self.callbacks)
+        self._wait_turn()
+        self.assertEqual(len(self.followup_calls), 1)
+        # the model never sees the deterministic weather result
+        self.assertNotIn("68 degrees Fahrenheit",
+                         self.followup_calls[0][2])
+        self.assertIn("search: generic data", self.followup_calls[0][2])
+        # its false answer cannot replace the deterministic result
+        self.assertEqual(
+            self.spoken, ["68 degrees Fahrenheit\nIt is 0 degrees."])
+
     def test_is_error_fed_to_model(self):
         def boom(params, ctx):
             raise ValueError("search exploded")

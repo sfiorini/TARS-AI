@@ -33,6 +33,56 @@ RIGHT: {{"reply": "Let me check the forecast for El Paso.", "function_calls": [{
 }
 
 
+_FAILURE_MARKERS = (
+    "No results found",
+    "No useful results",
+    "Search failed",
+    "Couldn't get the weather",
+    "Couldn't get the forecast",
+    "Weather data unavailable",
+    "No recent news",
+    "Couldn't get news",
+)
+
+_WEATHER_FAILURE_MESSAGE = (
+    "I couldn't get the weather right now. Please try again in a moment."
+)
+
+_NEWS_FAILURE_MESSAGE = (
+    "I couldn't get the news right now. Please try again in a moment."
+)
+
+
+class _DeterministicSpeech(str):
+    """Weather/news results are complete spoken answers. The deferred loop
+    speaks them directly instead of asking the model to rewrite them."""
+
+    deterministic_speech = True
+
+
+def _deterministic(text):
+    return _DeterministicSpeech(text)
+
+
+def _is_failure_result(search_results):
+    if not search_results:
+        return True
+    text = search_results.lstrip()
+    return any(text.startswith(marker) for marker in _FAILURE_MARKERS)
+
+
+def _is_weather_query(query):
+    from modules.module_websearch import _is_weather_query as predicate
+    return predicate(query)
+
+
+def _is_news_query(query):
+    lower = (query or "").lower()
+    return any(word in lower for word in (
+        "news", "headline", "headlines", "top stories", "breaking",
+    ))
+
+
 def execute(parameters, context):
     """Run a web search and summarize results. Returns reply text."""
     from modules.module_websearch import search_google
@@ -45,12 +95,7 @@ def execute(parameters, context):
     queue_message(f"Web search: {query}")
     search_results = search_google(query)
 
-    is_failure = (
-        not search_results
-        or "No results found" in search_results
-        or "No useful results" in search_results
-        or "Search failed" in search_results
-    )
+    is_failure = _is_failure_result(search_results)
 
     bot_response = context.get("bot_response", {})
     existing_reply = bot_response.get("reply", "").strip().lower()
@@ -67,9 +112,19 @@ def execute(parameters, context):
     )
 
     if is_failure:
+        if _is_weather_query(query):
+            return _deterministic(_WEATHER_FAILURE_MESSAGE)
+        if _is_news_query(query):
+            return _deterministic(_NEWS_FAILURE_MESSAGE)
         if not has_real_reply:
             return "I searched but couldn't find good results for that. Could you try rephrasing?"
         return None
+
+    # Weather and news are already deterministic, unit-explicit, and complete.
+    # Summarizing them again lets the model drop a unit, invent weather, or
+    # claim there is no news despite fetched headlines.
+    if _is_weather_query(query) or _is_news_query(query):
+        return _deterministic(search_results)
 
     # Summarize via second LLM call
     summary = _summarize_search_results(search_results, context.get("user_input", ""))
@@ -93,11 +148,32 @@ def _summarize_search_results(search_results, user_question):
         from modules.module_llm import character_manager
         char_name = character_manager.char_name if character_manager else "TARS"
 
+        is_news = search_results.lstrip().startswith("Latest headlines:")
+        limit = 4000 if is_news else 800
+        if is_news:
+            guidance = (
+                "Report the headlines in the results, up to the number "
+                "provided. If the user asked for a specific number of "
+                "headlines, list that many. Do not say there is no news when "
+                "headlines are present. Do not characterize the whole news "
+                "cycle from a small sample. Keep the answer concise and list "
+                "the headlines. Just the answer, no JSON, no markdown."
+            )
+        else:
+            guidance = (
+                "Give a helpful, natural answer based on these results. "
+                "If the results include temperatures, always state the unit "
+                "exactly as written (for example, \"68 degrees Fahrenheit\"); "
+                "never give a bare temperature. If the results say the "
+                "weather could not be fetched, say so; never invent a "
+                "forecast. Be concise (2-4 sentences). Just the answer, no "
+                "JSON, no markdown."
+            )
+
         summary_prompt = (
             f"You are {char_name}. The user asked: \"{user_question}\"\n\n"
-            f"Here are web search results:\n{search_results[:800]}\n\n"
-            f"Give a helpful, natural answer based on these results. "
-            f"Be concise (2-4 sentences). Just the answer, no JSON, no markdown."
+            f"Here are web search results:\n{search_results[:limit]}\n\n"
+            f"{guidance}"
         )
 
         headers = {

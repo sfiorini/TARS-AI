@@ -14,6 +14,8 @@ ALL_KEYS = [
     "tool_call_timeout",
     "request_timeout",
     "deferred_loop_enabled",
+    # [CHAR] — spoken weather unit
+    "temperature_unit",
     # [STANDARD_SKILLS] — agent skills (M5)
     "enabled",
     "body_char_limit",

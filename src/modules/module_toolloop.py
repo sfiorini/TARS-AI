@@ -266,7 +266,9 @@ class ToolLoopRunner:
         t0 = time.monotonic()
 
         parts = []
-        speakable_parts = []  # index-aligned with parts (G9)
+        generic_parts = []
+        generic_speakable_parts = []
+        deterministic_parts = []
         pending = initial_calls
         hops_used = 0
         while True:
@@ -286,14 +288,31 @@ class ToolLoopRunner:
                 text = (result.content if not result.is_error
                         else f"ERROR: {result.content}")
                 parts.append(f"{name}: {text}")
-                speakable_parts.append(self._speakable_entry(name, result))
+                structured = getattr(result, "structured", None) or {}
+                if (structured.get("deterministic_speech")
+                        and not result.is_error and text.strip()):
+                    deterministic_parts.append(text)
+                else:
+                    generic_parts.append(f"{name}: {text}")
+                    generic_speakable_parts.append(
+                        self._speakable_entry(name, result))
             if not self._epoch_ok(source, epoch):
                 return self._cancel(callbacks, source)
+            deterministic_text = "\n".join(deterministic_parts)
+            if deterministic_text and not generic_parts:
+                queue_message("TOOLLOOP: deterministic tool result — "
+                              "speaking directly")
+                return self._speak(callbacks, source, epoch,
+                                   deterministic_text)
             if time.monotonic() > deadline:
+                if deterministic_text:
+                    return self._speak_tool_data(
+                        callbacks, source, epoch, generic_parts,
+                        generic_speakable_parts, prefix=deterministic_text)
                 return self._timeout(callbacks, parts)
             callbacks.on_state("FOLLOWUP_LLM")
             hops_used += 1
-            tool_text = "\n".join(parts)[-TOOL_RESULT_CHAR_LIMIT:]
+            tool_text = "\n".join(generic_parts)[-TOOL_RESULT_CHAR_LIMIT:]
             followup = self._safe_followup(
                 user_text, parsed.get("reply", "") or "", tool_text,
                 source)
@@ -304,8 +323,9 @@ class ToolLoopRunner:
                 # speakable (G9), else the timeout fallback
                 queue_message(f"TOOLLOOP: hop {hops_used} follow-up "
                               f"FAILED — speaking fallback")
-                return self._speak_tool_data(callbacks, source, epoch,
-                                              parts, speakable_parts)
+                return self._speak_tool_data(
+                    callbacks, source, epoch, generic_parts,
+                    generic_speakable_parts, prefix=deterministic_text)
             if isinstance(followup, dict):
                 new_calls = self._result_bearing_calls(
                     followup.get("function_calls"))
@@ -324,9 +344,15 @@ class ToolLoopRunner:
                 continue
             if new_calls:
                 # hop limit with still-pending work
+                if deterministic_text:
+                    return self._speak_tool_data(
+                        callbacks, source, epoch, generic_parts,
+                        generic_speakable_parts, prefix=deterministic_text)
                 return self._timeout(callbacks, parts)
             if not str(reply).strip():
                 reply = FALLBACK_LINE
+            if deterministic_text:
+                reply = f"{deterministic_text}\n{reply}"
             queue_message(f"TOOLLOOP: turn done (source={source}, "
                           f"hops={hops_used}, "
                           f"{time.monotonic() - t0:.1f}s)")
@@ -440,14 +466,18 @@ class ToolLoopRunner:
                     and result.content.strip())
 
     @staticmethod
-    def _speak_tool_data(callbacks, source, epoch, parts, speakable_parts):
+    def _speak_tool_data(callbacks, source, epoch, parts, speakable_parts,
+                         prefix=""):
         """G9 rescue: the follow-up LLM call failed but the tool data is
         real — speak the trimmed speakable entries instead of discarding
         them. Nothing speakable -> _timeout (FALLBACK_LINE, today's exact
         behavior). Mirrors _speak's contract (epoch re-check + reply-0
         gate, F2) — _timeout has neither, so the data path must not route
-        through it."""
+        through it. A deterministic prefix is always spoken, even when the
+        generic entries are not speakable."""
         data = _trim_speakable(parts, speakable_parts)
+        if prefix:
+            data = prefix if data is None else f"{prefix}\n{data}"
         if data is None:
             return ToolLoopRunner._timeout(callbacks, parts)
         if _current_epoch(source) != epoch:

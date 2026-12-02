@@ -495,6 +495,13 @@ def followup_completion(user_input, prior_reply, tool_results_text, source="voic
     augmented = (f"{user_input}\n\n[Your previous reply: {prior_reply}]\n"
                  f"[Tool results:\n{tool_results_text}\n]\n"
                  "Produce the final short spoken reply for the user using these results.\n"
+                 "If the results contain temperatures, always state the unit "
+                 "exactly as given (for example, '68 degrees Fahrenheit'); "
+                 "never give a bare number.\n"
+                 "If the results contain news headlines, report them directly; "
+                 "do not say there is no news when headlines are present.\n"
+                 "If the results report that data could not be fetched, say you "
+                 "could not get it; never invent values.\n"
                  "Do not call functions again unless strictly necessary.")
     queue_message(f"DEBUG: follow-up completion (source={source})")
     prompt = build_prompt(augmented, character_manager, memory_manager, CONFIG, debug=False)
@@ -846,8 +853,8 @@ def _sanitize_for_tts(text):
 
     text = re.sub(r'(?<=[a-zA-Z]) - (?=[a-zA-Z])', '... ', text)
 
-    text = text.replace('°C', ' degrees')
-    text = text.replace('°F', ' degrees')
+    text = text.replace('°C', ' degrees Celsius')
+    text = text.replace('°F', ' degrees Fahrenheit')
     text = text.replace('°', ' degrees')
     text = text.replace('km/h', ' kilometers per hour')
     text = re.sub(r'\bmph\b', 'miles per hour', text)

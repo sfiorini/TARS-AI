@@ -16,6 +16,8 @@ user_name = Cooper
 user_details = Species: Human. Gender: Male.
 # Human-readable location name (e.g., "City, State, Country")
 location_name = Cheyenne Mountain, Colorado
+# Temperature unit for spoken weather: celsius or fahrenheit
+temperature_unit = celsius
 # GPS coordinates for location-aware responses
 latitude = 38.7372207
 longitude = -104.8859561
