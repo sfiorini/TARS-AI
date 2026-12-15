@@ -75,9 +75,14 @@ boundary (≤100 ms block quantization).
 broadcast effect → `tars-audio` learns `(arm_id, deadline)` from the
 effect (the state file publishes no arm_id) and resets/feeds the
 spotter **only while armed** (tests assert zero pushes unarmed). Hit →
-`WakeDetected{turn_id=<core's current turn from the state file, else
-last PlayAck/StartCapture turn>, arm_id=<exact arm>}`, then disarm;
-expiry disarms; a new Tap re-arms with a new arm_id. Full sequence
+`WakeDetected{turn_id=<last-known core turn>, arm_id=<exact arm>}`,
+then disarm;
+expiry disarms; a new Tap re-arms with a new arm_id. (Round-1 fix:
+`turn_id` stamps the last-known turn adopted from
+PlayAck/StartCapture effects — the earlier blocking state-file
+read on the capture thread was dropped; the reducer's stale check
+matches armed_until/arm_id only, so the contract is unchanged.)
+Full sequence
 tested through the real reducer:
 `Tap → ATTENDING → ATTENDING_TIMEOUT → IDLE held-armed → “Hey TARS” →
 WakeDetected → ATTENDING(wake) → AudioReady → LISTENING`, and a
@@ -131,9 +136,14 @@ still recorded when it beats the deadline.
 `voiced_ms ≥ 1200` in that turn the controller emits
 `AnchorSet{version, session_id, epoch}` once (positive, process-
 monotonic version; marker only — no embedding exists without a
-speaker model). `AnchorCleared` on `CloseSession`, `RestartAudio`
-(old-epoch provenance, before the bump) and capture fault (before the
-`AudioStall`). Stored anchor clears on close / new session / restart
+speaker model). `AnchorCleared` is emitted only on capture fault, before the
+`AudioStall` (admittable: session/epoch still current; tested
+through the reducer). Round-1 correction: on `CloseSession` /
+`RestartAudio` the audio side now clears its tracking **silently,
+with no event emitted** — the reducer's `_abort` nulls `session_id`
+before those effects round-trip, so an audio-side `AnchorCleared`
+there was always dropped as provenance-None (the reducer clears the
+anchor itself). Stored anchor clears on close / new session / restart
 (producer obligation); GateResult reports the same tracking. Short
 turns and non-CaptureAnchor turns never enrol (tested); versions
 monotonic across turns (tested 1 → 2).
@@ -178,11 +188,17 @@ alias. `$TARS_ENDPOINT_PROVIDER` selects by name; unknown names —
 including the reserved `smart-turn` — are startup refusals in
 `tars-audio.main()` before the sample clock is created (exit 2).
 Smart Turn v3.2 is **not shipped in P4** (S3: 146 ms/check,
-+69 MB, false-holds at +200 ms); the task made it optional-if-cheap,
-and its PCM-segment interface is materially different from the
-per-frame feed, so landing it later is a provider swap behind this
-interface rather than a controller change. (Measured S3 numbers
-stand; no new Smart Turn measurement was taken in P4.)
++69 MB, false-holds at +200 ms); the task made it optional-if-cheap.
+Round-1 correction: `smart-turn` is a **reserved name,
+startup-refused, and not registered — no provider object exists for
+it**. The shipped `EndpointProvider.feed(probability)` protocol is
+a per-frame VAD-probability consumer, whereas Smart Turn v3.2 is a
+PCM-segment classifier (`is_complete(pcm, voiced_ms)`, design §1.4):
+it cannot be registered behind this interface as-is — the protocol
+must be **widened** first. It is not "a provider swap behind this
+interface" (earlier wording here and in the module docstrings,
+corrected). (Measured S3 numbers stand; no new Smart Turn
+measurement was taken in P4.)
 
 ## 8. Enrollment CLI (secondary path, validated on held-out data)
 
@@ -202,6 +218,12 @@ re-enrollment.
 - Live human-voice wake unverified (needs owner present); speaker
   playback through the robot's own speaker is rejected by the spotter
   (0/2, inferred channel mismatch). Injected/bus paths verified.
+  **Deferred (not in P4 round-1 fixups):** live human-voice wake
+  verification — needs the owner at the robot; the orchestrator runs it.
+- **GateResult decoupling from Whisper decode deferred to the CAM++
+  milestone:** GateResult currently always lands past the 1200 ms
+  gate deadline (decode ~1.3 s); acceptable in P4 with the UNKNOWN
+  verdict. Not addressed by the round-1 fixups.
 - Streaming `push()` is ~16× slower than batch `events()` (still
   ≈2.5 % of one core while armed); optimisation deferred.
 - Anchor is a marker (version+provenance), no speaker embedding until
@@ -209,3 +231,51 @@ re-enrollment.
 - Smart Turn provider not implemented (reserved name, startup refusal).
 - `voiced_ms` counts seeded pre-roll frames as part of the capture
   (by design — the seed is part of the utterance buffer).
+
+## 10. Round-1 fixups (post-approval P2/P3 clear) — 2026-12-14
+
+Both P4 reviewers approved `17c7cc5`. Fixup commits on TARS-OS `main`
+(one per fix/bullet), tests first, **not deployed** (the earlier P4
+`~/TARS-OS` sync was a protocol slip; orchestrator re-syncs and
+restarts after this round):
+
+- `f53240e` **Fix 1 [P2]** wake override digest: `OwnerSpotter` now
+  compares the resolved path against the fixed built-in repo path
+  (`builtin_wake_model_path()`), not `default_wake_model_path()`
+  (which already reads `$TARS_WAKE_MODEL`). A re-enrolled override
+  without `$TARS_WAKE_MODEL_SHA256` loads (operator-trusted path,
+  per the module docstring); with the env var set it is checked.
+  Reproduced pre-fix (`sha256 mismatch` on a differently-enrolled
+  artifact); tests cover no-sha / correct-sha / wrong-sha + explicit path.
+- `7218113` **Fix 2 [P2]** missing tests: `main()` endpoint refusal
+  (`smart-turn`/unknown → exit 2, no epoch bump, no shm), `main()`
+  fail-soft wake load (missing/corrupt → wake disabled, capture
+  serves), `_enter_fault_locked` emits `[AnchorCleared, AudioStall]`,
+  and an armed-wake + AnchorSet + GateResult scenario over the real
+  bus transport in `test_audio_bus_integration.py` (SEQPACKET on Pi).
+- `543c328` **Fix 3 [P3]** `RestartAudio` resets `self._wake_detector`.
+- `841626f` **Fix 3** turn stamping choice: dropped
+  `read_state_turn_id` (blocking `state.json` I/O per wake hit);
+  `WakeDetected.turn_id` now stamps the last-known turn from
+  PlayAck/StartCapture. Reducer contract intact (`domain.py` untouched).
+- `c60ee59` **Fix 3** AnchorCleared choice: dead emissions on
+  `CloseSession`/`RestartAudio` dropped (reducer `_abort` nulls the
+  session first; tracking still clears producer-side). Fault-path
+  emission retained and tested admittable through the reducer.
+- `455862d` **Fix 3** wording: Smart Turn protocol-widening +
+  reserved-not-registered (code, deployment doc); deployment title
+  current.
+- `a9f9000` **Fix 3** two-turn same-session anchor continuity test
+  (audio counter 1 → reducer WINDOW_EXPIRED mint 2 → next enrol
+  mints audio v2).
+
+Suites after fixups: laptop **888 passed / 2 skipped** (baseline
+875/2; +13 tests), Pi **890 passed** (baseline 877), mypy strict
+clean (16 files), ruff clean. Bounded runs throughout (`perl alarm`
+locally, `timeout` on the Pi, scratch checkout `~/tars-os-test`).
+
+Deferred, explicitly not in this round: GateResult decoupling from
+Whisper decode (CAM++ milestone; currently always past the 1200 ms
+gate deadline, acceptable with UNKNOWN verdict) and live
+human-voice wake verification (needs the owner at the robot;
+orchestrator runs it).
