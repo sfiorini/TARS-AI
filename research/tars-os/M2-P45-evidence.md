@@ -509,3 +509,17 @@ Recorded per round-1 fix 7, decision only:
   false-accept rate stated against that set. Until then rule (a)
   should be described exactly as above: owner-match acceptance on
   single-owner calibration, not bystander rejection.
+
+### Round-1 verification (final, both platforms)
+
+Fix 7 landed as `4e218a1` (TARS-OS). Full suites after all seven
+fixes (bounded runs; Pi via `timeout`, rsync excluding
+`models/sherpa-onnx-whisper-base.en` and `models/campplus-en`):
+
+- Laptop: **1044 passed / 3 skipped** (baseline 1023/3; +21 tests),
+  exit 0. mypy strict clean (19 files), ruff clean.
+- Pi (SEQPACKET transport, real CAM++ smoke runs): **1047 passed /
+  0 skipped** (baseline 1026; +21), exit 0. mypy strict clean
+  (19 files), ruff clean.
+- Deployed `~/TARS-OS` on the Pi untouched (verified: new code
+  absent there); all Pi runs in `~/tars-os-test`.
