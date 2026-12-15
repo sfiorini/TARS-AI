@@ -2,7 +2,15 @@
 
 Branch `main` @ `943ea49` + P6 commits (TARS-OS): `1ebb18b` pacing/tail
 guard (P6a) · `e2c9366` LLM terminator + error cap (P6b) · `be3f580`
-notify/watchdog + doctor (P6c) · this evidence. **Not deployed** to
+notify/watchdog + doctor (P6c) · this evidence. **Round-1 fixes**
+(`593781f` tail guard on EnterFollowUp · `fb52fd7` non-empty terminator
+reasons · `287bbff` post-EOF abort test · `345b47b` doctor
+ActiveState/UnitFileState · `e8ccce2` pacing writer thread ·
+`bb10b1a` de-flaked bus test + §5.5 baseline): the soak harness and
+the §4/§5/§6 numbers below are corrected per the round-1 reviews;
+the Pi was unreachable during the fix session (ssh timeout from
+laptop and mini), so Pi re-verification and the soak re-run in §6
+remain open items, stated where they bite. **Not deployed** to
 `~/TARS-OS`: live evidence ran the test copy `~/tars-os-test` as
 transient units (below); deployed units/code untouched (verified
 active with NRestarts=0 after the run).
@@ -36,21 +44,30 @@ Fix, both layers:
   audible-end + 0.30 s guard (sink quantum + room decay),
   abandoning silently if the reply is fenced during the wait.
   Backends without a pacing timeline (test fakes) skip the wait.
-- **`AudioController` follow-up tail guard** (`audio.py`): the
-  endpoint detector is not fed for the first 250 ms of pumped
-  audio on FOLLOW_UP captures only (wake/tap unguarded). Guarded
-  audio is still captured and VAD-flagged for the trim (only the
-  detector doesn't see it), so real speech starting inside the
-  guard fires SpeechStart late, never loses audio; a tail burst
-  ending inside the guard emits neither SpeechStart nor
-  VadSilence. Barge-in is OFF, so no onset is needed in the tail.
+- **`AudioController` follow-up tail guard** (`audio.py`, arming
+  site corrected in round-1 Fix 1, P1): the guard arms on
+  `EnterFollowUp` -- while the previous capture is still live --
+  together with a detector/VAD reset, and the endpoint detector
+  is not fed for the first 250 ms of pumped audio thereafter
+  (wake/tap unguarded; a bare `StartCapture(FOLLOW_UP)` no longer
+  arms it). The original P6 arming on `StartCapture(FOLLOW_UP)`
+  never fired during FOLLOW_UP itself (that effect only follows a
+  SpeechStart) and armed inside LISTENING instead, swallowing a
+  short follow-up's onset into an EOT_CAP hang. Guarded audio is
+  still captured and VAD-flagged for the trim (only the detector
+  doesn't see it), so real speech continuing past the guard
+  fires SpeechStart late, never loses audio; an utterance
+  completed entirely inside the 250 ms window never opens a turn
+  (the WINDOW timer expires it) -- the stated minimum lost
+  utterance. Barge-in is OFF, so no onset is needed in the tail.
 
 Tests first (RED before fix): pacing timeline across writes +
 abort-mid-pacing drops cleanly; TtsDone/PendingQuestion wait for
 audible-end+guard and a cancel during the tail emits nothing;
 follow-up guard suppresses a 0.2 s burst then recovers on
 continued speech, tap capture unguarded, tail-only burst emits
-nothing. Live proof in §4/§5: 29/29 turns, zero spurious turns.
+nothing (re-pointed at EnterFollowUp in round 1, plus a
+reducer-coupled tail-rejected/short-follow-up test). Live proof in §4/§5: 29/29 turns, zero spurious turns.
 
 ## 2. LLM stream terminator + bounded error body (P6b, e2c9366)
 
@@ -87,10 +104,13 @@ The watchdog proves event-loop liveness; a wedged capture thread
 stays with `AudioStall`, a wedged synth worker with core's 60 s
 SPEAKING watchdog (docs/deployment.md §notify). `tars-doctor`
 gains a fail-closed `systemd_units` check (`systemctl --user show`
-Type/WatchdogUSec per unit).
+Type/WatchdogUSec per unit; round-1 Fix 4 adds ActiveState=active
+and UnitFileState=enabled -- directives alone passed with a unit
+inactive/failed/disabled).
 
 Tests first (RED): unit directives + per-module notify sends,
-doctor check pass/fail/unknown, core READY/STOPPING lifecycle.
+doctor check pass/fail/unknown, core READY/STOPPING lifecycle
+(round 1: inactive/disabled/activating doctor cases).
 
 **Live verify** (transient units, §5 harness): for the full
 482 s run all three units reported `Type=notify`,
@@ -115,15 +135,18 @@ bus/tts sockets + state + sample-clock shm/epoch in
 `TARS_LLM_PROVIDER=openai-compatible` against the real
 OmniRoute brain (secrets file `/etc/tars/secrets.toml`).
 Sampler every 5 s: `vcgencmd measure_temp`/`get_throttled`,
-`/proc/<MainPID>/stat` CPU ticks, `VmHWM`, `MemAvailable`
-(127 samples).
+`/proc/<MainPID>/stat` CPU ticks, `VmHWM`, `MemAvailable`.
+**Round-1 correction:** `thermal.jsonl` appended across 3 runs
+(127 rows on disk); the recorded run is the **last 95 rows** and
+all §4 numbers below are recomputed over those 95 (the harness
+now truncates the file per run).
 
 | Metric | Value (gate) |
 |---|---|
-| Peak SoC temp | **70.3 °C** (< 75 ✓); start 60.9 °C, second-half median 63.7 °C |
+| Peak SoC temp | **70.3 °C** (< 75 ✓, reproduces in the recorded run); start **63.1 °C** (60.9 °C in the draft was the first, aborted run's first row), second-half median 63.7 °C |
 | Throttling | `0xe0000` in every sample — identical before/after; bits 16–19 are *history since boot* (19 h uptime, predates this run), current-throttle bits 0–3 = 0 throughout. No new throttle event during the run |
-| Memory | MemAvailable min 5987 MB of 8062 ✓ fits 8 GB. Per-process VmHWM peak (= final, plateaued): core 66 MB, audio 615 MB, tts 286 MB — each under its unit `MemoryMax=1G` |
-| CPU | combined (core+audio+tts) median 28 %, p95 81 %, **max 161 % of 400 %** (4 cores) → ≥1 core free even at the peak 5 s sample ✓. Audio bursts to 127 % during whisper/verdict turns (multi-threaded STT), median 4.1 %; tts p95 39 % (paced playback + synth bursts) |
+| Memory | MemAvailable min **5993 MB** of 8062 ✓ fits 8 GB (5987 MB was the whole appended file). Per-process VmHWM peak (= final, plateaued): core 66 MB, audio 615 MB, tts 286 MB — each under its unit `MemoryMax=1G` (VmHWM figures reproduce over the recorded run) |
+| CPU | combined (core+audio+tts) median **31.6 %** over the recorded run (28 % in the draft was the whole appended file). The draft's p95/max sample figures (81 % / 161 % of 400 %) were computed over that appended file and are **not carried as recorded-run statistics**; the median and the ≥1-core-idle conclusion at the median sample stand, peak-sample headroom is unrecomputed (Pi raw file unreachable at fix time, §6). Audio bursts during whisper/verdict turns (multi-threaded STT); tts bursts with paced playback + synth |
 
 Against the original S4 (77.4 °C, FAIL, workload incomplete):
 the real M2 stack (AEC-bound capture, Silero, whisper base.en,
@@ -171,12 +194,33 @@ reply). End-of-speech→first audio ≈ 600 ms pause + 1416 + 1006
 Soak assertions: 10/10 soak turns accepted and reached
 FOLLOW_UP (9/9 follow-ups — rule (a) path with the anchor
 enrolled on turn 1; per-turn verdict values were NOT captured
-this run, see thin spots); **zero** spurious/rejected/
-window-expired turns in 29 turns (the P5b tail defect did not
-recur); FSM returned to IDLE after the soak window
-(`idle_after_soak: IDLE`) and final state IDLE; no per-turn
-memory growth (VmHWM plateaued by the thermal turns and equal
-to final values in §4); units NRestarts=0 throughout.
+this run, see thin spots). **Round-1 rewording (no criterion
+existed for the draft's "zero spurious turns"):** all 29
+requested turns succeeded; no `rejected_at_gate` and no
+`window_expired_before_speech` outcome occurred. Accepted turns
+*beyond* the scripted count do occur: 8.54 s clips outlast the
+turn they were played into, and their tail re-triggers speech
+acceptance in the following window. Those are clip artifacts of
+the stimulus, stated here rather than counted as spurious
+acceptance; the P5b tail defect (own-voice tail opening a bogus
+turn during FOLLOW_UP) did not recur. FSM returned to IDLE after
+the soak window (`idle_after_soak: IDLE`) and final state IDLE;
+no per-turn memory growth (VmHWM plateaued by the thermal turns
+and equal to final values in §4); units NRestarts=0 throughout.
+
+**GATING→THINKING distribution (round-1 correction):** the
+draft called the locked turn's 6272 ms an "outlier"; it is
+not. Over the run's 20 tap turns the span ranges
+**425–7677 ms (median 1673 ms)**, and 8 tap turns sit at
+4.3–7.7 s. A >4 s span cannot be a single-pass STT decode at
+all: `TRANSCRIBE_MS=4000` is an absolute deadline (a decode
+still running at 4 s aborts the turn), so those spans are
+`GATING→LISTENING→GATING` resume cycles from long clips
+(measured first-GATING→THINKING as one span), not decode
+latency. The locked turn (6272 ms, u_10) is inside that
+population; no sampler-contention explanation is claimed. The
+harness now records `gating_span_last_ms` (last GATING entry →
+THINKING) and `gating_entries` per turn for the re-run.
 
 Conversation lock: `ModeSet(LOCKED)` via the bus, then a tap
 turn (u_10): states ATTENDING→LISTENING→GATING→THINKING→
@@ -190,29 +234,50 @@ because unimplemented by design decision.
 
 ## 6. Thin spots / deferred
 
-- **Audio verdict lines not captured in the soak**: this image
-  has no user journal (`journalctl --user` → "No journal files
-  were found" even for deployed units), and transient-unit
-  stderr goes only there. Follow-up acceptance is proven by FSM
-  outcome (THINKING→SPEAKING→FOLLOW_UP on all 9), and rule (a)
-  MATCH acceptance was live-logged in the P5b run; per-turn
-  similarity this run is unrecorded. Future transient runs
-  should set `StandardOutput=file:` on the units.
+- **Audio verdict lines not captured in the soak (harness fixed,
+  re-run still owed)**: this image has no user journal
+  (`journalctl --user` → "No journal files were found" even for
+  deployed units), and transient-unit stderr went only there, so
+  rule-(a) vs (b)/(c) is unverified in this run's artifacts.
+  Round-1 Fix 3(a) fixes the harness: transient units now use
+  `StandardOutput/Error=file:` per unit under the run dir (with a
+  `journalctl _UID=` fallback), the thermal sampler runs via
+  `asyncio.to_thread` (it previously blocked the observer loop
+  with 4+ synchronous subprocesses per 5 s sample), and the
+  observer records per-turn `AnchorSet` + `GateResult`
+  (`speaker_verdict`, confidence, anchor version, voiced_ms).
+  The soak **re-run capturing those artifacts was not executed
+  in the fix session: the Pi was unreachable** (ssh to
+  `tars.tailnet.ggflo.xyz` timed out from both laptop and mini).
+  Follow-up acceptance for the recorded run remains proven only
+  by FSM outcome (THINKING→SPEAKING→FOLLOW_UP on all 9), with
+  rule-(a) MATCH live-logged in the P5b run.
 - **Injected clips, not a live voice** (played through the
   speaker→mic path, same limitation as P5b): a live owner's
   follow-up timing/similarity distribution is still unmeasured.
-- **Locked turn GATING→THINKING outlier 6272 ms** (turn 11;
-  all other tap turns ≤ ~2.3 s): unexplained — STT decode of
-  u_10 under sampler contention is the guess, not established.
-  Median is unaffected; flagged, not hidden.
+- **Locked-turn 6272 ms is not an outlier** (round-1
+  correction, see §5 distribution): 20 tap turns span
+  425–7677 ms, and spans >4 s exceed `TRANSCRIBE_MS` so they
+  are GATING resume cycles from long clips measured as one
+  span, not single-pass decodes. The draft's "STT decode under
+  sampler contention" guess is withdrawn; the harness now
+  measures last-GATING→THINKING (`gating_span_last_ms`).
 - **Thermal load shape**: clip-paced turns for 8 min, not
   continuous back-to-back synthesis. A hotter-room summer run
   could still close the ~5 °C margin to 75 °C (S4's original
   warning stands); re-measure before raising constant load.
-- **Transient ≠ installed units**: notify/watchdog verified on
-  `systemd-run` units with identical properties; the installed
-  unit files land at deploy (after review), where
-  `tars-doctor`'s `systemd_units` check is the acceptance gate.
+- **Transient ≠ installed units; reboot persistence OPEN**:
+  notify/watchdog verified on `systemd-run` units with identical
+  properties; the installed unit files land at deploy (after
+  review). Explicitly open at deploy: (1) installed-unit
+  acceptance -- after installing, `tars-doctor`'s
+  `systemd_units` check must PASS with
+  ActiveState=active + UnitFileState=enabled + Type=notify +
+  WatchdogUSec=10s (round-1 Fix 4); (2) **reboot persistence** --
+  units surviving a reboot (enabled) and the stack reaching
+  IDLE unaided was not exercised by any P6 run (transient units
+  die with the run by construction) and remains an open exit
+  criterion until a rebooted-Pi check at deploy.
 - Two aborted harness attempts preceded the recorded run (test
   venv missing piper-tts; missing `TARS_STATE_FILE` in the
   audio env; unread send-client dropping the bus connection) —

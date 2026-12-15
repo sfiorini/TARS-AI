@@ -47,7 +47,7 @@ DEPLOYED = ["tars-core", "tars-audio", "tars-tts"]
 
 sys.path.insert(0, str(TEST / "src"))
 from tarsos.bus import BusClient  # noqa: E402
-from tarsos.domain import Mode, ModeSet, PublishState, Tap  # noqa: E402
+from tarsos.domain import AnchorSet, GateResult, Mode, ModeSet, PublishState, Tap  # noqa: E402
 
 T0 = time.monotonic()
 
@@ -87,10 +87,16 @@ def start_unit(key, module, extra_env):
         "TARS_STATE_FILE": str(RUN / "state.json"),
     }
     env.update(extra_env)
+    # Round-1 Fix 3(a): this image has no user journal, so the old
+    # `journalctl --user` dump captured nothing (rule-(a) verdict
+    # proof lost). Send unit output to per-unit files under RUN;
+    # the audio log then carries per-turn speaker_verdict lines.
+    log_file = f"file:{RUN}/{key}.log"
     argv = ["systemd-run", "--user", f"--unit={unit}", "--collect",
             "-p", "Type=notify", "-p", "WatchdogSec=10",
             "-p", "TimeoutStartSec=90", "-p", "Restart=on-failure",
             "-p", "RestartSec=2", "-p", "MemoryMax=1G",
+            "-p", f"StandardOutput={log_file}", "-p", f"StandardError={log_file}",
             "-p", f"WorkingDirectory={TEST}"]
     for k, v in env.items():
         argv.append(f"--setenv={k}={v}")
@@ -143,6 +149,12 @@ async def main():
         (RUN / p).unlink(missing_ok=True)
     effects_path = RUN / "effects.jsonl"
     effects_path.write_text("")
+    # Round-1 Fix 3(b): thermal.jsonl used to APPEND across runs
+    # (127 rows from 3 runs; stats were computed over the pile).
+    # Truncate per run, like effects.jsonl.
+    (RUN / "thermal.jsonl").write_text("")
+    for _key in UNITS:
+        (RUN / f"{_key}.log").unlink(missing_ok=True)
     marks, turns, thermal = [], [], []
     clip_iter = iter(CLIPS * 4)
 
@@ -152,31 +164,39 @@ async def main():
         print("MARK", m, flush=True)
 
     # --- thermal sampler -------------------------------------------------
+    def _collect_row():
+        row = {"t": rel()}
+        try:
+            row["temp"] = sh("vcgencmd", "measure_temp", timeout=5).stdout.strip()
+            row["throttled"] = sh("vcgencmd", "get_throttled", timeout=5).stdout.strip()
+            row["mem_avail_kb"] = next(
+                ln.split()[1] for ln in Path("/proc/meminfo").read_text().splitlines()
+                if ln.startswith("MemAvailable"))
+            row["procs"] = {}
+            for key, unit in UNITS.items():
+                info = unit_show(unit, "MainPID")
+                pid = int(info.get("MainPID") or 0)
+                if pid <= 0:
+                    row["procs"][key] = None
+                    continue
+                stat = Path(f"/proc/{pid}/stat").read_text().split()
+                status = Path(f"/proc/{pid}/status").read_text()
+                hwm = next((ln.split()[1] for ln in status.splitlines()
+                            if ln.startswith("VmHWM:")), None)
+                row["procs"][key] = {
+                    "pid": pid, "cpu_ticks": int(stat[13]) + int(stat[14]),
+                    "vmhwm_kb": int(hwm) if hwm else None}
+        except Exception as exc:  # sampler must never kill the run
+            row["error"] = repr(exc)
+        return row
+
     async def sampler(stop_evt):
         while not stop_evt.is_set():
-            row = {"t": rel()}
-            try:
-                row["temp"] = sh("vcgencmd", "measure_temp", timeout=5).stdout.strip()
-                row["throttled"] = sh("vcgencmd", "get_throttled", timeout=5).stdout.strip()
-                row["mem_avail_kb"] = next(
-                    ln.split()[1] for ln in Path("/proc/meminfo").read_text().splitlines()
-                    if ln.startswith("MemAvailable"))
-                row["procs"] = {}
-                for key, unit in UNITS.items():
-                    info = unit_show(unit, "MainPID")
-                    pid = int(info.get("MainPID") or 0)
-                    if pid <= 0:
-                        row["procs"][key] = None
-                        continue
-                    stat = Path(f"/proc/{pid}/stat").read_text().split()
-                    status = Path(f"/proc/{pid}/status").read_text()
-                    hwm = next((ln.split()[1] for ln in status.splitlines()
-                                if ln.startswith("VmHWM:")), None)
-                    row["procs"][key] = {
-                        "pid": pid, "cpu_ticks": int(stat[13]) + int(stat[14]),
-                        "vmhwm_kb": int(hwm) if hwm else None}
-            except Exception as exc:  # sampler must never kill the run
-                row["error"] = repr(exc)
+            # Round-1 Fix 3(a): the probe block runs 5 synchronous
+            # subprocesses; run it in a thread so the observer loop
+            # is never blocked (the old inline sampler stalled the
+            # loop for the >=4 vcgencmd/systemctl calls each 5 s).
+            row = await asyncio.to_thread(_collect_row)
             thermal.append(row)
             with open(RUN / "thermal.jsonl", "a") as fh:
                 fh.write(json.dumps(row) + "\n")
@@ -234,6 +254,17 @@ async def main():
                      "turn_id": getattr(eff, "turn_id", None)}
                 if isinstance(eff, PublishState):
                     e["state"] = eff.state.value
+                elif isinstance(eff, AnchorSet):
+                    e["anchor_version"] = eff.version
+                elif isinstance(eff, GateResult):
+                    # Rule-(a) provenance per turn: verdict +
+                    # confidence + anchor binding that let the
+                    # follow-up through (round-1 Fix 3(a)).
+                    e["speaker_verdict"] = eff.speaker_verdict.value
+                    e["verdict_confident"] = eff.verdict_confident
+                    e["anchor_active"] = eff.anchor_active
+                    e["anchor_version"] = eff.anchor_version
+                    e["voiced_ms"] = eff.voiced_ms
                 obs.effects.append(e)
                 with open(effects_path, "a") as fh:
                     fh.write(json.dumps(e) + "\n")
@@ -262,6 +293,7 @@ async def main():
             """One clip-turn. kind=tap plays after LISTENING publish;
             kind=followup plays 0.4 s after FOLLOW_UP. Returns record."""
             rec = {"kind": kind}
+            turn_seg = len(obs.effects)
             if kind == "tap":
                 await client.send(Tap())
                 lst = await obs.wait_any({"LISTENING"}, timeout=45)
@@ -292,6 +324,32 @@ async def main():
                 turns.append(rec)
                 return rec
             rec["t_thinking"] = nxt["t"]
+            # Round-1 Fix 3(c): a >4 s clip cannot decode in one
+            # pass (TRANSCRIBE_MS=4000) -- GATING->LISTENING resume
+            # cycles made the first-GATING span meaningless. Report
+            # the LAST GATING entry before THINKING as the span.
+            seg_effs = obs.effects[turn_seg:]
+            gatings = [e["t"] for e in seg_effs
+                       if e.get("type") == "PublishState"
+                       and e.get("state") == "GATING"
+                       and e["t"] <= nxt["t"]]
+            rec["t_gating_first"] = gatings[0] if gatings else rec.get("t_gating")
+            rec["t_gating_last"] = gatings[-1] if gatings else rec.get("t_gating")
+            if rec["t_gating_last"] is not None:
+                rec["gating_span_last_ms"] = round(
+                    (rec["t_thinking"] - rec["t_gating_last"]) * 1000)
+            rec["gating_entries"] = len(gatings)
+            seg_gr = [e for e in seg_effs if e.get("type") == "GateResult"]
+            if seg_gr:
+                rec["speaker_verdicts"] = [
+                    {"t": e["t"], "verdict": e.get("speaker_verdict"),
+                     "confident": e.get("verdict_confident"),
+                     "anchor_version": e.get("anchor_version"),
+                     "voiced_ms": e.get("voiced_ms")} for e in seg_gr]
+            seg_as = [e for e in seg_effs if e.get("type") == "AnchorSet"]
+            if seg_as:
+                rec["anchor_set_t"] = seg_as[0]["t"]
+                rec["anchor_set_version"] = seg_as[0].get("anchor_version")
             spk = await obs.wait_any({"SPEAKING"}, timeout=45)
             rec["t_speaking"] = spk["t"]
             end = await obs.wait_any({"FOLLOW_UP", "IDLE"}, timeout=120)
@@ -350,10 +408,14 @@ async def main():
     finally:
         stop_units()
         restart_deployed()
+        # Round-1 Fix 3(a): primary logs are the StandardOutput/Error
+        # files under RUN; this _UID journal dump is only a fallback
+        # for images without a user journal (the old --user dump was
+        # empty on this image).
         for key, unit in UNITS.items():
             try:
-                out = sh("journalctl", "--user", "-u", unit, "--no-pager",
-                         "-n", "300", timeout=30).stdout
+                out = sh("journalctl", f"_UID={os.getuid()}", "-u", unit,
+                         "--no-pager", "-n", "300", timeout=30).stdout
                 (RUN / f"{key}-journal.txt").write_text(out)
             except Exception as exc:
                 print(f"journal {unit} failed: {exc!r}", flush=True)
