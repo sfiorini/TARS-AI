@@ -274,3 +274,92 @@ say "measurable" where this bit a run; it is not silent audio.
   `SynthesisConfig` change plus a loudness re-check.
 - Warm-up (voice load + ack synth, real Piper on the Pi): **1.35 s**
   (P3 on joe: 1.03 s).
+
+### Speaker fix — neutral (5) ships explicitly, DSP v5 (follow-up, 2026-12-14)
+
+Supersedes the "Speaker flag" bullet above. The owner directed:
+default speaker for `tars` is **neutral (5)**, passed explicitly as
+`SynthesisConfig(speaker_id=5)` — Piper's library default (0,
+"anger") is never relied on. Measured on the robot, same protocol
+and corpora as above (30 S1b + 6 natural texts, per-clip
+`ffmpeg loudnorm=I=-16:TP=-1.5` `input_i`/`input_tp`; sub-0.4 s
+clips keep the `-inf` gating artifact, counts below say
+"measurable" where it bit). Scripts/data on the robot:
+`~/tars-spike/p3c_evidence.py`, `p3c_sweep.py` (2 rounds),
+`p3c_prodcheck.py`; `~/tars-spike/p3c/` (`results_sp{0,5}_v{4,5}.json`,
+`sweep{,2}_sp5.json`, `prodcheck_sp5.json`, run logs).
+
+What shipped (TARS-OS, on top of `1546a18`):
+
+- `79a97d8` Part 1 — `VoiceSpec.speaker_id_map` (transcribed from
+  `TARS.onnx.json`; a test keeps it in sync with the committed file
+  and `warm()` cross-checks the loaded voice), `TARS_TTS_SPEAKER`
+  (speaker name or integer id) resolved by `resolve_speaker_id()`:
+  default `neutral` for a multispeaker voice, `None` (no
+  `speaker_id` passed) for single-speaker `joe`; unknown name/id or
+  any speaker on `joe` is a config-load `ValueError` (validated
+  before any model file is touched). The engine passes
+  `SynthesisConfig(speaker_id=...)` explicitly; a fallback voice
+  recomputes the speaker for the active voice. Per-emotion speaker
+  dials are **not** built (later milestone).
+- `d615b24` Part 2 — DSP **v5** (below).
+- `2d74535` Part 3 — `docs/deployment.md` (`TARS_TTS_SPEAKER` row,
+  neutral default). `THIRD-PARTY.md` unchanged.
+
+Tests first, per part (Part 1 red: `ImportError:
+DEFAULT_TTS_SPEAKER`; Part 2 red: the 4 DSP-pinning tests against
+the v4 toml). Suites after Parts 1+2: laptop **780 passed /
+3 skipped** (baseline 772/3); Pi **783 passed** (baseline 775);
+mypy strict clean (15 files); ruff clean. New Part 1 tests (8):
+committed speaker map vs `TARS.onnx.json`, neutral default /
+joe-none resolution, name-and-id forms (+ env), unknown
+name/id refused at `resolve_speaker_id`/`validate_tts_config`/
+`build_tts_provider`, speaker-on-joe refused, provider default
+`speaker_id == 5`, engine passes explicit `SynthesisConfig`
+(and passes nothing for `joe`), fallback recomputes speaker.
+
+#### Loudness: 0 (anger) vs 5 (neutral), before/after
+
+Each cell is a fresh synthesis (Piper is nondeterministic run to
+run; medians stable to ~0.15 LUFS, per P3b — e.g. anger@v4 read
+−15.91/29-of-30 in P3b run3 and −15.98/30-of-30 in this session's
+rerun at identical constants). Raw = production engine clauses
+concatenated, pre-DSP.
+
+| Speaker / chain | Raw median (s1b30) | Offline s1b30 | Offline natural6 | Prodpipe natural6 |
+|---|---|---|---|---|
+| 0 anger @ v4 (before) | −16.27 | −15.98, **30/30** in −16±1, TP max −1.95 | −16.16, 5/5 measurable, TP −1.98 | (P3b: −16.45, 5/6, TP −1.97) |
+| 5 neutral @ v4 (before adj.) | −16.79 | −16.12, **29/30** (out −14.80), TP −2.00 | −16.11, 5/5 measurable, TP −1.94 | −16.68, 5/6, TP −2.10 |
+| **5 neutral @ v5 (shipped)** | −16.71 | **−15.88, 29/30** (out −14.70), TP −2.09 ✓ | **−16.02, 5/5 measurable**, TP −1.86 ✓ | **−16.42 / −16.44** (2 runs), 5/6 (out "Yes?" ≈−18.2), TP −2.07/−2.02 ✓ |
+
+Neutral raw is ~0.5 LUFS quieter than anger (−16.79/−16.71 vs
+−16.27/−16.30 across runs) and its v4 production-pipe median sat
+0.68 LUFS low. Offline sweep over the fixed neutral raws (11
+candidates, 2 rounds; sensitivity ≈0.9 LUFS per +1 dB makeup):
+v4 offline already held 29/30 + 5/5, so only makeup moves —
+**10.5 → 10.75 dB** (threshold −24 dB, ratio 6, limiter 0.78,
+auto-level OFF unchanged) takes the offline medians to
+−15.89/−15.89 at the same band counts (TP max −1.99/−1.96) and
+recentres the pipe to −16.42/−16.44, the same landing P3b shipped
+for anger. Larger bumps lost clips (makeup 11.0: 27/30 + 4/5).
+Final `tars_dsp.toml` **v5**: `threshold=-24dB ratio=6
+makeup=10.75dB limiter=0.78 level=0`, attack/release unchanged.
+
+For completeness, anger under the neutral-tuned v5 reads slightly
+hot (offline s1b30 −15.75, 28/30; natural6 −15.91, 6/6): one
+chain serves all speakers, and `TARS_TTS_SPEAKER=anger` remains
+selectable — it is not rebalanced per speaker. Honest cost,
+unchanged from P3b: raw TP still sits at ≈0 dBTP on neutral
+(+0.07…+0.13 measured), so ~2 dB of crest reduction is unavoidable
+at −16 LUFS / TP ≤ −1.5 — the pumping is the target's cost on
+this speaker too. v5 changes the operating point by a quarter
+dB, not the shape.
+
+Ack + cancel on neutral @ v5 (production path on the Pi): ack
+clip first sample >0.01 at **22.4 ms** (439 ms clip; v4-neutral
+run: 17.4 ms) — within the ≤80 ms budget on the clip side; sink
+delivery not re-measured (P3 §4 environment flakiness stands).
+Process-side cancel (n=50): `stream.cancel()` median 0.000 ms /
+max 0.007 ms; `TtsController.cancel()` median 0.001 ms with
+**injected** fake playback (abort leg a stub — not a pw-play
+measurement, same labelling as P3b). Warm-up on neutral: 1.35 s.
