@@ -120,6 +120,75 @@ appeared. Wake hits during the window were not counted (scratch bus
 had no core; any hit would only add a 1 s no-feed cooldown, biasing
 on-CPU slightly *down*).
 
+## Round-1 review fixes (2026-12-15, hydrogen + subq-savant rounds)
+
+Hydrogen rejected the first pass (2 verified P1s reproduced + 3 P2s);
+subq-savant approved with 9 P3s. All 10 fixes landed on TARS-OS `main`
+(base `755d2c0`), tests-first (red shown per fix), one commit per fix:
+
+| Fix | Commit | What |
+|---|---|---|
+| 1 [P1] | `8ffb9bc` | Dynamic always-on sync core→audio: `EntryPointsChanged` effect on every accepted `EntryPointsSet`, `PlayAck.always_on_wake` stamp, enqueue-only broadcast at core start. Audio adopts under lock, loud error if commanded with no detector. Kills the toggle split-brain (deaf-while-state-says-on, and inverse). |
+| 2 [P1] | `cc3cc2a` | Audio honours `CancelTimer{ARM_EXPIRY}` (matched by arm_id, turn ignored; detector reset only when not always-on) and arm-expiry in always-on mode clears the arm WITHOUT resetting the detector, so phrases straddling the 3.0 s boundary survive. |
+| 3 [P2] | `a758abf` | `REPLAY_VERSION=3`; `_V2_WORLD_KEYS` (45) accepted; v1/v2 migrate FAITHFUL pre-D18 defaults `always_on_wake=False, tap_enabled=True` (corrects choice 3 below: pre-D18 C4 dropped unarmed wakes, it was never "both on"). |
+| 4 [P2] | `8eea227` | `main()` seeds entry flags via CoreLoop constructor (deferred parse error so the refusal still hits the JSONL log); no `state.json` write before validation completes (corrects choice 4's ordering). `start()` preserves flags across the boot-world rebuild. |
+| 5 [P2] | `c62b659` | Spotter loads pre-clock; with tap disabled a missing/corrupt wake model is exit-2 refusal instead of fail-soft deafness. Tap-enabled fail-soft unchanged. |
+| 6 [P3] | `8e02f3a` | `CoreLoop._cancels` ignores turn_id for arm-scoped ARM_EXPIRY cancels; reducer no-op ARM_EXPIRY returns the input world (no spurious state write). |
+| 7 [P3] | `d2675c0` | Bus ingress drops `EntryPointsSet`/`ModeSet`; `_inject_tap_now` parity syncs; `_apply_entry_points_now` uses `self._now()`; dead test loop removed. |
+| 8 [P3] | `d0070f2` | `World` model_validator refuses both-off; read-only view defaults missing `always_on_wake`→False and loud-errors both-off files; unwired dev `POST /api/tap` → 503. |
+| 9 [P3] | `0b10d8a` | Always-on spotter latches off after 3 consecutive push failures (one error log) until audio restart; success resets the streak. |
+| 10 [P3] | `86ef4e5` + this section | deployment.md/wake.py prose to D18 shipped shape; this evidence gains the exact measurement script + raw samples. Doctor env-compare check: **skipped by decision** (would need systemctl introspection + a non-systemd path; the dynamic sync makes env divergence a boot-default matter only, and both processes refuse loudly on their own bad env). |
+
+Corrections to choices above: choice 3's replay claim ("both flags
+`True`") is superseded by Fix 3; choice 4's `main()` ordering claim by
+Fix 4; choice 5's "runtime-toggle limitation" paragraph is **fixed**
+by Fix 1 (toggles now sync dynamically, no audio restart). One test
+adjustment followed: `test_armed_wake_anchor_and_gate_over_bus` seeds
+its core `always_on_wake=False` (`4f5acaf`) because Fix 1's PlayAck
+stamp otherwise flips its pre-D18 controller into continuous
+spotting; assertions unchanged.
+
+Suites after round-1 fixes: laptop **1251 passed / 3 skipped**
+(baseline 1216/3, +35), Pi scratch **1254 passed** (1219 + 35; the 3
+laptop skips run on Pi), `mypy` strict clean (21 files), `ruff check .`
+clean — both platforms. Round-2 reviews cover these fixes only.
+
+### Measurement re-run (round-1 code, same method, script retained)
+
+Exact procedure (script: `~/tars-os-test/run/d18_measure.py` on the Pi;
+raw JSON: `~/tars-os-test/run/d18-measure-results.json`):
+
+```bash
+# sync scratch (model-dir excludes mandatory)
+rsync -az --delete --exclude='.venv' --exclude='__pycache__' --exclude='.git' \
+  --exclude='.*cache' --exclude='models/sherpa-onnx-whisper-base.en' \
+  --exclude='models/campplus-en' ./ stefano@192.168.254.156:~/tars-os-test/
+# per mode (script sets: TARS_BUS_SOCK=~/tars-os-test/run/bus.sock,
+# TARS_AUDIO_SHM_NAME=tars-d18-measure, TARS_AUDIO_EPOCH_FILE/TARS_STATE_FILE
+# under run/, TARS_STT_MODEL_DIR=TARS_SPK_MODEL_DIR=/nonexistent-d18,
+# TARS_TAP_ENABLED=1, TARS_WAKE_ALWAYS_ON=<0|1>; launches
+# `python -m tarsos.audio`, 20 s warmup, samples /proc/<pid>/stat
+# utime+stime (100 Hz), VmRSS, thermal_zone0 every 15 s for 120 s)
+ssh stefano@192.168.254.156 'timeout 420 ~/tars-os-test/.venv/bin/python \
+  ~/tars-os-test/run/d18_measure.py 0 1'
+```
+
+| Mode | % of one core | CPU-s / 120 s | RSS start→end | Temps °C every 15 s (9 samples) |
+|---|---|---|---|---|
+| `TARS_WAKE_ALWAYS_ON=0` (re-run) | **1.18 %** | 1.41 | 151 376 → 151 552 KB | 63.4, 64.5, 63.4, 62.8, 62.8, 63.9, 63.4, 62.2, 63.4 |
+| `TARS_WAKE_ALWAYS_ON=1` (re-run) | **3.39 %** | 4.07 | 152 304 → 152 496 KB | 62.8, 63.9, 62.8, 63.9, 63.9, 63.9, 62.8, 64.5, 64.5 |
+
+Armed-only baseline reproduced (1.18 % vs original 1.16 %); this run's
+spotting delta is ≈2.2 % of one core vs ≈5.5 % in the original run.
+The on-mode difference is NOT attributed (ambient/deploy-stack
+background, possible wake-hit cooldowns, governor state all vary;
+method identical, spotter-ready verified in both logs, deployed
+stack `active` throughout). Either way spotting is a few % of one
+core with no thermal movement beyond the background range
+(62.2–64.5 °C both runs) and ~flat RSS. Original run's per-15 s
+samples were recorded only as start/end + range in the table above;
+this re-run retains the full series in the JSON on the Pi.
+
 ## Open / NOT claimed
 
 - **Owner-present gates (D18/P3) not done**: ≥100 owner attempts per
