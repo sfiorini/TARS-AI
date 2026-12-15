@@ -298,3 +298,25 @@ required by P6 item 3's `tars-doctor` coverage), `deploy/systemd`
 no gate-rule change was needed; the tail guard lives entirely
 on the producer side (audio detector feeding + tts timing).
 The orchestrator's observability commit `943ea49` is kept.
+
+## 11. Soak re-run with fixed harness (recorded run) — 2026-12-15, orchestrator on the robot
+
+Fixed `p6_soak.py` (transient units `StandardOutput/Error=file:`, non-blocking sampler, per-turn
+`AnchorSet`/verdict capture, `gating_span_last_ms`, thermal truncated per run) re-run on the Pi
+against the current test-copy code; deployed units stopped during the run and restored after.
+
+- **32 turns** (24 tap + 8 follow-up), final state IDLE, turn id 58. `soak10_done` at 10 turns;
+  locked turn outcome `idle_direct` with `no_follow_up: True` (states … SPEAKING → IDLE).
+- **Rule-(a) verdict proof captured** (`~/tars-p6-run/audio.log`): **24 ×
+  `speaker verdict: match confident=True`**, sim min **0.406**, median **0.762**, max **0.908**;
+  the other 24 verdict lines are `unknown (anchor_active=False)` — short tap clips that never
+  reached 1200 ms voiced, so no anchor was enrolled and rule (b) admitted their follow-ups. Both
+  paths therefore exercised in one run.
+- `gating_span_last_ms` (last GATING → THINKING): median **513 ms**, range 89–1024 ms (fixes the
+  earlier “one GATING→THINKING span” mis-measure; the >4 s spans were resume cycles).
+- **Thermal (96 samples of this run only):** start **60.9 °C**, peak **67.0 °C** (< 75 ✓).
+- **Units:** transient Type=notify, WatchdogUSec=10s, MainPID core 172974 / audio 172979 /
+  tts 172954 — identical at `ready` and at `units_final` 480 s later, NRestarts=0.
+- Harness teardown printed a benign `Task exception was never retrieved … OSError(9, 'socket
+  closed')` from its drain client during shutdown (not a product failure); deployed units came back
+  active/running.
