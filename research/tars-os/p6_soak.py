@@ -179,7 +179,9 @@ def parse_audio_log(path):
                    "anchor_v": int(anchor_v)}
             records.append(rec)
             counts[verdict] = counts.get(verdict, 0) + 1
-            if rec["sim"] is not None:
+            # match-only similarity stats (round-3 P3): mismatch and
+            # grey-zone unknown lines must not leak into sim_min/median/max
+            if verdict == "match" and rec["sim"] is not None:
                 sims.append(rec["sim"])
             continue
         m = unknown_re.search(line)
