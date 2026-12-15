@@ -131,3 +131,84 @@ for this same voice/speaker/clip path (clip head 22 ms) plus the
 - `main()` now also honours `TARS_BUS_REQUIRE_SEQPACKET=0` for
   the core bus (previously hard-required); production default
   remains seqpacket-required.
+
+## Round-1 fixes (2026-12-15, `4c59090..887e99e`, one commit per fix)
+
+Both round-1 reviewers rejected on the same verified P1; all seven
+fixes below are mine, tests-first (RED watched before each GREEN).
+No deploy to `~/TARS-OS`; Pi runs used the `~/tars-os-test` copy.
+
+- **Fix 1 `509305c` [P1] boot-scoped fences.** `_boot_gate_locked` in
+  `TtsReplyPlayer`: parsed `<counter>-<uuid>` tokens order boots;
+  a strictly higher counter advances (resets turn/generation
+  fences, drops live old-boot reply, token-cancelled in Fix 2);
+  lower counters and exact revisits of superseded boots are stale
+  on synthesize/end/cancel/supersede. Non-standard tokens keep
+  exact-boot behaviour while a reply is live and advance only an
+  idle player. RED: 5 new tests failed (boot2 turn1/gen1 silent;
+  stale revisit accepted). GREEN incl. Pi.
+- **Fix 2 `abe99c8` [P2] cross-thread races.** Player-owned
+  controller tokens: `TtsController.say/play_ack(cancel_token=)`
+  registers the live token under the epoch lock; `cancel_token`
+  acts only for the live token (decision+bump+abort serialised
+  against say entry), so a delayed old cancel cannot abort the
+  newer say. Stale `PlayAck` (`turn_id` below fence or live turn)
+  rejected. RED: 4 threaded/unit tests failed (delayed cancel
+  produced spurious `TurnFailed`; stale ack killed live reply).
+- **Fix 3 `774d0e3` [P2] clause extractor.** Sentence cuts now
+  require following whitespace (trailing punctuation held
+  mid-stream: `3`+`.`+`14`, char-by-char `...`); punctuation-only
+  pieces dropped and never sent (core tail flush likewise);
+  first-clause word cap applied before the sentence scan for the
+  head clause (`first_clause` tracked by the caller), clause-
+  punctuation break in [6,12] else hard 12. RED: 7 tests failed;
+  the no-sentence word-cap branch already worked (coverage only).
+- **Fix 4 `323a16b` [P2] terminal-event delivery.** `serve_tts`
+  sender retains a failed event and retries in place, bounded
+  backoff 50 ms doubling to 1 s, client re-fetched per attempt.
+  Core SPEAKING watchdog arms on entering SPEAKING (bound stated:
+  60 s default, per-turn total) and fails the turn with
+  `TurnFailed` if no `TtsDone` arrives. RED: injected first-send
+  `ConnectionError` parked core in THINKING (dropped FirstFrame);
+  watchdog param missing.
+- **Fix 5 `78d7cc6` [P2] supersede coverage.** Direct tests:
+  live supersede (both axes higher), turn-only/gen-only/lower and
+  wrong-boot rejection during a live reply, queued old clauses
+  never synthesised after supersede. Verified against base
+  `4c59090` in a worktree: wrong-boot `(99,99)` supersede was
+  accepted pre-fix (the bug); queued-clause part already passed
+  (coverage only).
+- **Fix 6 `d70ea93` [P3] abort/control hygiene.** Live
+  `(turn, generation)` retained through SPEAKING separately from
+  stream/task (`_sync_live_turn` clears on exit from
+  THINKING/SPEAKING), so CancelTTS during SPEAKING sends the
+  control cancel; `_send_cancel` tasks tracked in `_tasks`;
+  `_send_clause` rechecks the fence inside the executor (contract:
+  core fences synchronously, tts fence authoritative);
+  `TtsControlClient.close()` idempotent and rejects later sends;
+  control-reader docstring now states the bounded synchronous
+  cancel. RED: 3 tests failed (speaking-abort cancel missing,
+  untracked task, post-close send reconnected).
+- **Fix 7 `887e99e` [P3] hygiene.** `core.main()` builds the LLM
+  provider after `_configure_logging` (refusal lands in
+  `tars-core.jsonl`); `serve_tts` installs the event sink before
+  `control.start()`; `docs/deployment.md` harness gains `--stdin`;
+  `test_tts_channel.py` `if False else None` removed +
+  `FileExistsError` test (already behaved: coverage only). P5b/P6
+  risks recorded in `docs/tts-channel.md`: per-clause ffmpeg
+  respawn (`say` flushes/closes DSP per clause) and `TtsDone`
+  gating on last-frame-written while `pw-play` takes bulk writes
+  unpaced (FOLLOW_UP window can expire while still audible).
+
+**Full verification (final tree):** laptop 954 passed / 2 skipped
+(baseline 927 + 27 new), Pi 956 passed / 0 skipped; mypy strict
+18 files clean and ruff clean on both. All tests hardware-free
+(injected fakes/gates, real sockets and bus); no hardware
+measurement in this round. Thin spots, stated: the
+cancel-token race test delays the cancel via a patched controller
+method (deterministic scheduling of a thread race is otherwise
+timing luck); Fix 5's queued-clause and Fix 7's `FileExistsError`
+tests pass on the base code too (coverage, not regression proof);
+bus CancelTTS/FlushStream carry no boot token, so cross-boot idle
+fencing for them is guarded by superseded-boot turn tracking with
+the boot-stamped control cancel authoritative.
