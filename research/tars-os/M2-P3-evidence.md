@@ -478,3 +478,59 @@ service env comment; ack cache gitignored (`models/ack*.wav`,
 a deployed host is now simply ignored and re-synthesised under the
 keyed name at warm-up. Abort-tail/loudness wording restated above
 and in `docs/deployment.md` / `src/tarsos/tts.py`.
+
+---
+
+## 9. Round-2 review fixes (both reviewers rejected again; fixes only re-reviewed)
+
+Scope `2d74535..fb033a4`. Six fixes, one TARS-OS commit each, tests
+first. Fixes 1–4 below; Fix 5 (loudness gate restatement) and Fix 6
+(DSP test non-vacuity) follow in this section.
+
+### Fix 1 [P2] — `$TARS_TTS_ACK_FILE` honoured
+
+`PiperTtsProvider` keyed the ack path by voice+speaker whenever the
+engine was a `PiperEngine` (always via `main()`), never reading the
+env. Now: explicit `ack_path` argument > `$TARS_TTS_ACK_FILE` >
+keyed default. Test: `test_provider_ack_path_honours_env_override`
+(red pre-fix: env set, path still `models/ack-tars-5.wav`).
+
+### Fix 2 [P2] — ack fast path bypasses `_dsp_lock`; `reset()` before ack synthesis
+
+`ensure_ack()` held `_dsp_lock` across the whole call, so a cached
+ack blocked behind `say()`'s unpreemptible `synthesize_clause()`.
+Now the in-memory `_ack_pcm` fast path runs under `_lock` only
+(never held across synthesis); synthesising an uncached ack also
+`reset()`s the chain first. Tests:
+`test_ack_pcm_returns_immediately_while_clause_in_flight` (threaded,
+ack returns while clause synthesis is blocked in flight; red
+pre-fix) and `test_ensure_ack_resets_dsp_before_synthesizing`
+(red pre-fix: sequence was `process, flush`).
+
+### Fix 3 [P2] — playback writes fenced by open epoch
+
+`cancel()` + immediate `play_ack()` reopened playback before the
+interrupted `say()` exited; the cancelled say, past its checks,
+wrote into the ack stream. `PwPlayBackend.open()` now returns an
+utterance epoch (bumped on every open and abort); the controller
+tags each write with its utterance's epoch and superseded writes
+are dropped at the backend. Also, `write()`'s `_await_link` except
+handler now drops when `self._proc is not proc` (or the epoch moved)
+instead of raising `pw-play exited during link wait`. Tests
+(threaded, deterministic pauses at the race windows):
+`test_pwplay_write_fenced_against_newer_open_epoch`,
+`test_controller_cancel_then_play_ack_straggler_frame_fenced`
+(pre-fix: ack stream received the straggler speech frame),
+`test_pwplay_write_link_wait_superseded_by_abort_and_open`
+(pre-fix: `RuntimeError: pw-play exited during link wait (rc=-9)`
+escaped the superseded write).
+
+### Fix 4 [P3] — ffmpeg stderr to DEVNULL (CORRECTION to §8)
+
+`FfmpegDspChain` spawned ffmpeg with `stderr=PIPE` and never
+drained it — through round 1 as well; §8's Fix 1 wording about
+draining referred to stdout only, and any implication that stderr
+was handled was wrong. ~64 KB of stderr would block ffmpeg and
+trip the 15 s stall. Now `stderr=DEVNULL`. Test:
+`test_ffmpeg_dsp_stderr_is_devnull_not_undrained_pipe` (captures
+the real spawn kwargs; red pre-fix: `stderr=-1`).
