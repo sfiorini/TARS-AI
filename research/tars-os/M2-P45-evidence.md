@@ -486,3 +486,26 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 ```
+
+### Fix 7 decision note (no code) -- threshold status
+
+Recorded per round-1 fix 7, decision only:
+
+- **0.30 (MATCH_THRESHOLD) is provisional, single-owner.** It was
+  calibrated on the robot from the owner's clips (positives) against
+  synthetic TTS voices (negatives) -- there is no second human in
+  the calibration set. It must be re-measured before it is treated
+  as a population threshold.
+- **Rule (a) is therefore not (yet) an anti-bystander control.**
+  A real second speaker in the same room will likely sit closer to
+  the owner's embedding distribution than espeak/piper voices over a
+  clean channel did; whether they land above 0.30 (false MATCH) or
+  in the grey zone (UNKNOWN, still rejected, but only by the
+  deadline/other rules) is unmeasured.
+- **Follow-up evidence item, required before live deployment:**
+  record a real second speaker in-room (same mic/AEC/room), repeat
+  the calibration pairs (owner-vs-second-speaker negatives through
+  the production trim), and re-derive MATCH/MISMATCH with the
+  false-accept rate stated against that set. Until then rule (a)
+  should be described exactly as above: owner-match acceptance on
+  single-owner calibration, not bystander rejection.
