@@ -93,8 +93,9 @@ WARNING once, FTS works, vec calls return False/[]).
   after implementation (1129 passed / 1 failed); the failing test name was
   not captured (only the summary line was grepped). Two subsequent full
   laptop runs were green (1130 passed) and the Pi full run is green.
-  Unidentified; new code touches no existing module, so suspected
-  pre-existing timing flake — flagged, not hidden.
+  **Unreproduced** — not seen again in any later run on either platform
+  (including the R1-fixup full suites below). No claim is made that it
+  was pre-existing; it remains unidentified, flagged not hidden.
 - Pi sync was **additive rsync without `--delete`** (deviating from the
   AGENTS.md recipe) to avoid deleting deployed scratch-only assets
   (e.g. joe voice dir) from `~/tars-os-test`; exclusions for
@@ -108,3 +109,64 @@ WARNING once, FTS works, vec calls return False/[]).
 - Hardware vs injected: everything above is injected/simulated except the
   Pi platform probes (sqlite/timedatectl/vec load in the scratch venv).
   No robot motion, no deploy, no restart.
+
+## R1 fixup round (2026-12-15, both reviewers APPROVED P1 `fda282d` with P2/P3s)
+
+Commits on TARS-OS `main` (tests first, commit per fix):
+`24d5747` embedding validation, `e3bd6d5` vec reconciliation on open,
+`3e9a2f0` fail-soft extension/DDL, `9a6be64` txn safety+pragmas,
+`7a335f7` raw-vec test assertions, `4ed8650` delete_entity gating,
+`3d919dd` small correctness/validation/nits.
+
+- **Embedding validation**: zero-norm rejected on store (ValueError),
+  zero-norm *query* returns [] (recall-shaped input); bytes/bytearray/
+  memoryview/str rejected with **TypeError** (distinct from ValueError
+  for bad numeric values; ruff TRY004, no suppressions); float32
+  overflow (1e40) → ValueError at validation and at pack. `vec_search`
+  skips NULL-distance rows — via a `MATERIALIZED` CTE, because vec0
+  rejects a `distance` constraint inside the flattened KNN subquery
+  ("Illegal WHERE constraint on distance column in a KNN query",
+  measured); a Python-side None-distance skip is kept as belt-and-braces.
+- **Reconciliation**: every vec-enabled open purges orphan `memory_vec`
+  rows (`doc_id NOT IN memory_index` — also kills the freed-rowid
+  aliasing hazard) and re-syncs `is_active` from `memory_index`.
+- **Fail-soft boundary** widened to the whole vec setup: missing
+  `load_extension`/`loadable_path` (AttributeError) and `memory_vec`
+  DDL/reconciliation failures downgrade to FTS-only with the loud
+  WARNING; base-schema failures still abort the open.
+- **Transactions/pragmas**: COMMIT inside the try, rollback guarded by
+  `in_transaction` (proven discriminating: an already-rolled-back txn
+  surfaces the original error instead of "cannot rollback");
+  `busy_timeout` before `journal_mode=WAL`. `synchronous=NORMAL`
+  **accepted and documented** (module docstring + M3 plan): integrity
+  survives power loss, recent commits may not; FULL-per-turn fsync on
+  SD judged the worse trade, revisit for explicit writes in P3.
+- **Vec-maintenance tests** now assert raw `memory_vec` state;
+  mutation-verified: swapping `_TRIGGERS_VEC`→`_TRIGGERS_BASE` fails
+  5 tests (previously masked by the active-index join).
+- **delete_entity**: existence-gated (unknown id touches nothing);
+  cross-entity `superseded_by` cleared before the FK cascade; pending
+  outbox rows for the entity's facts deleted; turns history kept.
+- **Small items**: `due_reminders` checks open-state before the NTP
+  probe and only probes when a time reminder is actually due;
+  `limit >= 1` validated (recent/unconsolidated/outbox/FTS, k for vec);
+  `resolve_alias` DISTINCT (case-variant aliases no longer duplicate);
+  mark/cancel False on non-pending asserted; `:memory:` store+FTS+vec
+  tested; duplicate speaker_id → lowest id wins (ORDER BY id,
+  documented); `add_alias` unknown entity → **KeyError**, duplicate
+  → **ValueError** (documented); `_TURN_ROLES` rename; `add_turn`
+  docstring corrected; THIRD-PARTY typo fixed. Transient laptop
+  failure above recorded as **unreproduced**, not pre-existing.
+
+| Suite | Laptop | Pi (scratch) |
+|---|---|---|
+| `tests/test_memory.py` | 53 passed | 53 passed (vec available, no skips) |
+| Full suite | **1153 passed, 3 skipped** (exit 0, junit-verified) | **1156 passed, 0 skipped** (exit 0) |
+| mypy strict | clean, 20 files | — (same tree) |
+| ruff | clean (`ruff check .`) | — |
+
+Nothing deployed; Pi runs in `~/tars-os-test` scratch only (model-dir
+exclusions honoured). Thin spots: pragma ordering before WAL and
+COMMIT-failure recovery are structural (values/behaviour pinned, the
+ordering itself is code-order only); the vec-setup fail-soft catch is
+a realistic-exception tuple, not blind `Exception` (ruff BLE001).
