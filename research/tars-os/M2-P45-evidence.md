@@ -205,3 +205,284 @@ ordering), this evidence file. **Untouched**: `reducer.py`,
 `gate.py`, `domain.py`, `replay.py`, `applicability.py`, `core.py`
 — the shipped gate rules already consume MATCH/MISMATCH/UNKNOWN;
 no pure-gate change was needed.
+
+## Round-1 fixes (2026-12-15, fixes 1-5 in TARS-OS; this section = fix 6)
+
+Round-1 review (Hydrogen REJECTED on a verified P1, deepseek approved
+with P2/P3 additions) of `4f99b7e..4e785dc`. Fixes 1-5 landed in
+TARS-OS as one commit each on top of HEAD (P5b untouched):
+`07dcd97` anchor window closed on StartThinking/EnterFollowUp ·
+`8cdbff6` zero-norm -> UNKNOWN · `eb1f274` off-thread anchor embed ·
+`47c441a` no embedder -> no AnchorSet · `610b9b3` main()/edge tests.
+Fix 7 (hygiene/constants) follows in the same round; see its commit.
+
+### Fix 6 measurement -- MemoryMax=1G headroom + 15 s embed latency
+
+Question (round 1): earlier evidence reported `ru_maxrss 951 MB`
+after Run B in one process without saying whether a second model set
+was built or memory retained per turn; CAM++ <=341 ms was measured
+only on 1.2-6 s clips. This run answers both in ONE process with ONE
+`AudioController` holding ONE model set (Silero + whisper base.en +
+CAM++), 11 sequential turns, `MALLOC_ARENA_MAX=2`, on the Pi.
+Stimulus: owner clips `~/tars-spike/session4/u_*.wav` (48 kHz mono)
+injected via `pump(block)` -- **injected audio, not the live
+pw-record pipe** (pipe figures below are computed, not measured).
+
+Exact command (Pi, test copy -- deployed `~/TARS-OS` untouched):
+
+```bash
+scp measure_p45.py 192.168.254.156:~/tars-os-test/
+ssh 192.168.254.156 'cd ~/tars-os-test && timeout 900 env \
+  MALLOC_ARENA_MAX=2 \
+  TARS_STT_MODEL_DIR=$HOME/TARS-OS/models/sherpa-onnx-whisper-base.en \
+  TARS_SPK_MODEL_DIR=$HOME/tars-os-test/models/campplus-en \
+  .venv/bin/python measure_p45.py'
+```
+
+Output (verbatim):
+
+```
+clips: 30 (first=u_00.wav)
+start            VmRSS=44.8MB VmHWM=44.8MB
+models loaded    VmRSS=318.8MB VmHWM=376.7MB embedder_dim=512
+15s span samples@16k=240000
+embed15s_ms runs=[823.4, 819.8, 819.5] median=819.8 vec_norm=1.0000
+pipe_budget_ms=341 (64KiB @48kHz f32 mono); embed15s_median_vs_budget=820ms (OVER)
+turn  kind        voiced_ms verdict    handler_ms VmRSS_MB VmHWM_MB dropped
+1     clip        1888      match      117.9      582.3    582.3    0 drained=['TranscriptReady']
+2     clip        5152      match      322.3      640.8    640.8    0 drained=['TranscriptReady']
+3     clip        2720      match      172.5      648.0    648.0    0 drained=['TranscriptReady']
+4     clip        3520      match      272.0      647.4    647.4    0 drained=['TranscriptReady']
+5     clip        4352      match      279.1      648.0    648.0    0 drained=['TranscriptReady']
+6     15s         6048      match      678.6      720.1    720.1    16000 drained=['TranscriptReady']
+7     clip        4288      match      444.9      724.7    724.7    0 drained=['TranscriptReady']
+8     clip        2784      match      425.8      724.7    724.7    0 drained=['TranscriptReady']
+9     clip        6080      match      577.0      733.9    733.9    0 drained=['TranscriptReady']
+10    clip        4768      match      311.3      733.9    733.9    0 drained=['TranscriptReady']
+11    clip        3648      match      296.2      735.7    735.7    0 drained=['TranscriptReady']
+final            VmRSS=735.6MB VmHWM=735.6MB
+```
+
+Reading:
+
+- **No per-turn leak; plateau, not growth.** VmHWM: 377 MB after
+  model load -> 582 MB after turn 1 (first whisper+CAM++ work) ->
+  ~648 MB turns 2-5 -> 720 MB after the 15 s turn 6 -> 725-736 MB
+  turns 7-11. Steady-state plateau ~736 MB HWM in ONE model set:
+  **264 MB (26%) under `MemoryMax=1G`**. The earlier 951 MB was
+  cumulative `ru_maxrss` across two sequential workloads (Run A +
+  Run B) in one process -- retained arenas, not a second model set
+  and not per-turn growth. Verdicts: MATCH on all 11 turns
+  (same-session clips). Turn 6 `dropped=16000` is the capture-cap
+  front-drop (1.5 s pre-roll + 15 s speech = 16.5 s > cap), already
+  accounted in trim offsets -- expected, not a fault.
+- **15 s embed latency: 820 ms median** (runs 823/820/820) for a
+  full 15 s @16 kHz span -- **over the 64 KiB pw-record pipe budget**
+  (64 KiB @ 48 kHz f32 mono = 16384 samples = 341 ms) by ~2.4x.
+  Context, stated plainly: (a) the off-thread anchor embed (fix 3)
+  removes the crossing-time stall this budget worried about;
+  (b) the *verdict* embed at `StartTranscription` still runs under
+  the controller lock on the effect thread -- 679 ms handler time
+  on turn 6 (trimmed voiced span 6048 ms; VAD pauses in the clip
+  mean the trimmed span is shorter than 15 s). On the live pipe,
+  capture blocks queue in pw-record's stdout pipe while the lock is
+  held; a >341 ms verdict embed can therefore fill the pipe on a
+  long utterance. Injected-file runs cannot show this. **Thin
+  spot, not solved here:** measure `_dropped_samples`/pipe underrun
+  on a real-pipe wake turn with a >10 s utterance before live
+  deployment; candidate fixes if drops appear are capping the
+  verdict-embed span (recalibration needed) or a deferred
+  GateResult (reopens the deadline proof). Do not assume (b) is
+  free because it measured fine on 1.2-6 s clips.
+- **Headroom judgement:** 736 MB plateau vs 1G cap is adequate for
+  the current session set (Silero + whisper + CAM++) with one
+  controller/model set per process -- do not build a second set.
+  It is **thin for additions**: any further ONNX session in
+  tars-audio (e.g. a second STT or an AEC model) must be measured
+  against this plateau before landing, and the cap itself should
+  not be raised silently (1G is also the units' protection). If a
+  future session does not fit, share the existing sherpa runtime /
+  trim threads rather than raising MemoryMax by default.
+
+Measurement script (verbatim as run; also at
+`~/tars-os-test/measure_p45.py` on the Pi during the run):
+
+```python
+"""M2 P4.5 round-1 Fix 6 measurement (Pi, single AudioController).
+
+Env (set by caller):
+  MALLOC_ARENA_MAX=2
+  TARS_STT_MODEL_DIR=$HOME/TARS-OS/models/sherpa-onnx-whisper-base.en
+  TARS_SPK_MODEL_DIR=$HOME/tars-os-test/models/campplus-en
+
+Stimulus: owner clips ~/tars-spike/session4/u_*.wav (48 kHz mono).
+One AudioController with real Silero VAD + real sherpa whisper STT +
+real CAM++ embedder. >=10 sequential turns in one session; turn 6 is
+a 15 s utterance (two clips concatenated, trimmed by the controller
+capture cap). Blocks are injected via pump(block) -- injected audio,
+NOT the live pw-record pipe (stated in evidence; pipe budget is
+computed from the 15 s embed latency vs 64 KiB @ 48 kHz f32 = 341 ms).
+
+Per turn: VmRSS/VmHWM from /proc/self/status after drain.
+Plus: direct SpeakerEmbedder.embed latency on a 15 s @16 kHz span.
+"""
+from __future__ import annotations
+
+import glob
+import time
+import wave
+from pathlib import Path
+
+import numpy as np
+
+from tarsos.audio import (
+    AudioController,
+    EpochStore,
+    SampleClockWriter,
+    SileroVad,
+    decimate_48k_to_16k,
+)
+from tarsos.domain import (
+    CaptureAnchor,
+    GateResult,
+    Source,
+    StartCapture,
+    StartTranscription,
+)
+from tarsos.speaker import build_speaker_embedder
+from tarsos.stt import build_stt_provider
+
+BOOT = "3-0123456789abcdef0123456789abcdef"
+
+
+class _DummyBackend:
+    stream_prefix = None
+    assert_link = False
+
+    def open(self, source: str) -> None:
+        pass
+
+    def close(self) -> None:
+        pass
+
+    def read_block(self) -> np.ndarray | None:
+        return None
+
+    def is_alive(self) -> bool:
+        return True
+
+
+def rss() -> tuple[int, int]:
+    out = {}
+    for line in Path("/proc/self/status").read_text().splitlines():
+        if line.startswith(("VmRSS:", "VmHWM:")):
+            k, v = line.split(":", 1)
+            out[k] = int(v.split()[0])
+    return out["VmRSS"], out["VmHWM"]
+
+
+def load48(path: str) -> np.ndarray:
+    with wave.open(path) as wf:
+        raw = wf.readframes(wf.getnframes())
+    return np.frombuffer(raw, dtype="<i2").astype(np.float64) / 32768.0
+
+
+def pump_blocks(ctrl: AudioController, samples48: np.ndarray) -> None:
+    for i in range(0, len(samples48), 4800):
+        block = samples48[i:i + 4800]
+        if len(block) < 4800:
+            block = np.pad(block, (0, 4800 - len(block)))
+        ctrl.pump(block.copy())
+
+
+def drain(ctrl: AudioController, timeout: float = 30.0) -> list:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        found = ctrl.drain_stt_events()
+        if found:
+            return found
+        time.sleep(0.02)
+    return []
+
+
+def main() -> None:
+    clips = sorted(glob.glob("/home/stefano/tars-spike/session4/u_*.wav"))
+    print(f"clips: {len(clips)} (first={Path(clips[0]).name})", flush=True)
+    r0 = rss()
+    print(f"start            VmRSS={r0[0]/1024:.1f}MB VmHWM={r0[1]/1024:.1f}MB", flush=True)
+
+    store = EpochStore(Path("/tmp/p45-measure-epoch"))
+    clock = SampleClockWriter("tars-p45-measure-clock", store=store)
+    vad = SileroVad()
+    stt = build_stt_provider()
+    stt.open("en", 16000).abort()  # warm load, as main() does
+    embedder = build_speaker_embedder()
+    r1 = rss()
+    print(f"models loaded    VmRSS={r1[0]/1024:.1f}MB VmHWM={r1[1]/1024:.1f}MB "
+          f"embedder_dim={embedder.dim}", flush=True)
+
+    ctrl = AudioController(
+        backend=_DummyBackend(), clock=clock,
+        vad_probability=vad.probability, vad_reset=vad.reset,
+        boot_generation_reader=lambda: BOOT,
+        link_runner=lambda: "",
+        source="ignored", stt_provider=stt, stt_language="en",
+        speaker_embedder=embedder)
+
+    # --- direct 15 s embed latency (16 kHz span) ---
+    audio48 = np.concatenate([load48(clips[0]), load48(clips[1])])
+    span15 = decimate_48k_to_16k(audio48[: 15 * 48000]).astype(np.float32)
+    print(f"15s span samples@16k={span15.size}", flush=True)
+    lat: list[float] = []
+    for _ in range(3):
+        t0 = time.monotonic()
+        vec = embedder.embed(span15)
+        lat.append((time.monotonic() - t0) * 1000)
+    lat_ms = sorted(lat)
+    print(f"embed15s_ms runs={[round(x,1) for x in lat]} "
+          f"median={lat_ms[1]:.1f} vec_norm={float(np.linalg.norm(vec)):.4f}", flush=True)
+    print(f"pipe_budget_ms=341 (64KiB @48kHz f32 mono); "
+          f"embed15s_median_vs_budget={lat_ms[1]:.0f}ms "
+          f"({'OVER' if lat_ms[1] > 341 else 'under'})", flush=True)
+
+    silence = np.zeros(4800 * 10)
+    print("turn  kind        voiced_ms verdict    handler_ms VmRSS_MB VmHWM_MB dropped", flush=True)
+    for turn in range(1, 12):
+        is15 = turn == 6
+        samples = audio48[: 15 * 48000] if is15 else load48(clips[(turn - 1) % len(clips)])
+        ctrl.handle_effect(StartCapture(
+            turn_id=turn, seed_preroll=True,
+            source=Source.TAP if turn == 1 else Source.FOLLOW_UP,
+            session_id="measure"))
+        if turn == 1:
+            ctrl.handle_effect(CaptureAnchor(turn_id=turn, session_id="measure"))
+        pump_blocks(ctrl, samples)
+        pump_blocks(ctrl, silence)
+        if turn == 1:
+            # wait for the off-thread anchor embed to publish
+            deadline = time.monotonic() + 10
+            while ctrl._anchor_embedding is None and time.monotonic() < deadline:
+                time.sleep(0.01)
+        t0 = time.monotonic()
+        out = ctrl.handle_effect(StartTranscription(
+            turn_id=turn, gate_attempt=1, deadline_ms=9_999_999_999))
+        handler_ms = (time.monotonic() - t0) * 1000
+        gates = [e for e in out if isinstance(e, GateResult)]
+        verdict = gates[0].speaker_verdict.value if gates else "NONE"
+        voiced = gates[0].voiced_ms if gates else -1
+        drained = drain(ctrl)
+        r = rss()
+        kind = "15s" if is15 else "clip"
+        print(f"{turn:<5} {kind:<11} {voiced:<9} {verdict:<10} "
+              f"{handler_ms:<10.1f} {r[0]/1024:<8.1f} {r[1]/1024:<8.1f} "
+              f"{ctrl._dropped_samples} drained={[type(e).__name__ for e in drained]}",
+              flush=True)
+    ctrl.shutdown()
+    clock.close()
+    rf = rss()
+    print(f"final            VmRSS={rf[0]/1024:.1f}MB VmHWM={rf[1]/1024:.1f}MB", flush=True)
+
+
+if __name__ == "__main__":
+    main()
+```
