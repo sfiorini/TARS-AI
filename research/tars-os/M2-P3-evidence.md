@@ -572,3 +572,25 @@ outlier appears that is not on this list / beyond the observed
 hot-side bound (−14.70). Chain constants unchanged (v5); no
 re-measurement was needed because the restated gate is checked
 against the already-measured runs above.
+
+### Fix 6 [P3] — DSP continuity / cancel tests no longer vacuous
+
+The round-1 tests fed 0.5 s clauses (< the 1.5 s reserve), so
+`process()` returned empty and only `flush()` emitted; in the
+cancel test `flush()` had already run before `gen.close()`
+(`_proc is None`), so `reset()` on a live process was never
+exercised. Now: continuity feeds 1.0 s + 1.0 s clauses and asserts
+the second `process()` emits (cumulative 2.0 s > reserve) before
+checking total duration and interior-silence windows; the cancel
+test uses 1.0 s clauses, asserts `dsp._proc is not None` before
+and after `gen.close()` (generator paused mid-stream, flush not
+run), then checks the fresh utterance's onset/duration.
+
+Verified non-vacuous against pre-`9ae209a` accounting (2d74535
+code + these tests, both platforms): continuity FAILS — total
+144642 samples ≈ 3.01 s for 2.0 s of clauses (laptop,
+minus-rubberband) and 146182 ≈ 3.05 s (Pi, full graph); cancel
+FAILS — fresh 1.0 s utterance measured 96637 samples ≈ 2.01 s
+(laptop) / 97828 ≈ 2.04 s (Pi). Same ≈ +1.0 s pad pattern the
+reviewers measured (96642 for their 2×0.5 s stimulus). Both tests
+pass at HEAD on laptop and Pi.
