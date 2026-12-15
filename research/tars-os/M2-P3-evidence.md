@@ -154,3 +154,123 @@ STT model (not in git, sha256 fail-closed).
   remain valid speech; revisit only if it audibly hurts.
 - P5 plug point: `TtsController.say/cancel/abort/play_ack` behind the
   future bus channel; no domain/reducer changes were made.
+
+---
+
+## 7. P3b addendum — the owner's `TARS.onnx` is the default voice (D16, 2026-12-14)
+
+Supersedes §5's last bullet ("voice deploy step mirrors the STT model
+(not in git)") and §1's constants for the shipped voice. Measured on
+the robot (`tars`, `192.168.254.156`), Pi 5, ffmpeg 7.1.5, piper-tts
+1.9.1 from the spike venv, code synced single-source to
+`~/tars-os-test` (the deployed `~/TARS-OS` was **not** touched — same
+protocol as P3). Scripts/data on the robot: `~/tars-spike/
+p3b_evidence.py`, `p3b_sweep{,2,3}.py`, `p3b_prodcheck.py`;
+`~/tars-spike/p3b/` (`results.json` = the final shipped-config run,
+`run{,2,3}.log`, `sweep{,2,3}.json`, `prodcheck.json`, `out/*.wav`).
+Same stimulus as P3: the 30 S1b texts + the 6 natural texts.
+
+### What shipped (TARS-OS commits, on top of `0c6c238`)
+
+- `55bd757` Part 1 — named-voice registry + committed voice:
+  `VoiceSpec` + `TTS_VOICES` registry in `tarsos.tts` (`tars`
+  default via `TARS_TTS_VOICE`, `joe` secondary), per-voice sha256
+  manifests (`models/piper-tars.sha256`, `models/piper-joe-medium.
+  sha256`; a test keeps both in sync with the registry), and
+  `TARS.onnx` + `TARS.onnx.json` committed at
+  `models/voices/tars/` (77,063,376 B / 7,273 B; sha256
+  `954528ea…` / `7fe4a9ed…` — byte-identical to the robot source
+  `~/TARS-AI/src/character/TARS/voice/` and the local archive copy,
+  `sha256sum -c` verified on the Pi after sync). Fallback semantics:
+  `TARS_TTS_FALLBACK_VOICE` is used **only** when the primary fails
+  sha256 verification, **only with a logged ERROR** naming both
+  voices; unset → startup refuses as before; unknown voice/fallback
+  names and fallback == primary are config refusals. `joe` files
+  stay out of git (deploy fetch step, docs updated). `THIRD-PARTY.md`
+  records TARS.onnx as owner-supplied, provenance confirmed by the
+  owner (no dataset licence in the old fork's ATTRIBUTION.md).
+- `1c7a5ae` Part 2 — DSP v4 for the TARS voice (below).
+- `1546a18` Part 3 — docs: `THIRD-PARTY.md`, `docs/deployment.md`
+  (new default, in-repo voice, joe fetch + fallback envs),
+  `tars-tts.service` env comment, this addendum.
+
+Tests first, per part: Part 1 red = `ImportError: DEFAULT_TTS_VOICE`
+(collection error, feature missing), then green; Part 2 red = the
+4 DSP-pinning tests against the v3 toml, then green. Suites after
+Parts 1+2: laptop **772 passed / 3 skipped** (775 collected; baseline
+767/3), Pi **775 passed** (baseline 770); mypy strict clean (15
+files); ruff clean. New tests: both manifests in sync, committed
+tars files verify, default voice is `tars`, selecting `joe` works
+(`build_tts_provider(voice="joe")`), unknown voice/fallback refused,
+per-voice fail-closed verify (missing + mismatch, both voices),
+primary-missing → ERROR log + fallback engine, primary-missing with
+no fallback → `RuntimeError` refusal. Fallback tests use a fake
+registry over tmp files with honestly computed sha256s (docstring in
+the test says so); the committed-tar test hashes the real 77 MB file
+on both platforms.
+
+### Loudness on TARS.onnx — v3 chain drifts hot, v4 shipped
+
+Raw TARS (production PiperEngine, per-clause concat): s1b30 median
+**−16.23 LUFS** (−17.37…−13.05, TP ≈ 0 dBTP — piper normalises per
+sentence); natural6 median −16.65. Joe raw median was −20.1: the
+TARS voice needs true-peak headroom, not makeup gain. The v3 (xmid)
+chain on TARS measured: s1b30 median −14.71, **2/30** in −16±1, TP
+max −1.38; natural6 median −14.91, **2/6**, TP max −1.69; production
+pipe natural6 median −15.13, 4/6 in band, TP max −1.49 (one clip
+over the −1.5 ceiling). Offline sweep (same 36 raws, graph shape fixed, 2 rounds,
+17 candidates) → final constants, `tars_dsp.toml` **v4**:
+**threshold −24 dB, ratio 6, makeup 10.5 dB, limiter 0.78,
+auto-level OFF** (attack/release unchanged). Makeup was centred on
+the production persistent pipe, which reads ~0.3 LUFS below the
+offline graph (at makeup 10.0: offline 36/36 measurable in band but
+prodpipe median −17.0, 3–4/6 in band; at 10.5 both paths land).
+
+Final shipped-config run (fresh synth, run3):
+
+| Path | Corpus | Median LUFS | In −16±1 | TP max |
+|---|---|---|---|---|
+| offline graph | s1b30 | −15.91 | 29/30 (out: −14.92) | −1.93 ✓ 30/30 |
+| offline graph | natural6 | −16.30 | 5/6 (out: −14.96) | −2.04 ✓ 6/6 |
+| persistent pipe | natural6 | −16.45 | 5/6 (out: "Yes?" −18.42) | −1.97 ✓ 6/6 |
+
+Two earlier prodpipe runs at the same constants: 6/6 (median −16.44)
+and 5/6 (median −16.47). Piper synth is nondeterministic run to run
+(same text re-synthesised varies; "Yes?" ×5 all peak 1.0, no
+degenerate silence): individual borderline clips flip band edges
+between runs, medians stable within ~0.15 LUFS. Honest cost, as P3:
+v4 is gentler than v3 (ratio 6 vs 10, makeup 10.5 vs 15) but still
+compresses — raw TP ≈ 0 dBTP, so ~2 dB crest reduction is
+unavoidable at −16 LUFS / TP ≤ −1.5; that pumping is the target's
+cost on this voice too.
+
+Measurement artifact, verified: sub-0.4 s clips return
+`input_i = -inf` from loudnorm (400 ms gating block) despite peak
+1.0 / RMS 0.157 waveforms (e.g. s1b30 raw_09, 0.372 s). Counts above
+say "measurable" where this bit a run; it is not silent audio.
+
+### Ack clip, cancel, speaker — measured / flagged
+
+- Ack ("Yes?") regenerated from the TARS voice through the full
+  chain, cached + trimmed by the production path: first sample
+  >0.01 at **21.96 ms** (run3; 18.1 ms in run2) into the clip —
+  within the ≤80 ms budget on the clip side. Sink delivery was
+  **not** re-measured (P3 §4 environment flakiness stands; unchanged
+  caveat). Ack LUFS reads −inf in run3 (369 ms clip, gating
+  artifact above; TP −2.44).
+- Process-side cancel (real code on the Pi): `stream.cancel()`
+  median 0.000 ms / max 0.007 ms (n=50, generation bump);
+  `TtsController.cancel()` median 0.001 ms with **injected** fake
+  playback (abort leg is a no-op stub — labelled as such, not a
+  pw-play measurement). Sink-side abort tail still needs P6,
+  unchanged from §4.
+- **Speaker flag (open question for the owner, NOT decided in
+  P3b):** TARS.onnx is 8-speaker (`speaker_id_map`: anger 0 …
+  neutral 5 …). The engine passes no `speaker_id`, so Piper's
+  `default_speaker_id` = **0 ("anger")** is what shipped and what
+  was measured above. No speaker selection was specified in D16 or
+  the P3b brief, so none was invented; if the owner wants a
+  different speaker (e.g. neutral = 5), that is a one-line
+  `SynthesisConfig` change plus a loudness re-check.
+- Warm-up (voice load + ack synth, real Piper on the Pi): **1.35 s**
+  (P3 on joe: 1.03 s).
