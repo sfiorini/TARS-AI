@@ -19,7 +19,11 @@ ticks + VmHWM / MemAvailable every 5 s. Finally ModeSet(LOCKED)
 via the bus: a tap turn must go TtsDone -> IDLE with no FOLLOW_UP.
 
 Outputs ~/tars-p6-run/result.json (+ effects.jsonl, thermal.jsonl,
-journals). Barge-in is OFF (0b gates failed): this harness makes
+journals). Rule-(a) verdict proof is parsed from audio.log into
+result.json (AnchorSet/GateResult are bus EVENTS, never broadcast
+as effects -- decode_effect rejects them, so an effect observer
+can never see them; round-2 Fix 4 removed those dead branches).
+Barge-in is OFF (0b gates failed): this harness makes
 no barge-in claim; NOT MET is reported from S1b evidence.
 """
 import asyncio
@@ -47,7 +51,7 @@ DEPLOYED = ["tars-core", "tars-audio", "tars-tts"]
 
 sys.path.insert(0, str(TEST / "src"))
 from tarsos.bus import BusClient  # noqa: E402
-from tarsos.domain import AnchorSet, GateResult, Mode, ModeSet, PublishState, Tap  # noqa: E402
+from tarsos.domain import Mode, ModeSet, PublishState, Tap  # noqa: E402
 
 T0 = time.monotonic()
 
@@ -140,6 +144,62 @@ class Obs:
     def states_since(self, idx):
         return [e["state"] for e in self.effects[idx:]
                 if e["type"] == "PublishState"]
+
+
+def parse_audio_log(path):
+    """Parse tars-audio `speaker verdict:` lines from audio.log
+    (the rule-(a) proof; AnchorSet/GateResult never reach the bus
+    observer -- they are Events, not effects). Returns verdict
+    counts + per-verdict records + match similarity stats.
+    Missing/unreadable log -> counts empty, records []."""
+    import re
+    import statistics
+
+    verdict_re = re.compile(
+        r"speaker verdict: (\w+) confident=(\w+) sim=(\S+) "
+        r"voiced_ms=(\d+) anchor_v=(\d+)")
+    unknown_re = re.compile(
+        r"speaker verdict: unknown \(embedder=(\w+) anchor=(\w+) "
+        r"anchor_active=(\w+) voiced_ms=(\d+)\)")
+    records = []
+    counts = {}
+    sims = []
+    try:
+        lines = Path(path).read_text().splitlines()
+    except OSError:
+        lines = []
+    for line in lines:
+        m = verdict_re.search(line)
+        if m:
+            verdict, confident, sim, voiced_ms, anchor_v = m.groups()
+            rec = {"verdict": verdict,
+                   "confident": confident == "True",
+                   "sim": None if sim == "n/a" else float(sim),
+                   "voiced_ms": int(voiced_ms),
+                   "anchor_v": int(anchor_v)}
+            records.append(rec)
+            counts[verdict] = counts.get(verdict, 0) + 1
+            if rec["sim"] is not None:
+                sims.append(rec["sim"])
+            continue
+        m = unknown_re.search(line)
+        if m:
+            embedder, anchor, anchor_active, voiced_ms = m.groups()
+            records.append({"verdict": "unknown", "confident": False,
+                            "sim": None, "voiced_ms": int(voiced_ms),
+                            "anchor_active": anchor_active == "True",
+                            "embedder": embedder == "True",
+                            "anchor": anchor == "True"})
+            counts["unknown"] = counts.get("unknown", 0) + 1
+    summary = {"counts": counts, "records": records,
+               "match_confident": sum(
+                   1 for r in records
+                   if r["verdict"] == "match" and r["confident"])}
+    if sims:
+        summary["sim_min"] = min(sims)
+        summary["sim_median"] = statistics.median(sims)
+        summary["sim_max"] = max(sims)
+    return summary
 
 
 async def main():
@@ -254,17 +314,10 @@ async def main():
                      "turn_id": getattr(eff, "turn_id", None)}
                 if isinstance(eff, PublishState):
                     e["state"] = eff.state.value
-                elif isinstance(eff, AnchorSet):
-                    e["anchor_version"] = eff.version
-                elif isinstance(eff, GateResult):
-                    # Rule-(a) provenance per turn: verdict +
-                    # confidence + anchor binding that let the
-                    # follow-up through (round-1 Fix 3(a)).
-                    e["speaker_verdict"] = eff.speaker_verdict.value
-                    e["verdict_confident"] = eff.verdict_confident
-                    e["anchor_active"] = eff.anchor_active
-                    e["anchor_version"] = eff.anchor_version
-                    e["voiced_ms"] = eff.voiced_ms
+                # AnchorSet/GateResult are Events, not effects: they
+                # never arrive here (decode_effect rejects them).
+                # Verdict proof comes from audio.log (parsed into
+                # result.json at the end; round-2 Fix 4).
                 obs.effects.append(e)
                 with open(effects_path, "a") as fh:
                     fh.write(json.dumps(e) + "\n")
@@ -339,17 +392,6 @@ async def main():
                 rec["gating_span_last_ms"] = round(
                     (rec["t_thinking"] - rec["t_gating_last"]) * 1000)
             rec["gating_entries"] = len(gatings)
-            seg_gr = [e for e in seg_effs if e.get("type") == "GateResult"]
-            if seg_gr:
-                rec["speaker_verdicts"] = [
-                    {"t": e["t"], "verdict": e.get("speaker_verdict"),
-                     "confident": e.get("verdict_confident"),
-                     "anchor_version": e.get("anchor_version"),
-                     "voiced_ms": e.get("voiced_ms")} for e in seg_gr]
-            seg_as = [e for e in seg_effs if e.get("type") == "AnchorSet"]
-            if seg_as:
-                rec["anchor_set_t"] = seg_as[0]["t"]
-                rec["anchor_set_version"] = seg_as[0].get("anchor_version")
             spk = await obs.wait_any({"SPEAKING"}, timeout=45)
             rec["t_speaking"] = spk["t"]
             end = await obs.wait_any({"FOLLOW_UP", "IDLE"}, timeout=120)
@@ -419,7 +461,9 @@ async def main():
                 (RUN / f"{key}-journal.txt").write_text(out)
             except Exception as exc:
                 print(f"journal {unit} failed: {exc!r}", flush=True)
-    result = {"marks": marks, "turns": turns, "thermal_samples": len(thermal),
+    result = {"marks": marks, "turns": turns,
+              "audio_log_verdicts": parse_audio_log(RUN / "audio.log"),
+              "thermal_samples": len(thermal),
               "thermal_target_s": THERMAL_TARGET_S,
               "final_state": json.loads((RUN / "state.json").read_text())
               if (RUN / "state.json").exists() else {}}
@@ -427,4 +471,5 @@ async def main():
     print(json.dumps(result, indent=1))
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

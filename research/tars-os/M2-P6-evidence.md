@@ -234,24 +234,24 @@ because unimplemented by design decision.
 
 ## 6. Thin spots / deferred
 
-- **Audio verdict lines not captured in the soak (harness fixed,
-  re-run still owed)**: this image has no user journal
-  (`journalctl --user` → "No journal files were found" even for
-  deployed units), and transient-unit stderr went only there, so
-  rule-(a) vs (b)/(c) is unverified in this run's artifacts.
-  Round-1 Fix 3(a) fixes the harness: transient units now use
-  `StandardOutput/Error=file:` per unit under the run dir (with a
-  `journalctl _UID=` fallback), the thermal sampler runs via
-  `asyncio.to_thread` (it previously blocked the observer loop
-  with 4+ synchronous subprocesses per 5 s sample), and the
-  observer records per-turn `AnchorSet` + `GateResult`
-  (`speaker_verdict`, confidence, anchor version, voiced_ms).
-  The soak **re-run capturing those artifacts was not executed
-  in the fix session: the Pi was unreachable** (ssh to
-  `tars.tailnet.ggflo.xyz` timed out from both laptop and mini).
-  Follow-up acceptance for the recorded run remains proven only
-  by FSM outcome (THINKING→SPEAKING→FOLLOW_UP on all 9), with
-  rule-(a) MATCH live-logged in the P5b run.
+- **Audio verdict lines (corrected alignment with §11)**: this
+  image has no user journal (`journalctl --user` → "No journal
+  files were found" even for deployed units), so the harness
+  sends transient-unit output to per-unit files under the run
+  dir (`StandardOutput/Error=file:`, `journalctl _UID=` fallback)
+  and the thermal sampler runs via `asyncio.to_thread` (it
+  previously blocked the observer loop with 4+ synchronous
+  subprocesses per 5 s sample). The recorded re-run (§11)
+  captured the rule-(a) proof **from `audio.log`** — 24 ×
+  `speaker verdict: match confident=True` (sim 0.406–0.908) plus
+  24 × `unknown (anchor_active=False)` rule-(b) admissions —
+  NOT from the bus observer: `AnchorSet`/`GateResult` are bus
+  *Events*, never broadcast as effects (`decode_effect` rejects
+  them), so the observer's AnchorSet/GateResult branches were
+  dead code (removed in round-2 Fix 4; the harness now parses
+  `audio.log` verdict lines into `result.json`). The earlier
+  "re-run still owed / Pi unreachable" note here is superseded
+  by the §11 recorded run.
 - **Injected clips, not a live voice** (played through the
   speaker→mic path, same limitation as P5b): a live owner's
   follow-up timing/similarity distribution is still unmeasured.
@@ -301,8 +301,10 @@ The orchestrator's observability commit `943ea49` is kept.
 
 ## 11. Soak re-run with fixed harness (recorded run) — 2026-12-15, orchestrator on the robot
 
-Fixed `p6_soak.py` (transient units `StandardOutput/Error=file:`, non-blocking sampler, per-turn
-`AnchorSet`/verdict capture, `gating_span_last_ms`, thermal truncated per run) re-run on the Pi
+Fixed `p6_soak.py` (transient units `StandardOutput/Error=file:`, non-blocking sampler, verdict
+proof from `audio.log` — the observer's `AnchorSet`/`GateResult` branches were dead, Events are
+never effects; removed round-2 Fix 4, `audio.log` now parsed into `result.json` —
+`gating_span_last_ms`, thermal truncated per run) re-run on the Pi
 against the current test-copy code; deployed units stopped during the run and restored after.
 
 - **32 turns** (24 tap + 8 follow-up), final state IDLE, turn id 58. `soak10_done` at 10 turns;
