@@ -202,3 +202,46 @@ this re-run retains the full series in the JSON on the Pi.
 - `memory.py`, `gate.py`, `tts*`, `stt`, `wake`, `speaker`, `llm`
   untouched (audio change is controller pump + main wiring only;
   `wake.py` spotter itself unchanged).
+
+## Round 2/3 outcome and deploy (2026-12-15)
+
+Round 2: Hydrogen REJECTED (2 new P2: arm-expiry fell into the armed-hit path, bypassing
+cooldown/latch; `CoreLoop.start()` connect-sync a dead no-op since `_accept_loop` had not run)
++ 1 P3; subq APPROVED with 1 P3 (toggle-off→on spliced pre-gap mel frames). Round-2 fixes
+`9b8c82f`, `ab56045`, `998bfa7`, `a696a19` (+ orchestrator docstring tidy `3c2be6d`):
+expired-arm clear before the armed branch; `BusServer.on_connect` per-client `EntryPointsChanged`
+replay (dead start broadcast removed); `_set_always_on_locked` resets detector + clears cooldown on
+an actual change when unarmed (transition-only error log); `_inject_tap_now` via `_now_ms()`;
+unit/STATE prose. Round 3: **both APPROVED** (all reds reproduced on parent `4f5acaf`), no new
+defects; subq noted one unreproduced timing flake (`test_core_and_audio_bus_integration`, passed
+in isolation and two later full runs). Suites: laptop **1261 passed / 3 skipped**, Pi scratch
+**1264 passed**, mypy strict 21 files, ruff clean.
+
+**Deployed** `3c2be6d` (D18 + M3 P1) to `~/TARS-OS`; units/drop-ins copied; `daemon-reload` +
+restart `tars-tts tars-audio tars-core`. Verified on the robot: `state.json` and
+`/api/state` show `always_on_wake: true, tap_enabled: true`; audio logs
+`entry points: always_on_wake=True tap_enabled=True`, spotter ready, `epoch=18
+always_on_wake=True tap_enabled=True`; doctor **9/9 PASS**; live authenticated API:
+`POST /api/entry {false,false}` → **422**, no-op `{true,true}` → 200, `POST /api/tap` → 200
+`{"injected": true, "tap_enabled": true}` with `turn_id` advancing and returning to IDLE.
+**NOT verified live:** a voice-triggered unarmed wake — the owner-present gates remain open.
+
+### Correction: the retained `~/tars-os-test/run/` artifacts were lost
+
+The earlier note that the measurement script and raw JSON were retained at
+`~/tars-os-test/run/d18_measure.py` and `d18-measure-results.json` is no longer true: the
+orchestrator's verifying `rsync --delete` to `~/tars-os-test` (the `run/` directory lives inside
+the sync target and was not excluded) deleted them on 2026-12-15. The numbers in the table above
+stand. `d18_measure.py` now lives in this archive (reconstructed from the documented procedure —
+**not byte-identical** to the lost original) and was re-run on the final D18 tree on the Pi with
+output retained at `~/tars-spike/d18/` (outside any rsync target) and in `d18-measure-results.json`
+here:
+
+| Mode | % of one core | CPU-s / 120 s | RSS start→end | Temps °C every 15 s |
+|---|---|---|---|---|
+| `TARS_WAKE_ALWAYS_ON=0` (final tree) | **1.21 %** | 1.45 | 151 360 → 151 536 KB | 61.7, 60.6, 61.1, 61.7, 61.7, 61.1, 61.1, 61.7 |
+| `TARS_WAKE_ALWAYS_ON=1` (final tree) | **3.42 %** | 4.10 | 152 288 → 152 480 KB | 62.2, 62.8, 62.8, 61.7, 61.7, 61.1, 62.2, 61.7 |
+
+Third run reproduces the round-1 re-run (1.18 % / 3.39 %); the original run's 6.63 % on-mode figure
+remains unattributed (background stack differed — the run above had the deployed stack active).
+Either way continuous spotting costs ≈2–5 % of one core with flat RSS and no thermal movement.

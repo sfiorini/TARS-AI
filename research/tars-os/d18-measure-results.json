@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "TARS_WAKE_ALWAYS_ON=0",
+    "span_s": 120,
+    "cpu_s": 1.45,
+    "pct_one_core": 1.21,
+    "rss_start_kb": 151360,
+    "rss_end_kb": 151536,
+    "temps_c": [
+      61.7,
+      60.6,
+      61.1,
+      61.7,
+      61.7,
+      61.1,
+      61.1,
+      61.7
+    ]
+  },
+  {
+    "mode": "TARS_WAKE_ALWAYS_ON=1",
+    "span_s": 120,
+    "cpu_s": 4.1,
+    "pct_one_core": 3.42,
+    "rss_start_kb": 152288,
+    "rss_end_kb": 152480,
+    "temps_c": [
+      62.2,
+      62.8,
+      62.8,
+      61.7,
+      61.7,
+      61.1,
+      62.2,
+      61.7
+    ]
+  }
+]
