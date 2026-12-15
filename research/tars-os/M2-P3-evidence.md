@@ -112,10 +112,16 @@ echo-cancel strain), not the TTS code, is the variable. A WirePlumber
 restart did not durably restore it.
 
 Conclusion: the ≤200 ms abort slice is **not demonstrated** by this
-harness. By construction the tail is bounded by pw-play's internal buffer
-plus the sink queue (the SIGTERM→SIGKILL worst case above is the
-exception, and it is in the abort path, so it must be fixed or bounded in
-P6), but that is an argument, not a measurement. P6 needs the
+harness. **RETRACTED (round-1 review, §8):** the earlier wording here —
+"by construction the tail is bounded by pw-play's internal buffer plus
+the sink queue" — is withdrawn. It is contradicted by the observed
+2.0 s SIGTERM-ignore *in the abort path itself* (above), and an
+argument is not a measurement. Restated everywhere: **the sink-side
+abort tail is unmeasured; sink-side deferred to P6.** (Round-1 Fix 2
+did remove the process-side unbounded wait — SIGKILL + ≤100 ms reap,
+measured on the Pi at 1.1 ms backend-abort / 7.7 ms full controller
+cancel; that bounds the process side only and says nothing about
+when the speaker actually goes silent.) P6 needs the
 persistent-stream harness S1b already called for (its per-clip
 `pw-play` had the same class of caveat) before barge-in/abort budgets are
 claimed. Barge-in ships OFF regardless (0b failed).
@@ -363,3 +369,112 @@ Process-side cancel (n=50): `stream.cancel()` median 0.000 ms /
 max 0.007 ms; `TtsController.cancel()` median 0.001 ms with
 **injected** fake playback (abort leg a stub — not a pw-play
 measurement, same labelling as P3b). Warm-up on neutral: 1.35 s.
+
+---
+
+## 8. Round-1 review fixes (both reviewers rejected; fixes only re-reviewed)
+
+Scope `398e801..2d74535`. Five fixes, one commit each, tests first
+(every new test verified red pre-fix on the laptop; the real-ffmpeg
+tests use the full graph on the Pi and the minus-rubberband graph as
+a laptop supplement): `9ae209a` Fix 1, `6c2154c` Fix 2, `0f94083`
+Fix 3, `a02a9df` Fix 4, `fb033a4` Fix 5. Suites after all fixes:
+laptop **808 passed / 2 skipped** (baseline 780/3; one former skip
+now runs — the persistent-pipe test via the minus-rubberband
+supplement), Pi **810 passed** (baseline 783); mypy strict clean
+(15 files); ruff clean. Pi test tree `~/tars-os-test` (deployed
+`~/TARS-OS` untouched); Pi synthesis via `~/tars-tts-spike/.venv`
+(piper-tts) with `PYTHONPATH=~/tars-os-test/src`; scripts
+`~/tars-spike/p3r1_prodcheck.py`, `~/tars-spike/p3r1_cancel_measure.py`,
+results `~/tars-spike/p3r1/prodcheck.json`.
+
+### Fix 1 [P1] — dead silence injected between clauses/utterances
+
+`FfmpegDspChain.process()` fed clause + 1.0 s silence pad and read
+back all-but-the-pad, so the previous call's pad was played as the
+next call's head: ~1 s silence between clauses, before utterance 2
+(reproduced here exactly as the reviewers measured: utterance-2
+onset 1001.98 ms; 2×0.5 s clauses totalled 96642 samples ≈ 2.01 s),
+and after cancel-without-flush. During each fed 1 s gap the
+compressor recovered to full makeup into the next onset. Fix: no
+pad ever enters the pipe timeline — clauses feed contiguously,
+`process()` emits all-but-a-1.5 s trailing reserve (measured Pi
+full-graph: rubberband emits nothing until ~0.6 s fed, then lags
+~0.15 s; laptop minus-rubberband lag ~800 samples), `flush()`
+EOF-drains/trims and discards the ffmpeg process at the utterance
+boundary, `reset()` discards it on cancel-without-flush (stream
+resets at utterance start).
+
+Re-measured on the Pi through the fixed production pipe (v5
+constants unchanged — see gate below): natural6 median **−16.06 /
+−16.00 LUFS** (two runs; the §7 −16.42/−16.44 figures were
+silence-distorted and are superseded), in-band 4/5 then 5/5
+measurable clips, TP max −1.79/−2.05 dBTP. Ack clip: first sample
+>0.01 at **20.6 ms** (384 ms clip; was 22.4 ms), TP −4.24 dBTP;
+loudnorm reads −inf unpadded (sub-0.4 s gating artifact, as before),
+−19.22 LUFS padded with 1 s silence. Per-clip first-voiced onsets
+through the chain 37–96 ms (includes Piper's inherent head silence;
+the trimmed ack is the ≤80 ms-budget number).
+
+### Loudness exit criterion — RESTATED (adopted)
+
+Per corpus × run: **median within ±0.5 LUFS of −16.0 AND ≥90 % of
+measurable clips within ±1 LUFS**, outliers documented by name.
+Standing against it, plainly: offline s1b30 median −15.88, 29/30
+(96.7 %) ✓; offline natural6 5/5 ✓; fixed-chain prodpipe natural6:
+median ✓ both runs (−16.06/−16.00), ≥90 % met run 2 (5/5), missed
+run 1 (4/5 — "Go ahead." at −14.80, the single documented outlier;
+per-clip values flip band edges run-to-run with Piper
+nondeterminism, as noted in §7). "Yes?" is excluded from measurable
+counts (sub-0.4 s −inf gating artifact; padded −19.22 LUFS
+documented). This criterion is adopted as the gate; the named
+outliers above are accepted as documented exceptions, not a
+blanket pass — a future run missing it on unnamed clips fails.
+
+### Fix 2 [P1] — concurrent cancel vs say; 2.0 s abort wait
+
+`PwPlayBackend` had no lock between `open()/write()` and `abort()`:
+concurrent cancel raised `BrokenPipeError`/`AttributeError` out of
+`say()` (3/3 reviewer trials), could respawn `pw-play` for a
+cancelled frame, and `abort()` waited SIGTERM 2 s + SIGKILL 2 s.
+Fix: backend state behind a lock + aborted flag/epoch — `write()`
+snapshots its process, spawns only atomically while not aborted,
+drops a frame caught mid-write without raising, only explicit
+`open()` respawns; `abort()` is SIGKILL + ≤100 ms reap. The
+controller gains its own epoch (bumped by cancel/abort) captured at
+`say()` entry, removing the `generation=None` TOCTOU. Measured on
+the Pi against the **real** `PwPlayBackend` (previously only a
+stub): `abort()` **1.1 ms**, `TtsController.cancel()` **7.7 ms**,
+say thread exits cleanly, post-cancel say works. Sink-side tail
+remains unmeasured → P6 (§4 restated).
+
+### Fix 3 [P1] — abort wedged explicit-generation callers forever
+
+`_aborted` cleared only on `generation=None`; `say(generation=…)`,
+`serve_commands` and P5 pass explicit generations. Now
+`aborted_gen` fences only `generation <= aborted_gen`;
+`stream.generation` read after `abort()` speaks.
+
+### Fix 4 [P2] — shared DSP lock, leaked ffmpeg, main() hygiene
+
+One RLock serializes whole utterances on the shared chain (pre-fix
+interleave reproduced: `[p1, p2, p1, flush, p2, flush]`);
+`close()` propagates stream → provider → DSP chain and `main()`'s
+finally calls it (the ffmpeg child no longer leaks); `warm()` opens
+the configured language and returns the stream (no duplicate open
+outside the startup try); harness output flushed per line; new
+`main()` tests (wav-out, serve loop, refusal/startup exit 2).
+
+### Fix 5 [P3] — validation/docs/cleanups
+
+Strict TOML bool for `limiter_auto_level` (`"false"` no longer
+becomes True); NaN-safe pitch/gain/range checks;
+`PiperEngine.warm()` assigns `_voice` only after speaker-map
+validation; `_await_link()` fails fast on a dead process (landed
+with Fix 2); docstring sentence unsplit; `TARS_TTS_SPEAKER` in the
+service env comment; ack cache gitignored (`models/ack*.wav`,
+`*.wav.tmp`) and **keyed by voice+speaker**
+(`ack-<voice>-<speaker>.wav`) — note a legacy unkeyed `ack.wav` on
+a deployed host is now simply ignored and re-synthesised under the
+keyed name at warm-up. Abort-tail/loudness wording restated above
+and in `docs/deployment.md` / `src/tarsos/tts.py`.
