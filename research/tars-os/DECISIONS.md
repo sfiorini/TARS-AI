@@ -447,3 +447,12 @@ as the default.
   implementer (`antigravity/gemini-4-hydrogen`, xhigh) rather than retrying the failing upstream;
   no partial work was left. Next Ember task should try `pi/opencode-go/muse-ember-1.1` (the
   replacement id) and fall back to Hydrogen if it fails again.
+
+### D14 addendum 2 — Ember successor unavailable; Hydrogen implementing (observed 2026-12-16)
+- `pi/opencode-go/muse-ember-1.1` (the successor id named in the 410 message) is **not advertised** by
+  the provider (orchestrator_capabilities lists only the deprecated `opencode-go/muse-ember-1.1-free`),
+  and `opencode/muse-ember-1.1-free` remains catalogued but the upstream returns 410. Ember is
+  therefore unavailable until a working id is published; **Hydrogen implements while the orchestrator
+  continues to review with subq-savant** (Hydrogen cannot review its own implementation — the second
+  review slot uses subq-savant + the other fallbacks; round-1 cold reviews of implementation work will
+  be done by subq-savant and `codex/gpt-6-luna` where subq alone is insufficient).
