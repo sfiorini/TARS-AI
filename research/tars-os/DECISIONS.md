@@ -440,3 +440,10 @@ as the default.
   registry entries selected by env/config.
 - **M11 Owner Training remains the last MVP milestone** (owner-present evidence gates and voice/voice
   profile tuning by ear).
+
+### D14 addendum — implementer model deprecation (observed 2026-12-16)
+- `opencode-go/muse-ember-1.1-free` returned HTTP 410 `ModelDeprecated: muse-ember-1.1-free has been
+  deprecated. Use muse-ember-1.1 instead.` mid-task. Per D14 the task was switched to the other
+  implementer (`antigravity/gemini-4-hydrogen`, xhigh) rather than retrying the failing upstream;
+  no partial work was left. Next Ember task should try `pi/opencode-go/muse-ember-1.1` (the
+  replacement id) and fall back to Hydrogen if it fails again.
