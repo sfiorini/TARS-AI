@@ -484,3 +484,12 @@ as the default.
   paid models (Astra/Hydrogen/Luna) only on owner request or if the free list is unusable. Historical
   caution retained: deepseek/hy4 stalled on long review payloads; time-box and verify. Recorded in
   global AGENTS.md and STATE §3.
+
+### D14 addendum 5 — free-model probe results (orchestrator, 2026-12-16)
+One-line echo probes (variant high where offered): WORKING `opencode/flint-v1.1-free`,
+`opencode/iceman-free`, `pi/opencode-go/iceman-contributor-free`, `pi/opencode-go/subq-savant-1.4-free`.
+STALLED (no reply, cancelled): `opencode/deepseek-v4.1-flash-free`, `opencode/muse-ember-1.1-free`
+(also its M6 P2 task stalled 45 min with no commits — cancelled/reassigned), `opencode/hy4-flash-free`,
+`opencode/mimo-v2.6-flash-free`. UNAVAILABLE: `pi/opencode-go/muse-ember-1.1-free` (410); pi does not
+advertise opencode-go free deepseek/hy4/flint/mimo. Working crew until further notice: flint + iceman +
+subq (+ paid Astra/luna on owner request). M6 P2 dispatched to `opencode/flint-v1.1-free`.
