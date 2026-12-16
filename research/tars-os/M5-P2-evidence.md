@@ -41,6 +41,7 @@
     — still owed; track explicitly in the P3/P4 evidence (or fold into M10's 24 h soak if owner agrees).
   - `--passive-hours 30` needs a detached session (`tmux`/`nohup`/`systemd-run --user`), and
     `m5_voice_memory_check.py --live` relies on live OmniRoute reachability plus the owner waking or
-    tapping before each prompted utterance (and `--confirm-live-delete` for cleanup).
+    tapping before each prompted utterance (plus required `--out-dir` and either `--confirm-live-delete` [deletes its seeded rows from the
+    deployed DB] or `--keep-rows`).
 - Next: **M5 P3** owner-present supervised session — NOT started; waits for the owner's explicit
   "go".
