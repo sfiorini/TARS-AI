@@ -510,3 +510,8 @@ subq (+ paid Astra/luna on owner request). M6 P2 dispatched to `opencode/flint-v
 ### D14 addendum 9 (2026-12-17) — Hydrogen probe OK but quota still exhausted; free fallback
 - Hydrogen probe (tiny task) answered OK, but the immediate real task failed: "Antigravity quota for this period … Resets in 118h44m48s." So Hydrogen remains unusable until reset (~2026-12-22); do not count a tiny probe as quota available.
 - Free probes: `opencode/iceman-free` OK (earlier "Account authentication is unavailable" was transient) and `pi/opencode-go/subq-savant-1.4-free` OK. Voice-02 Fixes 4–10 dispatched to `opencode/iceman-free`.
+
+### D14 addendum 10 (owner, 2026-12-17) — Qwen provider back; new crew
+- Development implementer: `qwen_code_1` / `qwen3.8-max(openai)` (`reasoning_effort: xhigh`, `workflow_mode: off`).
+- Two blind reviewers: `qwen_code_1` / `qwen4-max(openai)` (`reasoning_effort: xhigh`) and `qwen_code_1` / `deepseek-v4.1-flash-1017(openai)` (`reasoning_effort: max`), distinct models, 2/2 approval protocol unchanged.
+- All three probed OK 2026-12-17 on `qwen_code_1` (provider enabled again). Free list + Hydrogen remain fallback; Hydrogen still exhausted (~119 h measured 2026-12-17).
