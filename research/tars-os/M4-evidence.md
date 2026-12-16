@@ -15,9 +15,7 @@ comment). P2/P3 evidence below for reviewer 2/2 record. Deployed to `~/TARS-OS` 
 - Orchestrator polish after approval: early break when `stopped or (reminders_truncated and
   len(reminder_hits) >= limit)`; corrected the test comment (test core had no background loop spawned
   — `_memory_store` was None at `start()`).
-- Suites at P1 close: laptop **1560 passed / 4 skipped**, Pi **1562 passed / 2 skipped** (after
-  orchestrator polish: re-verified laptop full 1560/4; Pi 1562/2 before the 2-line polish — see
-  commit/verify log), mypy strict 27 files, ruff clean, no default-path DB.
+- Suites at P1 close: laptop **1560 passed / 4 skipped**, Pi **1562 passed / 2 skipped** (final tree `037ef80`: laptop 1560/4 skipped, Pi 1562/2 skipped re-verified), mypy strict 27 files, ruff clean, no default-path DB.
 - **Deferred residual (subq P3, inferred, non-blocking):** `run_consolidation` takes its own backlog
   snapshot at thread start; a Tap in the event-loop yield just before that snapshot could start a
   turn while the run proceeds (`_consolidating` is single-flight only). Harm requires the new turn to
