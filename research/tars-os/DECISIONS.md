@@ -1,0 +1,332 @@
+# TARS-OS — owner decisions (authoritative, 2026 run)
+
+These override any research recommendation that conflicts with them. The design doc and
+the phased plan MUST comply; where research recommends otherwise, record it as a
+"deferred upgrade" rather than a plan item.
+
+## D1 — Hardware is frozen as-is. No purchases.
+Current, and only, hardware:
+- Raspberry Pi 5 (8 GB), official PSU, SD card
+- PCA9685 16-channel PWM servo driver @ I2C 0x40, 50 Hz (MODE2 must be forced to 0x04;
+  known batch defect: green V+ terminal may be internally disconnected)
+- INA260 current/voltage sensor @ I2C 0x41
+- Buck converter on the servo rail, 1000 uF cap across V+/GND
+- 10 hobby servos (0-3 legs, 4-9 arms)
+- USB microphone + speaker (plain; NO hardware-AEC mic array)
+- Optional 3.5" / 5" display; Pi CSI camera
+- NO Hailo AI HAT+, NO ReSpeaker/XMOS array, NO RP2040/Servo2040 co-processor,
+  NO serial-bus servos, NO external NPU box
+
+### Consequences that must be designed around, not wished away
+- **Echo cancellation must be software.** No hardware AEC exists, and the predecessor's
+  speaker bleed measured 0.65-0.80 of full scale. AEC3 (or PipeWire echo-cancel with a
+  properly wired reference/loopback) is mandatory for barge-in. This is now the single
+  highest-risk item in the MVP and needs an early spike.
+- **Servo smoothness must be solved in software on the PCA9685.** Jitter cannot be
+  offloaded to a real-time co-processor. Mitigations available: write-only-on-change,
+  eased target interpolation computed on the Pi, batched/blended I2C writes, avoiding
+  per-frame Python overhead, and deduplicating PWM register writes.
+- **Vision (Phase 2+) is CPU-only.** Presence/gaze at low frame rate, face recognition
+  at ~2 fps, image description via the cloud LLM's vision API. No local VLM.
+- **The servo rail and the Pi share a 5 V budget.** Power sequencing and per-joint
+  acceleration limits are safety-critical, not polish.
+
+## D2 — Greenfield repository.
+New repo `TARS-OS`. Clean-room code. Import ONLY validated assets: servo calibration
+values, movement JSON data, persona/character card, 3D print files, docs of record.
+No module code is copy-pasted from the fork.
+
+## D3 — Flask is dropped.
+FastAPI + WebSocket event bus + lightweight SPA (Svelte), served statically. No Node
+runtime on the robot.
+
+## D4 — Hybrid language architecture.
+Rust for the real-time core (audio I/O + AEC + servo/PWM loop + device bus), Python for
+skills, vision glue, memory and the web API. A Python-only fallback path must be
+documented for every Rust component, so the project stays maintainable by one person.
+
+## D5 — Commercial door stays open.
+Permissive licenses only. FORBIDDEN: InsightFace model weights (non-commercial),
+Coqui XTTS (CPML), TEN framework (license restricts end-user-device deployment),
+any CC-BY-NC component code. The fork's CC-BY-NC contributions and 3D files must not be
+vendored into TARS-OS.
+
+## D6 — MVP scope (revised by owner).
+MVP MUST INCLUDE:
+1. Fluid, wake-word-light conversation (the #1 complaint)
+2. **Memory** — local-first, human-like, with the provider/remote tier optional
+3. Expressive motion with emotion layering
+4. Display mode 1 (dialog + voice wave)
+5. New web UI (config, skills/MCP management, movement authoring)
+
+MVP EXCLUDES: vision (camera/face/object recognition, security mode), display mode 2
+(eye-following face), skill/MCP marketplace polish, local VLM.
+
+## Open question deferred to the R8 verdict
+Whether the Rust core is adopted immediately (recommended default: yes, limited to the
+audio + servo hot paths) or after a Python-only MVP proves the architecture. Decided when
+the design is presented, using R8's evidence.
+
+## D7 — TTS licence route (owner decision, recorded)
+Route **(a)**: **Piper (`piper1-gpl`, GPL-3.0) runs as a separate, replaceable process**
+(`tars-tts`). The Python core stays Apache-2.0. GPL obligations attach to that binary only and
+are documented in `THIRD-PARTY.md`.
+Rationale accepted by the owner: every credible local neural TTS reaches `espeak-ng` (GPL-3.0)
+for phonemisation, so "permissive only" and "an acceptable local voice" are in genuine conflict.
+Piper wins on CPU (RTF 0.12-0.14), size (~60 MB/voice) and coverage (English + Italian).
+Consequence: the project may NOT be described as "permissive only". It is
+"Apache-2.0 core + one documented GPL-3.0 component behind a process boundary".
+Routes (b) English-only non-espeak and (c) cloud-only remain available and require only a
+`TtsProvider` swap.
+
+## D8 — Language scope (owner asked what Parakeet is; default stands)
+**MVP is English-only**, `languages={'en'}` enforced at config load.
+- Default STT: `sherpa-onnx` streaming Zipformer int8 (~200 MB, streams, emits tokens+timestamps).
+- Italian moves to Phase 2 via **`parakeet-tdt-0.6b-v3`** (25 European languages incl. Italian,
+  FLEURS-IT 3.00% WER, CC-BY-4.0 weights, ~639 MB on disk, ~0.21 RTF on Pi 5 class hardware,
+  batch-not-streaming) at **1.5-2.0 GB RAM**, which displaces the local Qwen3-0.6B router.
+- Reversible at zero structural cost: STT sits behind `SttProvider` with a declared `languages`
+  set, so this is a plugin swap plus a RAM re-budget, not a redesign.
+- FORBIDDEN as Italian defaults (verified no Italian support): SenseVoice, Moonshine (all
+  versions), Paraformer, Parakeet-v2, Distil-Whisper, MeloTTS.
+
+## D9 — Spike review protocol (owner instruction)
+When **all** spikes (S1–S5) are complete, they are reviewed by **Astra (`codex/gpt-6.3-astra`, xhigh)**
+using the same drill applied to the design document:
+
+- **Round 1 — full, cold.** Astra receives the spike reports and evidence, not the design's
+  conclusions. Findings must be structured `{severity P0–P3, section, issue, failure_scenario,
+  suggested_fix, confidence: verified|inferred}`. No praise, no restating.
+- **Rounds 2..N — delta only, and ONLY the fixes.** The reviewer examines the specific findings from
+  the previous round and the code that changed. Everything already signed off is out of scope and must
+  not be re-raised. The *single* exception is a **genuinely new defect introduced by the fix** — new
+  code that creates a new failure mode (e.g. round 7's `AudioStall` turn-id guard, which did not exist
+  before the M1 fix and silently discarded the only audio-recovery path). A finding that merely restates
+  an earlier concern, widens an already-accepted trade-off, or asks for polish is **out of scope** and
+  is recorded as deferred rather than blocking.
+- **Pre-existing delta rules:** Astra receives the previous round's findings with a per-finding
+  disposition (FIXED / REJECTED+reason / DEFERRED) plus the change manifest, and is forbidden from
+  re-reviewing unchanged material or re-raising REJECTED findings without refuting the stated reason.
+  New findings are limited to: a fix that is defective, a fix that contradicts something else, or a
+  stated gate that is not actually testable.
+- **Astra must specifically check that each numeric gate was measured, not asserted**, that
+  measurement conditions are stated (device volume, mic, room, sample rate, AEC in path), and that any
+  claim of "measured" is supported by a reproducible script or command in the evidence file.
+- Convergence: stop when a round produces no new P0/P1. Where Astra and the design disagree, record a
+  CONTENTIOUS entry rather than silently picking one.
+- Astra was rate-limited earlier in this session ("try again at 6:25 PM"); re-check availability before
+  dispatching. Muse Ember (`pi/opencode-go/muse-ember-1.1-free`) is the standing second reviewer.
+
+## D10 — Review with Astra BEFORE expensive steps (owner instruction)
+No spike proceeds to an expensive/irreversible step (training runs, long downloads, multi-hour
+compute, hardware motion) until **Astra (`codex/gpt-6.3-astra`)** has reviewed the plan for that step.
+Purpose, in the owner's words: "we do not want to go through dead ends infinitely".
+
+This is a pre-flight gate, distinct from D9 (the post-spike review). The brief must state what has
+already been measured, what was already tried and failed, the exact next plan, and ask specifically
+what to test cheaply before committing compute. Two dead ends in S5 (evaluation harness; then
+"detects phrase, rejects nothing") are the reason this rule exists.
+
+## D11 — Standing model assignments (owner instruction)
+**Final review is ALWAYS Astra:**
+- `codex` / **`gpt-6.3-astra`** (`reasoningEffort: xhigh`) — the only reviewer whose sign-off counts.
+
+**Implementation work is done by one of:**
+- `antigravity` / **`gemini-4-hydrogen`** (`thought_level: xhigh`), or
+- `pi` / **`opencode-go/muse-ember-1.1-free`** (`thinking: xhigh`).
+
+**Fallback order (owner instruction):** if Ember fails — provider 5xx, exhausted balance, rate limit,
+or a dead run — **switch to Antigravity Hydrogen** rather than retrying the failing upstream. Do not
+stall the work waiting on a provider. A failed run that wrote nothing is simply re-dispatched; a failed
+run that left uncommitted work gets a checkpoint commit first, because a commit is the only thing a
+provider outage cannot take away.
+
+The orchestrator does not implement features itself; it writes plans, applies small corrections,
+and adjudicates. Every implementation work package must be reviewed by Astra before it is considered
+done, using the D9 drill (round 1 full and cold, then delta rounds restricted to verifying the previous
+round's findings and defects introduced by the fixes).
+
+Rationale, measured over this session: four of five spikes needed correction because the author of a
+measurement graded their own work. Separating implementer from reviewer is what caught the AEC default
+that silently reverted, the "0.000 Piper score" artefact, the contaminated "silence" recording, the
+"nothing can move" false claim, and the whisper-vs-gate-deadline bug.
+
+## D12 — Repository and push policy (owner instruction)
+- Development happens in a **new dedicated repo, local first**: `/Users/stefano/Projects/TARS-OS`,
+  `git init`'d, **no remote configured** until the owner says to push.
+- The predecessor repo `TARS-AI` is the research and evidence archive only. No TARS-OS code lives there,
+  and no TARS-AI module code is copied into it (D2).
+- Push happens once M1 has passed an Astra review. Target: **`sfiorini/TARS-OS`**, created **private**
+  initially — D5 keeps the commercial door open and the repo documents a GPL-3.0 TTS component, so a
+  public history is a deliberate later decision, not a default.
+- Evidence and reviews stay in `TARS-AI/research/tars-os/` (they reference the predecessor's code and
+  measurements) and are not pushed into the product repo.
+
+## D13 — Reviewer substitution when Astra's quota is exhausted (owner instruction)
+Astra (`codex/gpt-6.3-astra`) has a **5-hour allotment**. When it is exhausted:
+
+- **Substitute reviewer:** `pi` / **`opencode-go/glm-5.4`** with `thinking: max`.
+- Use it for **both** review modes: round-1 full/cold reviews, and the delta rounds that verify only the
+  previous round's findings plus defects those fixes introduced (D9 drill unchanged).
+- Do not stall the work waiting for a reset, and do not silently downgrade the review scope — the
+  substitute runs the same brief, the same finding format, and the same explicit sign-off line.
+
+**Safeguard on the reviewer of record.** Any package the substitute approves is marked
+`APPROVED (GLM-5.4, pending Astra confirmation)`. When Astra's quota resets, those packages get a
+Astra **delta** pass — the substitute's findings, the dispositions, and the code diff — not a full
+re-review. A substitute approval is therefore a green light to proceed, not a permanent sign-off.
+Conversely, a substitute **rejection** is treated exactly like an Astra rejection: it blocks.
+
+Rationale: five rounds of the same brief have shown that the value comes from an adversarial reader who
+is not the author, not from any specific model. But changing the reviewer of record mid-project is worth
+recording and worth re-confirming once, or a defect that a particular model happens to share would
+travel unreviewed.
+
+## D12 amendment — remote is live (private)
+`sfiorini/TARS-OS` now exists on GitHub as a **private** repository and `main` is pushed and tracking.
+
+- Remote URL is **HTTPS**, not SSH: the loaded SSH key is not authorised for this account
+  (`git@github.com: Permission denied (publickey)`), so `gh auth setup-git` supplies credentials instead.
+- Repository is private **until the MVP is stable**, per the owner's instruction; making it public is a
+  later, deliberate decision (D5 keeps the commercial door open and the repo documents a GPL-3.0 TTS
+  component).
+- Push cadence: after each approved package, not per commit. The review loop stays the gate on `main`;
+  the remote is a mirror of reviewed work, never a substitute for review.
+
+## D14 — Crew switch (owner instruction, 2026-12-14): Astra paused, two free reviewers
+
+- **Implementation and/or review:** keep `antigravity` / **`gemini-4-hydrogen`** (`thought_level: xhigh`)
+  — owner reports being "good on credits".
+- **Astra (`codex/gpt-6.3-astra`) is paused.** Its quota is the scarce resource; reviews move to **two
+  free-tier models** the owner will pick from the tested list below.
+- **Review rules unchanged** from D9/D11: round 1 full and cold; **round 2 onwards re-reviews the fixes
+  only** (plus defects the fixes introduced). Two reviewers run blind to each other; I merge and log
+  CONTENTIOUS items.
+- **Independence:** reviewers should differ from the implementer of the package under review.
+
+### Free models, all smoke-tested (one-token reply, no tools) — all 10 WORK
+
+| # | Provider | Model id | Result |
+|---|---|---|---|
+| 1 | opencode | `opencode/deepseek-v4.1-flash-free` | ✅ TARS-OK-1 |
+| 2 | opencode | `opencode/flint-v1.1-free` | ✅ TARS-OK-2 |
+| 3 | opencode | `opencode/hy4-flash-free` | ✅ TARS-OK-3 |
+| 4 | opencode | `opencode/iceman-free` | ✅ TARS-OK-4 |
+| 5 | opencode | `opencode/mimo-v2.6-flash-free` | ✅ TARS-OK-5 |
+| 6 | opencode | `opencode/muse-ember-1.1-free` | ✅ TARS-OK-6 |
+| 7 | opencode | `opencode/subq-savant-1.4-free` | ✅ TARS-OK-7 |
+| 8 | pi | `opencode-go/iceman-contributor-free` | ✅ TARS-OK-8 |
+| 9 | pi | `opencode-go/muse-ember-1.1-free` | ✅ TARS-OK-9 |
+| 10 | pi | `opencode-go/subq-savant-1.4-free` | ✅ TARS-OK-10 |
+
+Thinking-effort options vary per model (e.g. `muse-ember-1.1-free`: minimal…max; `flint`/`iceman`: no
+thinking option; `hy4-flash-free`: t3:default/none/high; `deepseek-v4.1-flash-free`, `subq-savant-1.4-free`:
+low/high/max). The owner will nominate which two become reviewers.
+
+
+### D14 final crew (owner instruction, 2026-12-14)
+- **Implementer:** `pi` / **`opencode-go/muse-ember-1.1-free`** (`thinking: xhigh`) — kept.
+- **Reviewers (parallel, blind to each other):**
+  - `antigravity` / **`gemini-4-hydrogen`** (`thought_level: xhigh`)
+  - `opencode` / **`opencode/deepseek-v4.1-flash-free`** (thinking: high)
+- **Reviewer fallbacks if either fails** (rate limit, 5xx, outage):
+  - `pi` / **`opencode-go/subq-savant-1.4-free`**, `thinking: max`
+  - and/or `opencode` / **`opencode/hy4-flash-free`**, thinking `high`
+- **Rules unchanged:** round 1 full and cold; round 2+ **fixes only** (plus defects the fixes introduce);
+  reviewers blind to each other; I merge and keep a CONTENTIOUS log for anything they disagree on.
+- **Astra remains paused** (D14 above) — its quota is not spent while these are available.
+
+## D15 — `pw-record` is the shipped capture mechanism (M2 P1, 2026-12-14)
+
+Design §5.1 named PortAudio/`sounddevice` on `pipewire-pulse` with a PyGObject+libpipewire
+fallback. Measured on the Pi: system PortAudio exposes only the raw ALSA hw device — no pulse
+hostapi (`device="pulse"` and `"echo_cancel_source"` both fail), and hw fallback is forbidden.
+**`pw-record --target echo_cancel_source` is the shipped capture path** (child process, explicit
+named node, link-asserted); the sounddevice backend stays fail-closed for images with a pulse
+hostapi (`TARS_AUDIO_BACKEND` selects). Accepted costs: no SCHED_FIFO 75 on the PCM thread,
+100 ms pipe chunking. Both reviewers accepted the deviation conditional on recording it here.
+
+## D16 — TTS voice = the owner's `TARS.onnx` (owner instruction, 2026-12-14)
+
+The owner confirms `TARS.onnx` (the custom Piper voice from the old fork, 77,063,376 bytes,
+22.05 kHz, `espeak` phonemes, 8 speakers, dataset `TARS_TrainingData`) is **his own asset**.
+It is the **default and shipping TTS voice** for TARS-OS; `en_US-joe-medium` (CC0) is dropped
+as the default.
+
+- SHA-256 `954528ea187933ab9008f47b31cbf871e6708a8f01a1205f62a504bafd4f9fc4` (robot copies
+  `~/TARS-AI/src/character/TARS/voice/TARS.onnx` and `~/voice-backups/TARS.onnx.orig` are
+  byte-identical); config `TARS.onnx.json` SHA-256
+  `7fe4a9edd3b913a44dee3419382d209c6bc16cd522ccd4af24fe953976928167`.
+- Weight file NOT committed to git; env-configurable voice dir + sha256 verification on load
+  (same pattern as the STT model / D15). `THIRD-PARTY.md` records it as **owner-supplied,
+  provenance confirmed by the owner** (the old fork's ATTRIBUTION.md documents no dataset
+  licence; on our side the owner's confirmation is the licence statement).
+- The versioned `tars_dsp.toml` §6.2 chain still applies on top of the voice.
+
+### D16 addendum — voice storage (owner, 2026-12-14)
+- **Piper voices ARE stored in the project** (committed in the TARS-OS repo alongside the DSP
+  manifest): `TARS.onnx` + `TARS.onnx.json` go in `models/` and ship with the repo, sha256-checked
+  on load. (The STT whisper model stays out of git — only the Piper voice is committed.)
+- **Fish Audio** cloud voice = a TARS voice from the Fish gallery selected by **reference id** in
+  config — a drop-in, **never stored** in the project. Each voice provider is a drop-in swap.
+
+### D16 addendum 2 — voice options and the future selector (owner, 2026-12-14)
+- **`TARS.onnx` is default.** `en_US-joe-medium` (CC0) is **kept as a secondary / backup /
+  fallback voice**, selectable by config (named voices registry, e.g. `tars` (default) and
+  `joe`), each with its own sha256 manifest.
+- Fallback is **explicit, not silent**: if the selected primary voice is missing/corrupt the
+  process logs an error and uses the configured fallback voice (or refuses if none is
+  configured) — never a silent swap.
+- **Deferred UI feature (later milestone):** a voice selector in the web UI that lists available
+  Piper voices, lets the owner **upload a new Piper voice** (`.onnx` + `.onnx.json`, drop-in) and
+  **select the active one**. Same drop-in model for cloud voices (reference id).
+
+## D17 — LLM brain = OmniRoute (`auto-fast-free`), provisional key (owner, 2026-12-15)
+
+- The turn engine's LLM goes through **OmniRoute** on the LAN: `http://192.168.254.24:20128/v1`
+  (the robot reaches it; verified 2026-12-15: `auto-fast-free` → gemini-3.5-flash-lite, TTFT
+  **753 ms**; `auto-smart-free` → 2.0 s; the existing TARS key is scoped to `cxa/gpt-6-luna`,
+  `deepseek-4.1-flash`, `hy4-flash`).
+- **Default model: `auto-fast-free`** (owner decision). Configurable: base_url, model, protocol
+  (OpenAI-compatible chat/completions **or** Anthropic messages — OmniRoute speaks both), and key,
+  so the upstream provider is swappable without code changes.
+- Key: **the working LibreChat bridge key is used provisionally** (in `/etc/tars/secrets.toml`,
+  0600, never in the repo) until a dedicated TARS-OS OmniRoute key exists; swap = config only.
+- OmniRoute is internal-network only for now; the owner may expose it publicly later — no code
+  change needed (base_url is config).
+
+### D17 addendum — base URL (owner, 2026-12-15)
+- **`TARS_LLM_BASE_URL = https://omniroute.fiorinis.com/v1`** (public HTTPS endpoint), not the LAN IP.
+  Verified from the robot: `GET /v1/models` 200 (0.33 s), `auto-fast-free` chat 200 (0.66 s, "OK").
+  The LAN address `http://192.168.254.24:20128/v1` also works if the public route is ever down.
+
+### D14 addendum — reviewer 2 provider change (observed 2026-12-15)
+- `opencode/deepseek-v4.1-flash-free` (opencode provider) stalled twice on long review tasks
+  (P4.5 R2: 1 item in 3.5 h; P5b R1: idle 4h18m) and `opencode/hy4-flash-free` stalled identically
+  (P5b R1 fallback: 1 item in 3h44m). All three were cancelled; the pi/opencode-go path
+  (`opencode-go/subq-savant-1.4-free`, thinking max) completed reviews promptly and did
+  independent worktree-revert verification.
+- **Standing reviewer 2 = `pi/opencode-go/subq-savant-1.4-free` (thinking max)** alongside Hydrogen.
+  deepseek-free / hy4-flash stay available for short checks only; do not assign long review
+  payloads to `opencode/*-free` without time-boxing.
+
+### D14 addendum — additional fallback reviewer (owner, 2026-12-15)
+- If both active reviewers (Hydrogen + subq-savant) are unavailable or stalled, the owner has
+  authorised **`codex` / `gpt-6-luna`** (provider `codex`, reasoningEffort per codex options) as a
+  further fallback reviewer. Same protocol: round 1 full/cold, round 2+ fixes only.
+
+## D18 — Entry points: always-on wake + tap, both configurable, never both off (owner, 2026-12-15)
+
+- **Always-on wake word is a shipped feature** (owner overrides the design §5.4 MVP deferral of
+  always-on; the touch/3 s armed window was a retreat based on evidence, now an explicit choice).
+  **Phrase stays "Hey TARS"** (owner-enrolled spotter). Detection stays local on the Pi.
+- **Tap (touch-to-talk) stays as a feature too.**
+- **Both are switchable on/off by configuration** (`TARS_WAKE_ALWAYS_ON`, `TARS_TAP_ENABLED`,
+  default **on**), and **they may never both be disabled** — config load refuses both-off, and a
+  runtime toggle refuses it too (fail closed, explicit error).
+- Runtime toggling through the authenticated web API (token + Origin), with the web shell able to
+  trigger a **tap** (`POST /api/tap`) and read/set the two entry flags.
+- Consequence accepted: with always-on on, anyone saying the wake phrase starts a turn (wake
+  bypasses the addressee gate). Design's always-on evidence gates (≥100 owner attempts/condition,
+  100–200 natural confusers, ≈30 h negatives) are to be measured and reported rather than assumed;
+  the detector is level-sensitive (normal voice hits, clipping misses).

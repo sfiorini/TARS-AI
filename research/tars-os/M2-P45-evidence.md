@@ -274,7 +274,7 @@ Reading:
   Run B) in one process -- retained arenas, not a second model set
   and not per-turn growth. Verdicts: MATCH on all 11 turns
   (same-session clips). Turn 6 `dropped=16000` is the capture-cap
-  front-drop (1.5 s pre-roll + 15 s speech = 16.5 s > cap), already
+  front-drop (1.5 s pre-roll + 15 s speech = 16.5 s, which EQUALS the 264000-sample cap; the observed dropped=16000 comes from the extra 1 s of silence pumped before StartTranscription (17.5 s total)), already
   accounted in trim offsets -- expected, not a fault.
 - **15 s embed latency: 820 ms median** (runs 823/820/820) for a
   full 15 s @16 kHz span -- **over the 64 KiB pw-record pipe budget**

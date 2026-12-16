@@ -1,0 +1,11 @@
+{
+  "name": "hey_tars",
+  "version": "v0.1",
+  "phrase": "hey tars",
+  "input": [
+    1,
+    16,
+    96
+  ],
+  "threshold_suggest": 0.5
+}

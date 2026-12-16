@@ -1,0 +1,4802 @@
+[
+ {
+  "file": "pos_0000.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0001.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0002.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0003.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0004.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0005.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0006.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0007.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0008.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0009.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0010.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0011.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0012.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0013.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0014.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0015.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0016.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0017.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0018.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0019.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0020.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0021.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0022.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0023.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0024.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0025.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0026.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0027.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0028.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0029.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0030.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0031.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0032.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0033.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0034.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0035.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0036.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0037.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0038.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0039.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0040.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0041.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0042.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0043.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0044.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0045.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0046.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0047.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0048.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0049.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0050.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0051.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0052.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0053.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0054.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0055.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0056.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0057.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0058.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0059.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0060.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0061.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0062.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0063.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0064.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0065.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0066.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0067.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0068.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0069.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0070.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0071.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0072.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0073.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0074.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0075.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0076.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0077.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0078.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0079.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0080.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0081.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0082.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0083.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0084.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0085.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0086.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0087.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0088.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0089.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0090.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0091.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0092.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0093.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0094.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0095.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0096.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0097.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0098.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0099.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0100.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0101.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0102.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0103.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0104.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0105.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0106.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0107.wav",
+  "phrase": "Hey TARS",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0108.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0109.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0110.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0111.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0112.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0113.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0114.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0115.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0116.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0117.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0118.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0119.wav",
+  "phrase": "Hey TARS",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0120.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0121.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0122.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0123.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0124.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0125.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0126.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0127.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0128.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0129.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0130.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0131.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0132.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0133.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0134.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0135.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0136.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0137.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0138.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0139.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0140.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0141.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0142.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0143.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0144.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0145.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0146.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0147.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0148.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0149.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0150.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0151.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0152.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0153.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0154.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0155.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0156.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0157.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0158.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0159.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0160.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0161.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0162.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0163.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0164.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0165.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0166.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0167.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0168.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0169.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0170.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0171.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0172.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0173.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0174.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0175.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0176.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0177.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0178.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0179.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0180.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0181.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0182.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0183.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0184.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0185.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0186.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0187.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0188.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0189.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0190.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0191.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0192.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0193.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0194.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0195.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0196.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0197.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0198.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0199.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0200.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0201.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0202.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0203.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0204.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0205.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0206.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0207.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0208.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0209.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0210.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0211.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0212.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0213.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0214.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0215.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0216.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0217.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0218.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0219.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0220.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0221.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0222.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0223.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0224.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0225.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0226.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0227.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0228.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0229.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0230.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0231.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0232.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0233.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0234.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0235.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0236.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0237.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0238.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0239.wav",
+  "phrase": "Hey, TARS.",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0240.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0241.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0242.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0243.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0244.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0245.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0246.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0247.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0248.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0249.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0250.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0251.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0252.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0253.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0254.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0255.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0256.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0257.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0258.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0259.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0260.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0261.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0262.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0263.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0264.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0265.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0266.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0267.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0268.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0269.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0270.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0271.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0272.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0273.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0274.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0275.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0276.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0277.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0278.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0279.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0280.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0281.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0282.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0283.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0284.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0285.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0286.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0287.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0288.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0289.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0290.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0291.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0292.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0293.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0294.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0295.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0296.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0297.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0298.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0299.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0300.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0301.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0302.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0303.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0304.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0305.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0306.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0307.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0308.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0309.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0310.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0311.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0312.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0313.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0314.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0315.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0316.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0317.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0318.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0319.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0320.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0321.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0322.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0323.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0324.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0325.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0326.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0327.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0328.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0329.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0330.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0331.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0332.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0333.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0334.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0335.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0336.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0337.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0338.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0339.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0340.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0341.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0342.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0343.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0344.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0345.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0346.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0347.wav",
+  "phrase": "Hey TARS!",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0348.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0349.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0350.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0351.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0352.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0353.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0354.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0355.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0356.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0357.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0358.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0359.wav",
+  "phrase": "Hey TARS!",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0360.wav",
+  "phrase": "hey tars",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0361.wav",
+  "phrase": "hey tars",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0362.wav",
+  "phrase": "hey tars",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0363.wav",
+  "phrase": "hey tars",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0364.wav",
+  "phrase": "hey tars",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0365.wav",
+  "phrase": "hey tars",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0366.wav",
+  "phrase": "hey tars",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0367.wav",
+  "phrase": "hey tars",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0368.wav",
+  "phrase": "hey tars",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0369.wav",
+  "phrase": "hey tars",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0370.wav",
+  "phrase": "hey tars",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0371.wav",
+  "phrase": "hey tars",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0372.wav",
+  "phrase": "hey tars",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0373.wav",
+  "phrase": "hey tars",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0374.wav",
+  "phrase": "hey tars",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0375.wav",
+  "phrase": "hey tars",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0376.wav",
+  "phrase": "hey tars",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0377.wav",
+  "phrase": "hey tars",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0378.wav",
+  "phrase": "hey tars",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0379.wav",
+  "phrase": "hey tars",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0380.wav",
+  "phrase": "hey tars",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0381.wav",
+  "phrase": "hey tars",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0382.wav",
+  "phrase": "hey tars",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0383.wav",
+  "phrase": "hey tars",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0384.wav",
+  "phrase": "hey tars",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0385.wav",
+  "phrase": "hey tars",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0386.wav",
+  "phrase": "hey tars",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0387.wav",
+  "phrase": "hey tars",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0388.wav",
+  "phrase": "hey tars",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0389.wav",
+  "phrase": "hey tars",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0390.wav",
+  "phrase": "hey tars",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0391.wav",
+  "phrase": "hey tars",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0392.wav",
+  "phrase": "hey tars",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0393.wav",
+  "phrase": "hey tars",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0394.wav",
+  "phrase": "hey tars",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0395.wav",
+  "phrase": "hey tars",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0396.wav",
+  "phrase": "hey tars",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0397.wav",
+  "phrase": "hey tars",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0398.wav",
+  "phrase": "hey tars",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0399.wav",
+  "phrase": "hey tars",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0400.wav",
+  "phrase": "hey tars",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0401.wav",
+  "phrase": "hey tars",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0402.wav",
+  "phrase": "hey tars",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0403.wav",
+  "phrase": "hey tars",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0404.wav",
+  "phrase": "hey tars",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0405.wav",
+  "phrase": "hey tars",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0406.wav",
+  "phrase": "hey tars",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0407.wav",
+  "phrase": "hey tars",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0408.wav",
+  "phrase": "hey tars",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0409.wav",
+  "phrase": "hey tars",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0410.wav",
+  "phrase": "hey tars",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0411.wav",
+  "phrase": "hey tars",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0412.wav",
+  "phrase": "hey tars",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0413.wav",
+  "phrase": "hey tars",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0414.wav",
+  "phrase": "hey tars",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0415.wav",
+  "phrase": "hey tars",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0416.wav",
+  "phrase": "hey tars",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0417.wav",
+  "phrase": "hey tars",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0418.wav",
+  "phrase": "hey tars",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0419.wav",
+  "phrase": "hey tars",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0420.wav",
+  "phrase": "hey tars",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0421.wav",
+  "phrase": "hey tars",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0422.wav",
+  "phrase": "hey tars",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0423.wav",
+  "phrase": "hey tars",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0424.wav",
+  "phrase": "hey tars",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0425.wav",
+  "phrase": "hey tars",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0426.wav",
+  "phrase": "hey tars",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0427.wav",
+  "phrase": "hey tars",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0428.wav",
+  "phrase": "hey tars",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0429.wav",
+  "phrase": "hey tars",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0430.wav",
+  "phrase": "hey tars",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0431.wav",
+  "phrase": "hey tars",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0432.wav",
+  "phrase": "hey tars",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0433.wav",
+  "phrase": "hey tars",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0434.wav",
+  "phrase": "hey tars",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0435.wav",
+  "phrase": "hey tars",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0436.wav",
+  "phrase": "hey tars",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0437.wav",
+  "phrase": "hey tars",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0438.wav",
+  "phrase": "hey tars",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0439.wav",
+  "phrase": "hey tars",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0440.wav",
+  "phrase": "hey tars",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0441.wav",
+  "phrase": "hey tars",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0442.wav",
+  "phrase": "hey tars",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0443.wav",
+  "phrase": "hey tars",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0444.wav",
+  "phrase": "hey tars",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0445.wav",
+  "phrase": "hey tars",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0446.wav",
+  "phrase": "hey tars",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0447.wav",
+  "phrase": "hey tars",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0448.wav",
+  "phrase": "hey tars",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0449.wav",
+  "phrase": "hey tars",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0450.wav",
+  "phrase": "hey tars",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0451.wav",
+  "phrase": "hey tars",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0452.wav",
+  "phrase": "hey tars",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0453.wav",
+  "phrase": "hey tars",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0454.wav",
+  "phrase": "hey tars",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0455.wav",
+  "phrase": "hey tars",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0456.wav",
+  "phrase": "hey tars",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0457.wav",
+  "phrase": "hey tars",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0458.wav",
+  "phrase": "hey tars",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0459.wav",
+  "phrase": "hey tars",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0460.wav",
+  "phrase": "hey tars",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0461.wav",
+  "phrase": "hey tars",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0462.wav",
+  "phrase": "hey tars",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0463.wav",
+  "phrase": "hey tars",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0464.wav",
+  "phrase": "hey tars",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0465.wav",
+  "phrase": "hey tars",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0466.wav",
+  "phrase": "hey tars",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0467.wav",
+  "phrase": "hey tars",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0468.wav",
+  "phrase": "hey tars",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0469.wav",
+  "phrase": "hey tars",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0470.wav",
+  "phrase": "hey tars",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0471.wav",
+  "phrase": "hey tars",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0472.wav",
+  "phrase": "hey tars",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0473.wav",
+  "phrase": "hey tars",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0474.wav",
+  "phrase": "hey tars",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0475.wav",
+  "phrase": "hey tars",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0476.wav",
+  "phrase": "hey tars",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0477.wav",
+  "phrase": "hey tars",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0478.wav",
+  "phrase": "hey tars",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0479.wav",
+  "phrase": "hey tars",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0480.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0481.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0482.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.8,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0483.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0484.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0485.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.8,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0486.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0487.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0488.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.8,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0489.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0490.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0491.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.8,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0492.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0493.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0494.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.86,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0495.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0496.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0497.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.86,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0498.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0499.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0500.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.86,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0501.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0502.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0503.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.86,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0504.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0505.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0506.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.92,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0507.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0508.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0509.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.92,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0510.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0511.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0512.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.92,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0513.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0514.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0515.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.92,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0516.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0517.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0518.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.97,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0519.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0520.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0521.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.97,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0522.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0523.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0524.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.97,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0525.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0526.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0527.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.97,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0528.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0529.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0530.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.0,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0531.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0532.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0533.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.0,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0534.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0535.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0536.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.0,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0537.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0538.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0539.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.0,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0540.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0541.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0542.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.03,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0543.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0544.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0545.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.03,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0546.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0547.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0548.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.03,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0549.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0550.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0551.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.03,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0552.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0553.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0554.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.08,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0555.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0556.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0557.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.08,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0558.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0559.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0560.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.08,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0561.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0562.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0563.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.08,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0564.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0565.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0566.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.14,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0567.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0568.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0569.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.14,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0570.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0571.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0572.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.14,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0573.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0574.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0575.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.14,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0576.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0577.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0578.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.2,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0579.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0580.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0581.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.2,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0582.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0583.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0584.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.2,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0585.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0586.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0587.wav",
+  "phrase": "Hey Tars?",
+  "ls": 1.2,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0588.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0589.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0590.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.88,
+  "nw": 0.35,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0591.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0592.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0593.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.88,
+  "nw": 0.55,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0594.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0595.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0596.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.88,
+  "nw": 0.75,
+  "nww": 1.0,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0597.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 0.6,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0598.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 0.8,
+  "kind": "pos"
+ },
+ {
+  "file": "pos_0599.wav",
+  "phrase": "Hey Tars?",
+  "ls": 0.88,
+  "nw": 0.95,
+  "nww": 1.0,
+  "kind": "pos"
+ }
+]

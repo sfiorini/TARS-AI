@@ -568,8 +568,8 @@ bounded extreme on the hot side); offline s1b30 one clip at
 "Yes?" remains excluded from measurable counts (sub-0.4 s −inf
 gating artifact; padded −19.22 LUFS documented in §8). A future
 run fails this gate if the median or TP bound misses, or if an
-outlier appears that is not on this list / beyond the observed
-hot-side bound (−14.70). Chain constants unchanged (v5); no
+outlier appears that is not on this list / hotter than the observed
+hot-side extremes (prodpipe run 1 −14.80; offline s1b30 −14.70). Chain constants unchanged (v5); no
 re-measurement was needed because the restated gate is checked
 against the already-measured runs above.
 
