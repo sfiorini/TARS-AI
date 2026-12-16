@@ -417,3 +417,26 @@ as the default.
   M4 closed → M5 Accepted-limitations → M6 Motion → M7 Skills → M8 MCP → M9 Display & soak →
   M10 Docs & user guide site (public repo, MIT, MkDocs Material — D21) → M11 Owner Training →
   Phase 2 (Perception) → Phase 3 (Presence & depth). Plans/STATE/design updated.
+
+## D23 — MVP provider scope: local-only TTS/STT, selectable voice profiles; cloud providers are post-MVP (owner, 2026-12-16)
+
+- **MVP is local and fast only:** TTS = Piper (`tars.onnx` / optional `joe` fallback) in `tars-tts`;
+  STT = local sherpa-onnx whisper `base.en`. No cloud TTS or cloud STT provider is required for MVP,
+  and none blocks an MVP milestone.
+- **Voice is user-selectable via voice profiles, and documented.** A *voice profile* selects the
+  pipeline's audible character: voice model (shipped Piper voices, drop-in `.onnx`+`.onnx.json`
+  supported per D16 addendum), speaker id, and **DSP profile** — `tars` (v5 character chain,
+  default), `natural` (transparent), and `classic` (reproduction of the old fork's piper chain:
+  Piper default speaker 0 + SoX-style `pitch -50` + mild flanger + peak −3 dBFS, no ring-mod /
+  band-limit / heavy compression — the owner's reference "real TARS" voice). Switching is config
+  (env/drop-in) now; a **voice-profile selector (authenticated API + minimal UI)** is added to the
+  roadmap before documentation (M9 Display & soak scope) and documented in M10. All profile values,
+  measurements and limitations are documented.
+- **Post-MVP provider expansion (additive, same registry pattern):** Phase 2 adds a second, then third
+  provider for TTS (e.g. Fish Audio cloud with reference id — confirmed reachable from the robot with
+  the old fork key, 200 OK ~0.6 s PCM streaming; D16 reference-id-only rule), and likewise alternative
+  STT providers (cloud and local, Italian via Parakeet), all config/secrets based, never storing
+  provider voices/keys in the repo. Nothing about the MVP architecture precludes them: providers are
+  registry entries selected by env/config.
+- **M11 Owner Training remains the last MVP milestone** (owner-present evidence gates and voice/voice
+  profile tuning by ear).
