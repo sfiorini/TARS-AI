@@ -1,0 +1,13 @@
+{
+  "seed_100x50_ms": 105.1,
+  "entities_payload_100": {
+    "median_ms": 18.416,
+    "p95_ms": 21.59
+  },
+  "facts_payload_50": {
+    "median_ms": 0.335,
+    "p95_ms": 0.347
+  },
+  "entities_payload_rows": 100,
+  "facts_payload_rows": 50
+}

@@ -369,3 +369,18 @@ as the default.
 - Roadmap now: M4 residual hygiene → M5 owner evidence gates → M6 accepted-limitations record &
   guards → M7 Motion → M8 Skills → M9 MCP → M10 Display & soak → **M11 docs + user guide site** →
   Phase 2 → Phase 3.
+
+## M4 P2 decision record — freed-rowid aliasing stays deferred (2026-12-16)
+
+- `memory_index.id` is `INTEGER PRIMARY KEY` without AUTOINCREMENT; `memory_vec` carries `doc_id` +
+  `is_active` without provenance. A freed rowid reused by a new active `memory_index` row during a
+  `sqlite-vec`-less interval can alias a stale vec row (SQLite reuses an INTEGER PRIMARY KEY only on
+  max-rowid deletion or 64-bit wraparound).
+- **Decision: no schema change in M4; stay deferred.** Implemented mitigations (precise):
+  recall over-fetch (`over_fetch=3`, `k_inner = over_fetch * top_k`) absorbs orphan/inactive KNN
+  slots but does not catch an already-aliased active row; `store_embedding(expected_text=...)` plus
+  the fresh `is_active` read close the async-worker reuse window; reconcile-on-open purges un-reused
+  orphans when vec loads.
+- **Revisit trigger:** a concrete wrong recall hit reproduced locally → schema v2 candidate
+  (AUTOINCREMENT or provenance column). Evidence: `docs/plans/2026-12-16-m4-residual-hygiene.md` P2,
+  `research/tars-os/M4-evidence.md` P2c, `docs/STATE.md` §7.

@@ -1,5 +1,6 @@
-import json, statistics, sys, time
-sys.path.insert(0, "/home/stefano/tars-os-test/src")
+import json, os, pathlib, statistics, sys, time
+# Portable: uses TARS_SRC when set, else the Pi scratch checkout.
+sys.path.insert(0, os.environ.get("TARS_SRC", "/home/stefano/tars-os-test/src"))
 from tarsos.memory import MemoryStore
 from tarsos.memory_api import _entities_payload, _facts_payload
 s = MemoryStore(":memory:")

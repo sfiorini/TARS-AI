@@ -1,12 +1,12 @@
 {
-  "seed_100x50_ms": 340.0,
+  "seed_100x50_ms": 328.6,
   "entities_payload_100": {
-    "median_ms": 56.684,
-    "p95_ms": 68.352
+    "median_ms": 55.244,
+    "p95_ms": 59.688
   },
   "facts_payload_50": {
-    "median_ms": 0.989,
-    "p95_ms": 1.037
+    "median_ms": 0.963,
+    "p95_ms": 0.998
   },
   "entities_payload_rows": 100,
   "facts_payload_rows": 50
