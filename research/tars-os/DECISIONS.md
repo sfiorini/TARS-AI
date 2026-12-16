@@ -498,3 +498,8 @@ subq (+ paid Astra/luna on owner request). M6 P2 dispatched to `opencode/flint-v
 - `subq-savant-1.4-free` (`pi` / `opencode-go`) belongs to the free-model priority list (owner
   addendum; placed at #7 after the six named models; move up on request). Global AGENTS + STATE §3
   updated. Probe confirms it works on `pi` (thinking high).
+
+### D14 addendum 7 — Hydrogen workhorse first in crew priority (owner, 2026-12-16)
+- `antigravity/gemini-4-hydrogen` (thought_level xhigh) is the workhorse and takes precedence whenever
+  its Antigravity quota is available; when quota-exhausted the free list (deepseek → muse-ember →
+  hy4 → flint → iceman → mimo → subq-savant) applies. Recorded in global AGENTS + STATE §3.
