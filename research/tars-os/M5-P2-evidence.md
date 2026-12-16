@@ -11,7 +11,7 @@
   - gate `--dry-run --out-dir <tmp>/out_gate`: plan JSON, **rc=0**, `test -e out_gate → ABSENT`.
   - voice `--dry-run --session m5-dry --out-dir <tmp>/out_voice` (no `--db`/`--live`): error JSON
     `"no --db and no --live: refusing to guess a memory DB"`, **rc=2**.
-  - voice `--dry-run --session m5-dry --db <tmp>/dry.db --dry-run --out-dir <tmp>/out_voice`: plan
+  - voice `--dry-run --session m5-dry --db <tmp>/dry.db --out-dir <tmp>/out_voice`: plan
     JSON (`probe: harbor4373`, sentences, checks, note "dry-run opens no DB and prompts nobody"),
     **rc=0**, `dry.db ABSENT`, `out_voice ABSENT`.
   - second_speaker `--clips <tmp>/clips --dry-run --out-dir <tmp>/out_ss`: synthetic vectors
@@ -24,7 +24,7 @@
     the test) and `out_lu/m5_long_utterance_*.json`; no gate/voice/second-speaker out-dirs, no
     dry.db.**
 - **Provenance note (reviewer P3):** `5f2d031` (D21 MIT licence + M11 MkDocs plan) sits between
-  `b8c028d` and the two post-approval nit commits: `df6571f` added the those three P1-R2 P3 fixes +
+  `b8c028d` and the two post-approval nit commits: `df6571f` added those three P1-R2 P3 fixes +
   the new baseline-None test (initially missing `_load`), and `17f3b49` fixed the test to load
   `m5_always_on_gate` via `_load`. No `src/`, `deploy/`, or service changes in any of them.
 - **Preconditions / operational notes for M5 P3 acquired during P2 (reviewer P3):**
