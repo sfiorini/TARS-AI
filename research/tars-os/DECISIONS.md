@@ -503,3 +503,6 @@ subq (+ paid Astra/luna on owner request). M6 P2 dispatched to `opencode/flint-v
 - `antigravity/gemini-4-hydrogen` (thought_level xhigh) is the workhorse and takes precedence whenever
   its Antigravity quota is available; when quota-exhausted the free list (deepseek → muse-ember →
   hy4 → flint → iceman → mimo → subq-savant) applies. Recorded in global AGENTS + STATE §3.
+
+### D14 addendum 8 (probe, 2026-12-17) — Hydrogen quota reset / back as workhorse
+- `antigravity/gemini-4-hydrogen` (`thought_level: xhigh`) probe returned **OK** (`gemini-4-hydrogen-xhigh`); quota reset. Per the owner's 2026-12-16 reminder, workhorse role reverts to Hydrogen for new tasks (used immediately for voice-02 R1 fixes 4–10). One free (`opencode/iceman-free`) continuation failed mid-run with "Account authentication is unavailable"; prior free run partially landed Fixes 1–3 (`1c9c14c`, `84e4e6f`, `ab98ec4`) and left partial Fix 4; one child returned an unrelated gif-creator payload (ignored).
