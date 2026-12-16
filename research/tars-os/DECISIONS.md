@@ -506,3 +506,7 @@ subq (+ paid Astra/luna on owner request). M6 P2 dispatched to `opencode/flint-v
 
 ### D14 addendum 8 (probe, 2026-12-17) — Hydrogen quota reset / back as workhorse
 - `antigravity/gemini-4-hydrogen` (`thought_level: xhigh`) probe returned **OK** (`gemini-4-hydrogen-xhigh`); quota reset. Per the owner's 2026-12-16 reminder, workhorse role reverts to Hydrogen for new tasks (used immediately for voice-02 R1 fixes 4–10). One free (`opencode/iceman-free`) continuation failed mid-run with "Account authentication is unavailable"; prior free run partially landed Fixes 1–3 (`1c9c14c`, `84e4e6f`, `ab98ec4`) and left partial Fix 4; one child returned an unrelated gif-creator payload (ignored).
+
+### D14 addendum 9 (2026-12-17) — Hydrogen probe OK but quota still exhausted; free fallback
+- Hydrogen probe (tiny task) answered OK, but the immediate real task failed: "Antigravity quota for this period … Resets in 118h44m48s." So Hydrogen remains unusable until reset (~2026-12-22); do not count a tiny probe as quota available.
+- Free probes: `opencode/iceman-free` OK (earlier "Account authentication is unavailable" was transient) and `pi/opencode-go/subq-savant-1.4-free` OK. Voice-02 Fixes 4–10 dispatched to `opencode/iceman-free`.
