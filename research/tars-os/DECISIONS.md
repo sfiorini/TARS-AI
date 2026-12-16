@@ -456,3 +456,22 @@ as the default.
   continues to review with subq-savant** (Hydrogen cannot review its own implementation — the second
   review slot uses subq-savant + the other fallbacks; round-1 cold reviews of implementation work will
   be done by subq-savant and `codex/gpt-6-luna` where subq alone is insufficient).
+
+### D5 addendum — M6 motion assets: fork CC-BY-NC movement data not vendored (orchestrator ruling, 2026-12-16)
+- M6 P1 surfaced a D2/D5 conflict: the fork's `movements_defaults.json` is **CC-BY-NC 4.0**, and D5
+  forbids vendoring the fork's CC-BY-NC contributions into TARS-OS (MIT). D5 wins (D2's "movement
+  JSON data" import clause applies only to permissively-licensed/owner-supplied data).
+- Therefore: the 33 migrated fork-derived clips are **removed from the repo** (clearance report kept
+  only in this archive: `motion-fork-migration-report.md`); TARS-OS ships **original clean-room MIT
+  motions** (`models/motions/`); `scripts/migrate_movements_v1.py` remains a local owner tool that
+  converts the owner's own fork data into a gitignored local directory (non-distributed). Servo
+  calibration values (`models/tars_servo.toml`) are D2-importable facts and stay.
+- Owner may later choose to request fork permission or keep the original MIT motion set; until then
+  the local migration is the only path to fork_data clips. Also noted: Ember via `opencode/muse-ember-1.1-free`
+  responds correctly (the `pi/opencode-go` id is the deprecated one).
+
+### D14 addendum 3 — working implementer id (observed 2026-12-16)
+- `opencode` provider / `opencode/muse-ember-1.1-free` (variant xhigh) works; `pi/opencode-go/muse-ember-1.1-free`
+  returns 410 and `opencode-go/muse-ember-1.1` is unadvertised. While Hydrogen's antigravity quota is
+  exhausted (~131 h), the implementer is `opencode/muse-ember-1.1-free`; reviewers = subq-savant +
+  codex/gpt-6-luna (fallback).
