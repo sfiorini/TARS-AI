@@ -475,3 +475,12 @@ as the default.
   returns 410 and `opencode-go/muse-ember-1.1` is unadvertised. While Hydrogen's antigravity quota is
   exhausted (~131 h), the implementer is `opencode/muse-ember-1.1-free`; reviewers = subq-savant +
   codex/gpt-6-luna (fallback).
+
+### D14 addendum 4 — free-model crew priority (owner, 2026-12-16; credits low)
+- Free models available in `opencode` (and/or `pi`/`opencode-go`), in priority order high→low:
+  1 `deepseek-v4.1-flash-free` · 2 `muse-ember-1.1-free` · 3 `hy4-flash-free` ·
+  4 `flint-v1.1-free` · 5 `iceman-free` · 6 `mimo-v2.6-flash-free`.
+- Crew roles (implementer + 2 blind reviewers) take distinct models walking the list from the top;
+  paid models (Astra/Hydrogen/Luna) only on owner request or if the free list is unusable. Historical
+  caution retained: deepseek/hy4 stalled on long review payloads; time-box and verify. Recorded in
+  global AGENTS.md and STATE §3.
