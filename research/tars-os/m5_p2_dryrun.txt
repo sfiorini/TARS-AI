@@ -1,0 +1,112 @@
+== gate --dry-run
+{
+  "dry_run": true,
+  "mode": "attempt",
+  "out_dir": "/tmp/m5p2.GdJQ/out1",
+  "window_s": 8.0,
+  "target": 100,
+  "max_minutes": 90.0,
+  "passive_hours": null,
+  "precondition": "not checked in dry-run; touches nothing"
+}
+rc=0
+== voice --dry-run
+{
+  "error": "no --db and no --live: refusing to guess a memory DB"
+}
+rc=2
+== second_speaker --dry-run
+{
+  "mode": "clips",
+  "synthetic": true,
+  "dry_run": true,
+  "counts": {
+    "owner": 1,
+    "other": 1,
+    "unlabeled": 0
+  },
+  "owner_owner": {
+    "count": 0,
+    "min": null,
+    "p5": null,
+    "median": null,
+    "p95": null,
+    "max": null,
+    "thresholds": {
+      "match": 0,
+      "grey": 0,
+      "mismatch": 0
+    }
+  },
+  "other_other": {
+    "count": 0,
+    "min": null,
+    "p5": null,
+    "median": null,
+    "p95": null,
+    "max": null,
+    "thresholds": {
+      "match": 0,
+      "grey": 0,
+      "mismatch": 0
+    }
+  },
+  "owner_other": {
+    "count": 1,
+    "min": 0.21987185800040585,
+    "p5": 0.21987185800040585,
+    "median": 0.21987185800040585,
+    "p95": 0.21987185800040585,
+    "max": 0.21987185800040585,
+    "thresholds": {
+      "match": 0,
+      "grey": 1,
+      "mismatch": 0
+    }
+  },
+  "match_threshold": 0.3,
+  "mismatch_threshold": 0.1
+}
+rc=0
+== long_utterance --dry-run
+{
+  "mode": "dry-run",
+  "synthetic": true,
+  "capture_s": 12.0,
+  "vad_source": "energy(-40dBFS,32msRMS)",
+  "voiced": true,
+  "span_start_s": 0.0,
+  "span_end_s": 12.0,
+  "voiced_span_s": 12.0,
+  "voiced_active_s": 12.0,
+  "over_10s": true,
+  "budget_ms": 341.0,
+  "embed_ms": 0.011,
+  "embed_minus_budget_ms": -340.989,
+  "embed_input_s": 12.0,
+  "status": "synthetic dry-run: embed timing is NOT a real CAM++ measurement",
+  "embed_dim": 4,
+  "out_file": "/tmp/m5p2.GdJQ/out4/m5_long_utterance_20261216T043835.json"
+}
+rc=0
+{
+  "dry_run": true,
+  "session": "m5-dry",
+  "probe": "harbor4373",
+  "sentences": {
+    "remember": "Remember my favourite code word is harbor4373.",
+    "recall": "What is my favourite code word?",
+    "reminder": "Remind me in 60 seconds to say the word harbor4373 out loud."
+  },
+  "db": "/tmp/m5p2v.07bE/dry.db",
+  "checks": [
+    "fact_persisted",
+    "recall_question_seen",
+    "recall_contains_probe",
+    "reminder_created",
+    "reminder_fired",
+    "reminder_spoken_evidence",
+    "turns_present"
+  ],
+  "note": "dry-run opens no DB and prompts nobody"
+}
