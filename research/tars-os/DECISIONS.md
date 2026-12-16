@@ -401,3 +401,19 @@ as the default.
 - **Site URL:** `https://sfiorini.github.io/TARS-OS/`. Plan updated:
   `docs/plans/2026-12-16-m11-docs-site.md`. MkDocs licence (BSD-2-Clause), mkdocs-material (MIT),
   pymdown-extensions (MIT) to be recorded in `THIRD-PARTY.md` at M11 P3.
+
+## D22 — Owner-present evidence gates postponed to the end as "Owner Training" (M11); milestones renumbered (owner, 2026-12-16)
+
+- The owner-present evidence gates (D18 always-on attempts ≥100/condition + confusers + ≈30 h
+  negatives, voice memory/reminder demo, second-speaker calibration, real-pipe >10 s verdict embed,
+  S4 continuous-synthesis thermal rerun) are **postponed to the final pre-Phase-2 milestone**, named
+  **Owner Training** (owner also called it "user training"). Their harness scripts (`scripts/m5_*.py`,
+  names kept as historical label) are already built, approved 2/2 and shipped (former M5 P1/P2);
+  the supervised session + passive soak (former P3) and threshold decisions (P4) wait there for the
+  owner's explicit "go".
+- **Milestones renumbered:** old M6 Accepted-limitations → **M5**; old M7 Motion → **M6**;
+  old M8 Skills → **M7**; old M9 MCP → **M8**; old M10 Display & soak → **M9**; old M11
+  Documentation & user guide site → **M10**; **M11 Owner Training** (was old M5 P3/P4). Order:
+  M4 closed → M5 Accepted-limitations → M6 Motion → M7 Skills → M8 MCP → M9 Display & soak →
+  M10 Docs & user guide site (public repo, MIT, MkDocs Material — D21) → M11 Owner Training →
+  Phase 2 (Perception) → Phase 3 (Presence & depth). Plans/STATE/design updated.
