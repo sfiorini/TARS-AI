@@ -330,3 +330,21 @@ as the default.
   bypasses the addressee gate). Design's always-on evidence gates (≥100 owner attempts/condition,
   100–200 natural confusers, ≈30 h negatives) are to be measured and reported rather than assumed;
   the detector is level-sensitive (normal voice hits, clipping misses).
+
+## D19 — Milestone renumbering: residuals promoted to M4/M5/M6 (owner, 2026-12-16)
+
+- The residual debts from M2/M3 are promoted to their own milestones **ahead of Motion**, under the
+  same drill (plan → packages → two blind reviewers → 2/2 before deploy → evidence archived):
+  - **M4 Residual hygiene** (`docs/plans/2026-12-16-m4-residual-hygiene.md`) — cheap, no owner
+    present: consolidation scheduler re-gate + `reminders_truncated` boundary; Pi memory-stack
+    RSS vs `MemoryMax=1G` + API latency + freed-rowid deferral record; reboot with a pending reminder.
+  - **M5 Owner-present evidence gates** (`docs/plans/2026-12-16-m5-owner-evidence-gates.md`) —
+    harness scripts → dry-run → supervised session + passive soak: D18 always-on gates (≥100
+    attempts/condition, confusers, ≈30 h negatives), voice memory/reminder demo, second-speaker
+    calibration, real-pipe >10 s verdict embed, S4 continuous-synthesis thermal rerun → threshold
+    decisions. Owner-present steps are never launched in the same turn as their explanation.
+  - **M6 Accepted-limitations record & guards** (`docs/plans/2026-12-16-m6-accepted-limitations.md`) —
+    `docs/limitations.md` register (evidence, decision, revisit trigger per accepted MVP limitation)
+    + guard tests + closure evidence.
+- **Renumbered:** Motion → **M7**; Skills → **M8**; MCP → **M9**; Display & soak → **M10**; then
+  Phase 2 (Perception) and Phase 3 (Presence & depth). Design §17/§11/§18 and STATE updated.
