@@ -1,0 +1,75 @@
+{
+  "flanger": {
+    "min_delay_ms": 4.988662131519274,
+    "max_delay_ms": 7.98185941043084,
+    "median_ripple_dB": 15.045749785139382
+  },
+  "bypass": [
+    -366.26776112688196,
+    -360.7267257367472
+  ],
+  "ring": [
+    -21.08715324645185,
+    -21.08715324645185
+  ],
+  "pitch_only": {
+    "input": [
+      94.5,
+      147
+    ],
+    "rubberband": [
+      91.9,
+      135
+    ],
+    "sox": [
+      91.9,
+      148
+    ],
+    "r_and_lag_ms": [
+      0.20256810904339514,
+      -3.1746031746031744
+    ]
+  },
+  "v5": {
+    "anull": {
+      "crest": 16.154390197628526,
+      "band_ratio": -22.67966512640389
+    },
+    "rubberband=pitch=0.9439:formant=preserved": {
+      "crest": 16.987862712350733,
+      "band_ratio": -22.815765865426325
+    },
+    "highpass=f=180": {
+      "crest": 18.253361888675702,
+      "band_ratio": -21.769942148362222
+    },
+    "equalizer=f=420:width_type=q:width=1.2:g=-3.0": {
+      "crest": 19.247238696432518,
+      "band_ratio": -20.276589904917582
+    },
+    "equalizer=f=2400:width_type=q:width=1.4:g=3.5": {
+      "crest": 20.327113230862672,
+      "band_ratio": -20.457308458365763
+    },
+    "lowpass=f=4800": {
+      "crest": 20.413655254284603,
+      "band_ratio": -29.95999004723418
+    },
+    "aeval='0.85*val(0)+0.15*val(0)*sin(2*PI*32*t)'": {
+      "crest": 21.595670732136448,
+      "band_ratio": -29.923292090118604
+    },
+    "acompressor=threshold=-24dB:ratio=6:attack=5:release=80:makeup=10.75dB": {
+      "crest": 19.32728614664484,
+      "band_ratio": -23.558726898069203
+    },
+    "asoftclip=type=tanh:param=1.5": {
+      "crest": 14.97145073091936,
+      "band_ratio": -23.28868979976952
+    },
+    "alimiter=limit=0.78:attack=2:release=40:level=0": {
+      "crest": 13.547402629827367,
+      "band_ratio": -23.267842503921294
+    }
+  }
+}

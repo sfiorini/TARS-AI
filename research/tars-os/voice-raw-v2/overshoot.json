@@ -1,0 +1,646 @@
+{
+  "kits": [
+    {
+      "file": "sp0.wav",
+      "seconds": 2.4729,
+      "peak64": 1.0186636447906494,
+      "over": 2,
+      "rail16": 2,
+      "total": 118701
+    },
+    {
+      "file": "sp1.wav",
+      "seconds": 2.5658,
+      "peak64": 1.0005141496658325,
+      "over": 1,
+      "rail16": 1,
+      "total": 123159
+    },
+    {
+      "file": "sp2.wav",
+      "seconds": 2.4497,
+      "peak64": 0.999789834022522,
+      "over": 0,
+      "rail16": 0,
+      "total": 117586
+    },
+    {
+      "file": "sp3.wav",
+      "seconds": 2.4845,
+      "peak64": 1.0017410516738892,
+      "over": 2,
+      "rail16": 2,
+      "total": 119258
+    },
+    {
+      "file": "sp4.wav",
+      "seconds": 2.5542,
+      "peak64": 1.0042122602462769,
+      "over": 2,
+      "rail16": 2,
+      "total": 122602
+    },
+    {
+      "file": "sp5.wav",
+      "seconds": 2.3568,
+      "peak64": 1.0004816055297852,
+      "over": 2,
+      "rail16": 2,
+      "total": 113128
+    },
+    {
+      "file": "sp6.wav",
+      "seconds": 2.3801,
+      "peak64": 0.9989669322967529,
+      "over": 0,
+      "rail16": 0,
+      "total": 114243
+    },
+    {
+      "file": "sp7.wav",
+      "seconds": 2.798,
+      "peak64": 1.0023717880249023,
+      "over": 2,
+      "rail16": 2,
+      "total": 134305
+    }
+  ],
+  "p3c": [
+    {
+      "file": "sp0_natural6_raw_00.wav",
+      "seconds": 6.1069,
+      "peak64": 1.0036956071853638,
+      "over": 1,
+      "rail16": 1,
+      "total": 293129
+    },
+    {
+      "file": "sp0_natural6_raw_01.wav",
+      "seconds": 5.1432,
+      "peak64": 1.0085517168045044,
+      "over": 2,
+      "rail16": 2,
+      "total": 246875
+    },
+    {
+      "file": "sp0_natural6_raw_02.wav",
+      "seconds": 5.4451,
+      "peak64": 1.0116432905197144,
+      "over": 4,
+      "rail16": 4,
+      "total": 261364
+    },
+    {
+      "file": "sp0_natural6_raw_03.wav",
+      "seconds": 0.6618,
+      "peak64": 0.9999233484268188,
+      "over": 0,
+      "rail16": 0,
+      "total": 31765
+    },
+    {
+      "file": "sp0_natural6_raw_04.wav",
+      "seconds": 0.4528,
+      "peak64": 1.001634955406189,
+      "over": 2,
+      "rail16": 2,
+      "total": 21734
+    },
+    {
+      "file": "sp0_natural6_raw_05.wav",
+      "seconds": 9.4505,
+      "peak64": 1.0028209686279297,
+      "over": 5,
+      "rail16": 5,
+      "total": 453626
+    },
+    {
+      "file": "sp0_s1b30_raw_00.wav",
+      "seconds": 0.4528,
+      "peak64": 1.0002580881118774,
+      "over": 1,
+      "rail16": 1,
+      "total": 21734
+    },
+    {
+      "file": "sp0_s1b30_raw_01.wav",
+      "seconds": 0.627,
+      "peak64": 1.0029456615447998,
+      "over": 2,
+      "rail16": 2,
+      "total": 30094
+    },
+    {
+      "file": "sp0_s1b30_raw_02.wav",
+      "seconds": 4.911,
+      "peak64": 1.0000141859054565,
+      "over": 1,
+      "rail16": 1,
+      "total": 235729
+    },
+    {
+      "file": "sp0_s1b30_raw_03.wav",
+      "seconds": 5.387,
+      "peak64": 1.0058093070983887,
+      "over": 5,
+      "rail16": 5,
+      "total": 258578
+    },
+    {
+      "file": "sp0_s1b30_raw_04.wav",
+      "seconds": 4.4699,
+      "peak64": 1.0004868507385254,
+      "over": 1,
+      "rail16": 1,
+      "total": 214553
+    },
+    {
+      "file": "sp0_s1b30_raw_05.wav",
+      "seconds": 4.4815,
+      "peak64": 1.0080554485321045,
+      "over": 3,
+      "rail16": 3,
+      "total": 215110
+    },
+    {
+      "file": "sp0_s1b30_raw_06.wav",
+      "seconds": 5.5728,
+      "peak64": 0.9999915957450867,
+      "over": 0,
+      "rail16": 1,
+      "total": 267494
+    },
+    {
+      "file": "sp0_s1b30_raw_07.wav",
+      "seconds": 5.2825,
+      "peak64": 1.0026271343231201,
+      "over": 3,
+      "rail16": 3,
+      "total": 253562
+    },
+    {
+      "file": "sp0_s1b30_raw_08.wav",
+      "seconds": 5.1665,
+      "peak64": 0.9997149705886841,
+      "over": 0,
+      "rail16": 0,
+      "total": 247990
+    },
+    {
+      "file": "sp0_s1b30_raw_09.wav",
+      "seconds": 0.476,
+      "peak64": 1.0190930366516113,
+      "over": 2,
+      "rail16": 2,
+      "total": 22849
+    },
+    {
+      "file": "sp0_s1b30_raw_10.wav",
+      "seconds": 4.377,
+      "peak64": 1.0056719779968262,
+      "over": 2,
+      "rail16": 2,
+      "total": 210095
+    },
+    {
+      "file": "sp0_s1b30_raw_11.wav",
+      "seconds": 4.8181,
+      "peak64": 1.014829397201538,
+      "over": 2,
+      "rail16": 2,
+      "total": 231271
+    },
+    {
+      "file": "sp0_s1b30_raw_12.wav",
+      "seconds": 0.627,
+      "peak64": 0.9998045563697815,
+      "over": 0,
+      "rail16": 0,
+      "total": 30094
+    },
+    {
+      "file": "sp0_s1b30_raw_13.wav",
+      "seconds": 5.1665,
+      "peak64": 1.003883719444275,
+      "over": 2,
+      "rail16": 2,
+      "total": 247990
+    },
+    {
+      "file": "sp0_s1b30_raw_14.wav",
+      "seconds": 5.0039,
+      "peak64": 1.0098713636398315,
+      "over": 5,
+      "rail16": 5,
+      "total": 240188
+    },
+    {
+      "file": "sp0_s1b30_raw_15.wav",
+      "seconds": 4.6556,
+      "peak64": 1.0003591775894165,
+      "over": 2,
+      "rail16": 2,
+      "total": 223469
+    },
+    {
+      "file": "sp0_s1b30_raw_16.wav",
+      "seconds": 4.3654,
+      "peak64": 1.013708233833313,
+      "over": 3,
+      "rail16": 3,
+      "total": 209537
+    },
+    {
+      "file": "sp0_s1b30_raw_17.wav",
+      "seconds": 4.586,
+      "peak64": 1.0010257959365845,
+      "over": 3,
+      "rail16": 3,
+      "total": 220126
+    },
+    {
+      "file": "sp0_s1b30_raw_18.wav",
+      "seconds": 4.7485,
+      "peak64": 1.0098977088928223,
+      "over": 3,
+      "rail16": 3,
+      "total": 227928
+    },
+    {
+      "file": "sp0_s1b30_raw_19.wav",
+      "seconds": 4.5279,
+      "peak64": 1.0015008449554443,
+      "over": 2,
+      "rail16": 2,
+      "total": 217339
+    },
+    {
+      "file": "sp0_s1b30_raw_20.wav",
+      "seconds": 0.5341,
+      "peak64": 0.9999773502349854,
+      "over": 0,
+      "rail16": 1,
+      "total": 25635
+    },
+    {
+      "file": "sp0_s1b30_raw_21.wav",
+      "seconds": 4.2725,
+      "peak64": 1.0027580261230469,
+      "over": 2,
+      "rail16": 2,
+      "total": 205079
+    },
+    {
+      "file": "sp0_s1b30_raw_22.wav",
+      "seconds": 4.2841,
+      "peak64": 1.0007649660110474,
+      "over": 4,
+      "rail16": 4,
+      "total": 205636
+    },
+    {
+      "file": "sp0_s1b30_raw_23.wav",
+      "seconds": 4.0403,
+      "peak64": 1.0000683069229126,
+      "over": 1,
+      "rail16": 2,
+      "total": 193934
+    },
+    {
+      "file": "sp0_s1b30_raw_24.wav",
+      "seconds": 4.4699,
+      "peak64": 1.0018565654754639,
+      "over": 3,
+      "rail16": 3,
+      "total": 214553
+    },
+    {
+      "file": "sp0_s1b30_raw_25.wav",
+      "seconds": 4.3421,
+      "peak64": 1.003525972366333,
+      "over": 3,
+      "rail16": 3,
+      "total": 208423
+    },
+    {
+      "file": "sp0_s1b30_raw_26.wav",
+      "seconds": 4.2609,
+      "peak64": 1.0026198625564575,
+      "over": 1,
+      "rail16": 1,
+      "total": 204522
+    },
+    {
+      "file": "sp0_s1b30_raw_27.wav",
+      "seconds": 0.4064,
+      "peak64": 0.999734103679657,
+      "over": 0,
+      "rail16": 0,
+      "total": 19505
+    },
+    {
+      "file": "sp0_s1b30_raw_28.wav",
+      "seconds": 0.6153,
+      "peak64": 1.000593900680542,
+      "over": 1,
+      "rail16": 1,
+      "total": 29536
+    },
+    {
+      "file": "sp0_s1b30_raw_29.wav",
+      "seconds": 4.3537,
+      "peak64": 1.005712866783142,
+      "over": 4,
+      "rail16": 4,
+      "total": 208980
+    },
+    {
+      "file": "sp5_natural6_raw_00.wav",
+      "seconds": 5.6773,
+      "peak64": 1.005116581916809,
+      "over": 4,
+      "rail16": 4,
+      "total": 272510
+    },
+    {
+      "file": "sp5_natural6_raw_01.wav",
+      "seconds": 4.9691,
+      "peak64": 1.0006858110427856,
+      "over": 2,
+      "rail16": 2,
+      "total": 238516
+    },
+    {
+      "file": "sp5_natural6_raw_02.wav",
+      "seconds": 5.2825,
+      "peak64": 1.001234769821167,
+      "over": 4,
+      "rail16": 4,
+      "total": 253562
+    },
+    {
+      "file": "sp5_natural6_raw_03.wav",
+      "seconds": 0.627,
+      "peak64": 0.9995604753494263,
+      "over": 0,
+      "rail16": 0,
+      "total": 30094
+    },
+    {
+      "file": "sp5_natural6_raw_04.wav",
+      "seconds": 0.3831,
+      "peak64": 1.0058841705322266,
+      "over": 1,
+      "rail16": 1,
+      "total": 18391
+    },
+    {
+      "file": "sp5_natural6_raw_05.wav",
+      "seconds": 9.2416,
+      "peak64": 1.0022770166397095,
+      "over": 4,
+      "rail16": 4,
+      "total": 443595
+    },
+    {
+      "file": "sp5_s1b30_raw_00.wav",
+      "seconds": 0.4064,
+      "peak64": 1.0033031702041626,
+      "over": 1,
+      "rail16": 1,
+      "total": 19505
+    },
+    {
+      "file": "sp5_s1b30_raw_01.wav",
+      "seconds": 0.6037,
+      "peak64": 0.9997750520706177,
+      "over": 0,
+      "rail16": 0,
+      "total": 28979
+    },
+    {
+      "file": "sp5_s1b30_raw_02.wav",
+      "seconds": 4.7717,
+      "peak64": 1.0027320384979248,
+      "over": 3,
+      "rail16": 3,
+      "total": 229042
+    },
+    {
+      "file": "sp5_s1b30_raw_03.wav",
+      "seconds": 5.12,
+      "peak64": 1.0034263134002686,
+      "over": 2,
+      "rail16": 2,
+      "total": 245760
+    },
+    {
+      "file": "sp5_s1b30_raw_04.wav",
+      "seconds": 4.1796,
+      "peak64": 1.0013916492462158,
+      "over": 1,
+      "rail16": 1,
+      "total": 200621
+    },
+    {
+      "file": "sp5_s1b30_raw_05.wav",
+      "seconds": 4.4815,
+      "peak64": 0.9999957084655762,
+      "over": 0,
+      "rail16": 1,
+      "total": 215110
+    },
+    {
+      "file": "sp5_s1b30_raw_06.wav",
+      "seconds": 5.3174,
+      "peak64": 1.0004725456237793,
+      "over": 2,
+      "rail16": 2,
+      "total": 255234
+    },
+    {
+      "file": "sp5_s1b30_raw_07.wav",
+      "seconds": 5.2825,
+      "peak64": 1.0019387006759644,
+      "over": 4,
+      "rail16": 4,
+      "total": 253562
+    },
+    {
+      "file": "sp5_s1b30_raw_08.wav",
+      "seconds": 5.0039,
+      "peak64": 1.0007843971252441,
+      "over": 1,
+      "rail16": 1,
+      "total": 240188
+    },
+    {
+      "file": "sp5_s1b30_raw_09.wav",
+      "seconds": 0.4064,
+      "peak64": 1.005955696105957,
+      "over": 1,
+      "rail16": 1,
+      "total": 19505
+    },
+    {
+      "file": "sp5_s1b30_raw_10.wav",
+      "seconds": 4.2493,
+      "peak64": 1.002319574356079,
+      "over": 5,
+      "rail16": 5,
+      "total": 203965
+    },
+    {
+      "file": "sp5_s1b30_raw_11.wav",
+      "seconds": 4.6324,
+      "peak64": 1.0001622438430786,
+      "over": 1,
+      "rail16": 1,
+      "total": 222355
+    },
+    {
+      "file": "sp5_s1b30_raw_12.wav",
+      "seconds": 0.5805,
+      "peak64": 0.9997101426124573,
+      "over": 0,
+      "rail16": 0,
+      "total": 27864
+    },
+    {
+      "file": "sp5_s1b30_raw_13.wav",
+      "seconds": 4.853,
+      "peak64": 1.0017695426940918,
+      "over": 3,
+      "rail16": 3,
+      "total": 232943
+    },
+    {
+      "file": "sp5_s1b30_raw_14.wav",
+      "seconds": 4.7253,
+      "peak64": 1.0061575174331665,
+      "over": 4,
+      "rail16": 4,
+      "total": 226813
+    },
+    {
+      "file": "sp5_s1b30_raw_15.wav",
+      "seconds": 4.4466,
+      "peak64": 1.000734806060791,
+      "over": 2,
+      "rail16": 2,
+      "total": 213438
+    },
+    {
+      "file": "sp5_s1b30_raw_16.wav",
+      "seconds": 4.1216,
+      "peak64": 1.005340814590454,
+      "over": 1,
+      "rail16": 2,
+      "total": 197835
+    },
+    {
+      "file": "sp5_s1b30_raw_17.wav",
+      "seconds": 4.4466,
+      "peak64": 1.0017318725585938,
+      "over": 2,
+      "rail16": 3,
+      "total": 213438
+    },
+    {
+      "file": "sp5_s1b30_raw_18.wav",
+      "seconds": 4.3305,
+      "peak64": 0.9998025894165039,
+      "over": 0,
+      "rail16": 0,
+      "total": 207866
+    },
+    {
+      "file": "sp5_s1b30_raw_19.wav",
+      "seconds": 4.4815,
+      "peak64": 1.00630784034729,
+      "over": 2,
+      "rail16": 3,
+      "total": 215110
+    },
+    {
+      "file": "sp5_s1b30_raw_20.wav",
+      "seconds": 0.6037,
+      "peak64": 1.001600742340088,
+      "over": 2,
+      "rail16": 2,
+      "total": 28979
+    },
+    {
+      "file": "sp5_s1b30_raw_21.wav",
+      "seconds": 3.959,
+      "peak64": 1.0008471012115479,
+      "over": 1,
+      "rail16": 1,
+      "total": 190033
+    },
+    {
+      "file": "sp5_s1b30_raw_22.wav",
+      "seconds": 4.1332,
+      "peak64": 1.0012447834014893,
+      "over": 1,
+      "rail16": 1,
+      "total": 198392
+    },
+    {
+      "file": "sp5_s1b30_raw_23.wav",
+      "seconds": 3.7616,
+      "peak64": 1.0012307167053223,
+      "over": 2,
+      "rail16": 2,
+      "total": 180559
+    },
+    {
+      "file": "sp5_s1b30_raw_24.wav",
+      "seconds": 4.1912,
+      "peak64": 1.0010021924972534,
+      "over": 2,
+      "rail16": 2,
+      "total": 201178
+    },
+    {
+      "file": "sp5_s1b30_raw_25.wav",
+      "seconds": 4.2725,
+      "peak64": 1.0062686204910278,
+      "over": 5,
+      "rail16": 5,
+      "total": 205079
+    },
+    {
+      "file": "sp5_s1b30_raw_26.wav",
+      "seconds": 4.0983,
+      "peak64": 1.0002306699752808,
+      "over": 2,
+      "rail16": 2,
+      "total": 196720
+    },
+    {
+      "file": "sp5_s1b30_raw_27.wav",
+      "seconds": 0.4296,
+      "peak64": 0.9978107810020447,
+      "over": 0,
+      "rail16": 0,
+      "total": 20620
+    },
+    {
+      "file": "sp5_s1b30_raw_28.wav",
+      "seconds": 0.6153,
+      "peak64": 0.9993513822555542,
+      "over": 0,
+      "rail16": 0,
+      "total": 29536
+    },
+    {
+      "file": "sp5_s1b30_raw_29.wav",
+      "seconds": 4.226,
+      "peak64": 1.0007562637329102,
+      "over": 2,
+      "rail16": 2,
+      "total": 202850
+    }
+  ]
+}
