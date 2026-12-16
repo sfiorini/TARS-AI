@@ -1,8 +1,11 @@
-== gate --dry-run
+P2 dry-run capture 2026-12-16T04:43:36Z cwd=/home/stefano/tars-os-test python=.venv/bin/python tmp=/tmp/m5p2v2.nh5B
+
+=== 1) gate --dry-run
+$ .venv/bin/python scripts/m5_always_on_gate.py --dry-run --out-dir /tmp/m5p2v2.nh5B/out_gate
 {
   "dry_run": true,
   "mode": "attempt",
-  "out_dir": "/tmp/m5p2.GdJQ/out1",
+  "out_dir": "/tmp/m5p2v2.nh5B/out_gate",
   "window_s": 8.0,
   "target": 100,
   "max_minutes": 90.0,
@@ -10,12 +13,43 @@
   "precondition": "not checked in dry-run; touches nothing"
 }
 rc=0
-== voice --dry-run
+check: test -e /tmp/m5p2v2.nh5B/out_gate -> ABSENT
+
+=== 2a) voice --dry-run without db/live (expect rc 2)
+$ .venv/bin/python scripts/m5_voice_memory_check.py --session m5-dry --dry-run --out-dir /tmp/m5p2v2.nh5B/out_voice
 {
   "error": "no --db and no --live: refusing to guess a memory DB"
 }
 rc=2
-== second_speaker --dry-run
+
+=== 2b) voice --dry-run with tmp --db (must create nothing)
+$ .venv/bin/python scripts/m5_voice_memory_check.py --session m5-dry --db /tmp/m5p2v2.nh5B/dry.db --dry-run --out-dir /tmp/m5p2v2.nh5B/out_voice
+{
+  "dry_run": true,
+  "session": "m5-dry",
+  "probe": "harbor4373",
+  "sentences": {
+    "remember": "Remember my favourite code word is harbor4373.",
+    "recall": "What is my favourite code word?",
+    "reminder": "Remind me in 60 seconds to say the word harbor4373 out loud."
+  },
+  "db": "/tmp/m5p2v2.nh5B/dry.db",
+  "checks": [
+    "fact_persisted",
+    "recall_question_seen",
+    "recall_contains_probe",
+    "reminder_created",
+    "reminder_fired",
+    "reminder_spoken_evidence",
+    "turns_present"
+  ],
+  "note": "dry-run opens no DB and prompts nobody"
+}
+rc=0
+check: db exists? ABSENT; out_voice exists? ABSENT
+
+=== 3) second_speaker --clips --dry-run
+$ .venv/bin/python scripts/m5_second_speaker.py --clips /tmp/m5p2v2.nh5B/clips --dry-run --out-dir /tmp/m5p2v2.nh5B/out_ss
 {
   "mode": "clips",
   "synthetic": true,
@@ -68,7 +102,10 @@ rc=2
   "mismatch_threshold": 0.1
 }
 rc=0
-== long_utterance --dry-run
+check: out_ss exists? ABSENT
+
+=== 4) long_utterance --dry-run --duration 12
+$ .venv/bin/python scripts/m5_long_utterance_pipe.py --dry-run --duration 12 --out-dir /tmp/m5p2v2.nh5B/out_lu
 {
   "mode": "dry-run",
   "synthetic": true,
@@ -81,32 +118,25 @@ rc=0
   "voiced_active_s": 12.0,
   "over_10s": true,
   "budget_ms": 341.0,
-  "embed_ms": 0.011,
-  "embed_minus_budget_ms": -340.989,
+  "embed_ms": 0.012,
+  "embed_minus_budget_ms": -340.988,
   "embed_input_s": 12.0,
   "status": "synthetic dry-run: embed timing is NOT a real CAM++ measurement",
   "embed_dim": 4,
-  "out_file": "/tmp/m5p2.GdJQ/out4/m5_long_utterance_20261216T043835.json"
+  "out_file": "/tmp/m5p2v2.nh5B/out_lu/m5_long_utterance_20261216T044338.json"
 }
 rc=0
-{
-  "dry_run": true,
-  "session": "m5-dry",
-  "probe": "harbor4373",
-  "sentences": {
-    "remember": "Remember my favourite code word is harbor4373.",
-    "recall": "What is my favourite code word?",
-    "reminder": "Remind me in 60 seconds to say the word harbor4373 out loud."
-  },
-  "db": "/tmp/m5p2v.07bE/dry.db",
-  "checks": [
-    "fact_persisted",
-    "recall_question_seen",
-    "recall_contains_probe",
-    "reminder_created",
-    "reminder_fired",
-    "reminder_spoken_evidence",
-    "turns_present"
-  ],
-  "note": "dry-run opens no DB and prompts nobody"
-}
+
+=== tmp tree after all runs
+total 0
+drwx------   4 stefano stefano   80 Dec 15 22:43 .
+drwxrwxrwt 268 root    root    5440 Dec 15 22:43 ..
+drwxrwxr-x   2 stefano stefano   80 Dec 15 22:43 clips
+drwxrwxr-x   2 stefano stefano   60 Dec 15 22:43 out_lu
+
+/tmp/m5p2v2.nh5B
+/tmp/m5p2v2.nh5B/clips
+/tmp/m5p2v2.nh5B/clips/other_b.wav
+/tmp/m5p2v2.nh5B/clips/owner_a.wav
+/tmp/m5p2v2.nh5B/out_lu
+/tmp/m5p2v2.nh5B/out_lu/m5_long_utterance_20261216T044338.json
