@@ -384,3 +384,20 @@ as the default.
 - **Revisit trigger:** a concrete wrong recall hit reproduced locally → schema v2 candidate
   (AUTOINCREMENT or provenance column). Evidence: `docs/plans/2026-12-16-m4-residual-hygiene.md` P2,
   `research/tars-os/M4-evidence.md` P2c, `docs/STATE.md` §7.
+
+## D21 — M11 decisions: repo public, project licence MIT, MkDocs Material (Node-free) (owner, 2026-12-16)
+
+- **`sfiorini/TARS-OS` becomes public** (amends D12's "private"; flip happens at M11 P4 after a
+  pre-publish audit for secrets/private content). **Project licence: MIT** — `LICENSE` added at repo
+  root, `pyproject.toml` licence MIT (was Apache-2.0), `THIRD-PARTY.md` updated. Owner-provided
+  committed assets (`models/voices/tars/TARS.onnx(.json)`, `models/wake-tars.npz`) are the owner's own
+  and distributed under the same MIT terms; third-party components keep their own licences (piper
+  GPL-3.0 isolated in `tars-tts`, etc.). D5 stays "permissive core, GPL TTS isolated".
+- **Site generator: MkDocs Material (Python, Node-free)** — replaces the earlier VitePress sketch
+  (pi-stef's Node/VitePress pattern is the look reference only: hero + feature cards, nav/sidebar,
+  search, edit links). `mkdocs.yml` at repo root, `docs_dir: docs` (single source), `site_dir: site`
+  (gitignored), `requirements-docs.txt` pinned, GitHub Actions workflow `docs.yml` with
+  `actions/setup-python` + `mkdocs build --strict` + `actions/deploy-pages`; no Node anywhere.
+- **Site URL:** `https://sfiorini.github.io/TARS-OS/`. Plan updated:
+  `docs/plans/2026-12-16-m11-docs-site.md`. MkDocs licence (BSD-2-Clause), mkdocs-material (MIT),
+  pymdown-extensions (MIT) to be recorded in `THIRD-PARTY.md` at M11 P3.
