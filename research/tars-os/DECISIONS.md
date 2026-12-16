@@ -348,3 +348,24 @@ as the default.
     + guard tests + closure evidence.
 - **Renumbered:** Motion → **M7**; Skills → **M8**; MCP → **M9**; Display & soak → **M10**; then
   Phase 2 (Perception) and Phase 3 (Presence & depth). Design §17/§11/§18 and STATE updated.
+
+## D20 — Final milestone before Phase 2: comprehensive documentation + GitHub Pages user guide site (owner, 2026-12-16)
+
+- Add **M11 Documentation & user guide site** as the **last milestone before Phase 2** (after M10
+  Display & soak): full comprehensive documentation **in the repo** (`docs/`, authoritative source)
+  plus a comprehensive **user guide site on GitHub Pages**, mirroring the owner's pi-stef setup
+  (`github.com/sfiorini/pi-stef` + `https://sfiorini.github.io/pi-stef/`): VitePress under
+  `docs-site/`, GitHub Actions Pages workflow (`docs.yml`: pnpm build → configure-pages →
+  upload-pages-artifact → deploy-pages), home hero/features, nav/sidebar, local search, edit links,
+  README fronting the site. Site renders the same `docs/` content (no duplicated drifting copies);
+  Node is docs-build/CI only, never a runtime dependency (D3).
+- Plan: `docs/plans/2026-12-16-m11-docs-site.md` (P1 repo docs content, P2 consistency audit + README,
+  P3 VitePress site + Pages workflow, P4 publish + live verify, P5 closure/evidence).
+- **Open owner decision (not assumed):** `sfiorini/TARS-OS` is private (D12) and GitHub Pages on a
+  private repo depends on the account plan — choose (a) make repo public (check D16 `TARS.onnx`
+  owner asset and other committed assets are OK to publish), (b) a separate public docs repo hosting
+  the site, or (c) plan-capable private-repo Pages. Nothing is published until the owner decides;
+  also choose VitePress (default, matches pi-stef) vs MkDocs Material if zero-Node is preferred.
+- Roadmap now: M4 residual hygiene → M5 owner evidence gates → M6 accepted-limitations record &
+  guards → M7 Motion → M8 Skills → M9 MCP → M10 Display & soak → **M11 docs + user guide site** →
+  Phase 2 → Phase 3.
