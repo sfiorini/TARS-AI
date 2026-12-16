@@ -125,5 +125,6 @@ comment). P2/P3 evidence below for reviewer 2/2 record. Deployed to `~/TARS-OS` 
 - **Stray-DB check:** the deployed state dir holds the intended `~/.local/state/tars/memory.db` plus
   its `-shm`/`-wal` (expected while `tars-core` runs); the probe reminder was deleted. No other
   stray/default DB was created (`ls -la ~/.local/state/tars/memory.db*` = the three expected files);
-  the test suites leave none (asserted by the M3 P4 hygiene test); the scratch latency script uses
-  `:memory:`.
+  the test suites leave none (asserted by `tests/test_core_logging.py::
+  test_main_start_creates_no_default_state_memory_db`, added in `50890ff` as M3 P3 r1 Fix 11);
+  the scratch latency script uses `:memory:`.
