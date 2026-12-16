@@ -493,3 +493,8 @@ STALLED (no reply, cancelled): `opencode/deepseek-v4.1-flash-free`, `opencode/mu
 `opencode/mimo-v2.6-flash-free`. UNAVAILABLE: `pi/opencode-go/muse-ember-1.1-free` (410); pi does not
 advertise opencode-go free deepseek/hy4/flint/mimo. Working crew until further notice: flint + iceman +
 subq (+ paid Astra/luna on owner request). M6 P2 dispatched to `opencode/flint-v1.1-free`.
+
+### D14 addendum 6 — subq-savant added to the free-model list (owner, 2026-12-16)
+- `subq-savant-1.4-free` (`pi` / `opencode-go`) belongs to the free-model priority list (owner
+  addendum; placed at #7 after the six named models; move up on request). Global AGENTS + STATE §3
+  updated. Probe confirms it works on `pi` (thinking high).
