@@ -1,0 +1,182 @@
+{
+  "profile": "tars",
+  "dsp_version": 5,
+  "graph": "rubberband=pitch=0.9439:formant=preserved,highpass=f=180,equalizer=f=420:width_type=q:width=1.2:g=-3.0,equalizer=f=2400:width_type=q:width=1.4:g=3.5,lowpass=f=4800,aeval='0.85*val(0)+0.15*val(0)*sin(2*PI*32*t)',acompressor=threshold=-24dB:ratio=6:attack=5:release=80:makeup=10.75dB,asoftclip=type=tanh:param=1.5,alimiter=limit=0.78:attack=2:release=40:level=0,aresample=48000",
+  "speaker_id": 5,
+  "voice": "tars",
+  "corpora": {
+    "s1b30": {
+      "stats": {
+        "n": 30,
+        "finite": 30,
+        "median": -15.91,
+        "min": -16.41,
+        "max": -15.0,
+        "within_-16pm1": 30,
+        "tp_max": -1.91,
+        "tp_ok": 30
+      },
+      "per_clip": [
+        {
+          "lufs": -16.25,
+          "tp": -2.93
+        },
+        {
+          "lufs": -15.49,
+          "tp": -2.26
+        },
+        {
+          "lufs": -15.74,
+          "tp": -2.13
+        },
+        {
+          "lufs": -15.8,
+          "tp": -2.1
+        },
+        {
+          "lufs": -15.88,
+          "tp": -2.12
+        },
+        {
+          "lufs": -16.02,
+          "tp": -2.1
+        },
+        {
+          "lufs": -16.41,
+          "tp": -2.14
+        },
+        {
+          "lufs": -16.06,
+          "tp": -2.11
+        },
+        {
+          "lufs": -15.95,
+          "tp": -2.1
+        },
+        {
+          "lufs": -16.05,
+          "tp": -3.54
+        },
+        {
+          "lufs": -15.41,
+          "tp": -2.1
+        },
+        {
+          "lufs": -16.04,
+          "tp": -2.11
+        },
+        {
+          "lufs": -15.0,
+          "tp": -2.12
+        },
+        {
+          "lufs": -16.02,
+          "tp": -2.11
+        },
+        {
+          "lufs": -15.93,
+          "tp": -2.11
+        },
+        {
+          "lufs": -15.64,
+          "tp": -2.1
+        },
+        {
+          "lufs": -15.89,
+          "tp": -2.08
+        },
+        {
+          "lufs": -15.7,
+          "tp": -2.15
+        },
+        {
+          "lufs": -16.22,
+          "tp": -2.11
+        },
+        {
+          "lufs": -16.04,
+          "tp": -2.11
+        },
+        {
+          "lufs": -15.66,
+          "tp": -2.23
+        },
+        {
+          "lufs": -16.17,
+          "tp": -2.12
+        },
+        {
+          "lufs": -15.99,
+          "tp": -2.15
+        },
+        {
+          "lufs": -15.83,
+          "tp": -2.1
+        },
+        {
+          "lufs": -15.57,
+          "tp": -1.99
+        },
+        {
+          "lufs": -15.59,
+          "tp": -2.1
+        },
+        {
+          "lufs": -15.73,
+          "tp": -2.11
+        },
+        {
+          "lufs": -16.25,
+          "tp": -3.39
+        },
+        {
+          "lufs": -15.35,
+          "tp": -2.19
+        },
+        {
+          "lufs": -16.12,
+          "tp": -1.91
+        }
+      ]
+    },
+    "natural6": {
+      "stats": {
+        "n": 6,
+        "finite": 6,
+        "median": -16.14,
+        "min": -16.45,
+        "max": -15.55,
+        "within_-16pm1": 6,
+        "tp_max": -1.84,
+        "tp_ok": 6
+      },
+      "per_clip": [
+        {
+          "lufs": -15.79,
+          "tp": -1.84
+        },
+        {
+          "lufs": -16.01,
+          "tp": -1.95
+        },
+        {
+          "lufs": -16.3,
+          "tp": -2.12
+        },
+        {
+          "lufs": -15.55,
+          "tp": -2.68
+        },
+        {
+          "lufs": -16.45,
+          "tp": -3.03
+        },
+        {
+          "lufs": -16.27,
+          "tp": -2.08
+        }
+      ]
+    }
+  },
+  "elapsed_s": 31.9
+}
