@@ -541,3 +541,6 @@ M7 plan packages now P1 native openai/anthropic, P2 Responses provider, P3 direc
 
 ### D14 addendum 11 (owner, 2026-12-17) — development implementer = codex/gpt-6-luna
 - Owner: as implementer (developer) use **`codex` / `gpt-6-luna`** (`reasoningEffort: xhigh`); reviewers remain `qwen4-max(openai)` + `deepseek-v4.1-flash-1017(openai)` (distinct, 2/2 protocol unchanged). qwen3.8-max stays fallback dev.
+
+### D14 addendum 12 (probe, 2026-12-17 19:48 UTC) — Hydrogen still quota-exhausted
+- One-line probe returned OK again, but a small bash-tool task failed: "Individual quota reached … Resets in 96h51m2s" → reset at **2026-12-21 20:39 UTC / 14:39 CST**. Continue with codex/gpt-6-luna implementer + qwen4-max/deepseek-v4.1-flash-1017 reviewers until then; re-probe with a tool-using task (not a one-line probe) before switching.
