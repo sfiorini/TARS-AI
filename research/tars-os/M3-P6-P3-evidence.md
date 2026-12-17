@@ -2,7 +2,7 @@
 
 **Implementation status: code and verification complete; not deployed.** Product repo:
 `~/Projects/TARS-OS`, branch `main`, base `95b005c`, initial P3 tip `f9b3eb8`, R1 follow-up tip
-`a1914b7`; working tree clean.
+`a6ce5d0`; working tree clean.
 No live database was opened or changed, and no robot deployment or hardware I/O occurred.
 
 ## Commits
@@ -17,8 +17,11 @@ No live database was opened or changed, and no robot deployment or hardware I/O 
 - `f9b3eb8` — review-follow-up evidence and gates.
 - `31b2bfc` — deduplicate covered turns, bound summary rendering, narrow reminder requests, render
   reminder due times locally, and pin the reminder `top_k` cap.
-- `019a9cf` — validate caller-supplied summary timestamps against retention before writing.
+- `019a9cf` — validate caller-supplied summary timestamps against retention and row-cap eviction
+  before writing.
 - `a1914b7` — record the R1 follow-up behavior, verification and Pi measurements.
+- `3bfac91` — reject past summary timestamps that would be evicted by the 32-session limit.
+- `a6ce5d0` — record the final retention-cap test and final gate/latency measurements.
 
 ## Behavior and migration
 
@@ -30,12 +33,12 @@ summary write. Each refresh scans at most 200 next-unwatermarked turn IDs; it st
 still present in prompt history, so timestamp reversal cannot advance coverage past an unsummarized
 turn.
 
-Recall reads pending Owner reminders only. It includes relevant reminders (bounded prefix matching),
-reminders due in the next 24 hours, or all pending Owner reminders after an explicit reminder query.
-Neutral queries exclude unrelated overdue reminders. Recall does not claim or change reminder
-delivery state; L2 delivery semantics are unchanged. Tier order is Core → facts → reminders →
-episodes → current-session summary → working turns. Relationship updates and tone modulation remain
-outside this package.
+At the initial P3 tip, recall selected relevant pending Owner reminders, reminders due in the next
+24 hours, or all pending Owner reminders after an explicit reminder query. The R1 follow-up below
+records the narrowed intent trigger and the `top_k`/tier-budget output cap. Recall does not claim or
+change reminder delivery state; L2 delivery semantics are unchanged. Tier order is Core → facts →
+reminders → episodes → current-session summary → working turns. Relationship updates and tone
+modulation remain outside this package.
 
 ## Red/green and tests
 
@@ -54,7 +57,7 @@ request branch, salience weights, summary timing/wiring, ID-order/break behavior
 and plural token matching). This is reviewer-reported mutation evidence; no product files were
 mutated for those checks.
 
-## Pi latency
+## Pi latency at initial P3 tip `f9b3eb8`
 
 Measured on Pi scratch with the real Arctic embedder, temporary SQLite data, 120 samples per
 condition, and full consolidation running concurrently. Recall workload: 2,001 facts, 150 episodes,
@@ -74,7 +77,7 @@ rows with no worker errors or drops. One of two proposer streams reached its 8 s
 aborted fail-soft; consolidation completed successfully. Reproduction command and full measurements
 are in `docs/plans/2026-12-17-m3-p6-tiered-memory.md` in TARS-OS.
 
-## R1 follow-up (latest tip `a1914b7`)
+## R1 follow-up (latest tip `a6ce5d0`)
 
 - Recall excludes same-session indexed turns at or below a rendered summary's `covered_turn_id`,
   preventing duplicate excerpts while leaving later turns eligible. A summary that exceeds its
@@ -84,24 +87,25 @@ are in `docs/plans/2026-12-17-m3-p6-tiered-memory.md` in TARS-OS.
   still select pending Owner reminders, including overdue rows, but output remains bounded by
   `top_k` and the prospective-tier budget plus carry. Displayed due times use the robot's local
   timezone abbreviation. Reminder delivery state remains read-only to recall.
-- `upsert_session_summary` accepts timestamps within retention and rejects older timestamps with a
-  pre-write `ValueError`. The v4 migration code is unchanged; the regression suites and a disposable
-  vec-less v3→v4 migration/reopen probe passed. Refresh runs before each user-turn recall only; no
-  idle or `CloseSession` hooks are implemented.
+- `upsert_session_summary` accepts timestamps within retention when the row remains among the
+  newest 32 sessions, and rejects older or over-cap timestamps with a pre-write `ValueError`. The
+  v4 migration code is unchanged; the regression suites and a disposable vec-less v3→v4
+  migration/reopen probe passed. Refresh runs before each user-turn recall only; no idle or
+  `CloseSession` hooks are implemented.
 - The seven-node R1 follow-up selection failed **6 / passed 1** against `f9b3eb8` source in a
-  temporary checkout; the `top_k` cap control was already passing. At `a1914b7`, all seven passed.
+  temporary checkout; the `top_k` cap control was already passing. At `a6ce5d0`, all seven passed.
   The focused five-file memory selection passed **574**. Full laptop: **2,376 passed / 7 skipped**;
   Pi scratch: **2,380 passed / 3 skipped**. Strict mypy passed on 33 source files and ruff passed
   on both platforms.
 
 | Updated Pi measurement | p50 | p99 | max | Samples |
 |---|---:|---:|---:|---:|
-| Recall idle | 35.336 ms | 36.754 ms | 36.761 ms | 120 |
-| Recall during consolidation | 34.455 ms | 38.326 ms | 38.777 ms | 120; all overlapped |
-| Summary refresh idle | 1.024 ms | 1.456 ms | 1.647 ms | 120 |
-| Summary refresh during consolidation | 1.154 ms | 25.466 ms | 28.727 ms | 120; all overlapped |
+| Recall idle | 35.588 ms | 36.839 ms | 36.896 ms | 120 |
+| Recall during consolidation | 34.270 ms | 38.530 ms | 38.658 ms | 120; all overlapped |
+| Summary refresh idle | 1.020 ms | 1.474 ms | 1.769 ms | 120 |
+| Summary refresh during consolidation | 1.107 ms | 14.965 ms | 28.887 ms | 120; all overlapped |
 
 The run used the same disposable P3-context DB shape and real Arctic embedder. Its consolidation
-loop processed all 40 turns, created two episodes, applied two proposals, embedded 195 rows, and
+loop processed all 40 turns, created two episodes, applied three proposals, embedded 132 rows, and
 reported no worker errors or drops. Both recall p99 values remain within their ≤50 ms idle /
 ≤120 ms loaded gates. No deployed tree, live DB, or hardware was touched.
