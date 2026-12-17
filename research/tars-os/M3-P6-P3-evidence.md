@@ -1,7 +1,8 @@
 # M3 P6 P3 — Episodes, working summary, and prospective reminders
 
 **Implementation status: code and verification complete; not deployed.** Product repo:
-`~/Projects/TARS-OS`, branch `main`, base `95b005c`, tip `f9b3eb8`; working tree clean.
+`~/Projects/TARS-OS`, branch `main`, base `95b005c`, initial P3 tip `f9b3eb8`, R1 follow-up tip
+`a1914b7`; working tree clean.
 No live database was opened or changed, and no robot deployment or hardware I/O occurred.
 
 ## Commits
@@ -14,6 +15,10 @@ No live database was opened or changed, and no robot deployment or hardware I/O 
 - `135bc3b` — exact episode salience tests.
 - `89c162b` — summary-refresh latency instrumentation and docs.
 - `f9b3eb8` — review-follow-up evidence and gates.
+- `31b2bfc` — deduplicate covered turns, bound summary rendering, narrow reminder requests, render
+  reminder due times locally, and pin the reminder `top_k` cap.
+- `019a9cf` — validate caller-supplied summary timestamps against retention before writing.
+- `a1914b7` — record the R1 follow-up behavior, verification and Pi measurements.
 
 ## Behavior and migration
 
@@ -68,3 +73,35 @@ idle / ≤120 ms loaded gates. The consolidation loop processed all 40 pending t
 rows with no worker errors or drops. One of two proposer streams reached its 8 s timeout and was
 aborted fail-soft; consolidation completed successfully. Reproduction command and full measurements
 are in `docs/plans/2026-12-17-m3-p6-tiered-memory.md` in TARS-OS.
+
+## R1 follow-up (latest tip `a1914b7`)
+
+- Recall excludes same-session indexed turns at or below a rendered summary's `covered_turn_id`,
+  preventing duplicate excerpts while leaving later turns eligible. A summary that exceeds its
+  remaining working allowance is truncated after intact provenance with an ellipsis. If even its
+  provenance prefix cannot fit, it does not consume a working `top_k` slot.
+- Generic “remember” and “due” no longer request every pending reminder. Explicit reminder requests
+  still select pending Owner reminders, including overdue rows, but output remains bounded by
+  `top_k` and the prospective-tier budget plus carry. Displayed due times use the robot's local
+  timezone abbreviation. Reminder delivery state remains read-only to recall.
+- `upsert_session_summary` accepts timestamps within retention and rejects older timestamps with a
+  pre-write `ValueError`. The v4 migration code is unchanged; the regression suites and a disposable
+  vec-less v3→v4 migration/reopen probe passed. Refresh runs before each user-turn recall only; no
+  idle or `CloseSession` hooks are implemented.
+- The seven-node R1 follow-up selection failed **6 / passed 1** against `f9b3eb8` source in a
+  temporary checkout; the `top_k` cap control was already passing. At `a1914b7`, all seven passed.
+  The focused five-file memory selection passed **574**. Full laptop: **2,376 passed / 7 skipped**;
+  Pi scratch: **2,380 passed / 3 skipped**. Strict mypy passed on 33 source files and ruff passed
+  on both platforms.
+
+| Updated Pi measurement | p50 | p99 | max | Samples |
+|---|---:|---:|---:|---:|
+| Recall idle | 35.336 ms | 36.754 ms | 36.761 ms | 120 |
+| Recall during consolidation | 34.455 ms | 38.326 ms | 38.777 ms | 120; all overlapped |
+| Summary refresh idle | 1.024 ms | 1.456 ms | 1.647 ms | 120 |
+| Summary refresh during consolidation | 1.154 ms | 25.466 ms | 28.727 ms | 120; all overlapped |
+
+The run used the same disposable P3-context DB shape and real Arctic embedder. Its consolidation
+loop processed all 40 turns, created two episodes, applied two proposals, embedded 195 rows, and
+reported no worker errors or drops. Both recall p99 values remain within their ≤50 ms idle /
+≤120 ms loaded gates. No deployed tree, live DB, or hardware was touched.
