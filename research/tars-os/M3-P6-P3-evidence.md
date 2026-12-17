@@ -2,7 +2,7 @@
 
 **Implementation status: code and verification complete; not deployed.** Product repo:
 `~/Projects/TARS-OS`, branch `main`, base `95b005c`, initial P3 tip `f9b3eb8`, R1 follow-up tip
-`a6ce5d0`; working tree clean.
+`5fd7d74`; working tree clean.
 No live database was opened or changed, and no robot deployment or hardware I/O occurred.
 
 ## Commits
@@ -22,6 +22,9 @@ No live database was opened or changed, and no robot deployment or hardware I/O 
 - `a1914b7` — record the R1 follow-up behavior, verification and Pi measurements.
 - `3bfac91` — reject past summary timestamps that would be evicted by the 32-session limit.
 - `a6ce5d0` — record the final retention-cap test and final gate/latency measurements.
+- `d850a1c` — require explicit upcoming-reminder wording rather than a bare “upcoming” mention.
+- `4737c5c` — document the narrower reminder intent phrases.
+- `5fd7d74` — record the final Pi retry, latency measurements and reminder-intent red/green case.
 
 ## Behavior and migration
 
@@ -77,35 +80,38 @@ rows with no worker errors or drops. One of two proposer streams reached its 8 s
 aborted fail-soft; consolidation completed successfully. Reproduction command and full measurements
 are in `docs/plans/2026-12-17-m3-p6-tiered-memory.md` in TARS-OS.
 
-## R1 follow-up (latest tip `a6ce5d0`)
+## R1 follow-up (latest tip `5fd7d74`)
 
 - Recall excludes same-session indexed turns at or below a rendered summary's `covered_turn_id`,
   preventing duplicate excerpts while leaving later turns eligible. A summary that exceeds its
   remaining working allowance is truncated after intact provenance with an ellipsis. If even its
   provenance prefix cannot fit, it does not consume a working `top_k` slot.
-- Generic “remember” and “due” no longer request every pending reminder. Explicit reminder requests
-  still select pending Owner reminders, including overdue rows, but output remains bounded by
+- Generic “remember”, “due”, and bare “upcoming” mentions no longer request every pending reminder.
+  Explicit reminder requests still select pending Owner reminders, including overdue rows, but output remains bounded by
   `top_k` and the prospective-tier budget plus carry. Displayed due times use the robot's local
-  timezone abbreviation. Reminder delivery state remains read-only to recall.
+  timezone abbreviation. Reminder delivery state remains read-only to recall. Tests pin unrelated
+  “upcoming concert” and “due to rain” negatives, plus “what is upcoming?” as an explicit ask.
 - `upsert_session_summary` accepts timestamps within retention when the row remains among the
   newest 32 sessions, and rejects older or over-cap timestamps with a pre-write `ValueError`. The
   v4 migration code is unchanged; the regression suites and a disposable vec-less v3→v4
   migration/reopen probe passed. Refresh runs before each user-turn recall only; no idle or
   `CloseSession` hooks are implemented.
 - The seven-node R1 follow-up selection failed **6 / passed 1** against `f9b3eb8` source in a
-  temporary checkout; the `top_k` cap control was already passing. At `a6ce5d0`, all seven passed.
+  temporary checkout; the `top_k` cap control was already passing. At `5fd7d74`, all seven passed.
   The focused five-file memory selection passed **574**. Full laptop: **2,376 passed / 7 skipped**;
   Pi scratch: **2,380 passed / 3 skipped**. Strict mypy passed on 33 source files and ruff passed
   on both platforms.
 
 | Updated Pi measurement | p50 | p99 | max | Samples |
 |---|---:|---:|---:|---:|
-| Recall idle | 35.588 ms | 36.839 ms | 36.896 ms | 120 |
-| Recall during consolidation | 34.270 ms | 38.530 ms | 38.658 ms | 120; all overlapped |
-| Summary refresh idle | 1.020 ms | 1.474 ms | 1.769 ms | 120 |
-| Summary refresh during consolidation | 1.107 ms | 14.965 ms | 28.887 ms | 120; all overlapped |
+| Recall idle | 35.771 ms | 36.866 ms | 37.164 ms | 120 |
+| Recall during consolidation | 34.791 ms | 45.413 ms | 63.649 ms | 120; all overlapped |
+| Summary refresh idle | 1.033 ms | 1.467 ms | 1.952 ms | 120 |
+| Summary refresh during consolidation | 1.126 ms | 26.540 ms | 30.344 ms | 120; all overlapped |
 
 The run used the same disposable P3-context DB shape and real Arctic embedder. Its consolidation
-loop processed all 40 turns, created two episodes, applied three proposals, embedded 132 rows, and
+loop processed all 40 turns, created two episodes, applied two proposals, embedded 67 rows, and
 reported no worker errors or drops. Both recall p99 values remain within their ≤50 ms idle /
-≤120 ms loaded gates. No deployed tree, live DB, or hardware was touched.
+≤120 ms loaded gates. The final Pi suite's first run and isolated TTS retry reproduced the known
+TTS pacing test race; the second full suite passed. No deployed tree, live DB, or hardware was
+touched.
