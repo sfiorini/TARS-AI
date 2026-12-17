@@ -1,0 +1,2 @@
+# M3 P6 P2 R1 — qwen4-max (xhigh): APPROVED (2 P3)
+P3: core-profile truncation can drop provenance separator space at exact boundary (cosmetic; mirror ranked path); latency 16.5->33.9 attributed to different probe store (P5 live-copy 6 facts vs P2 2001 facts/600 turns/128 vec), controlled same-store A/B ~1.05x; gates met. 551 focused/2353-7 full, mypy 33, ruff clean; ~35 probes + 300-config sweep.
