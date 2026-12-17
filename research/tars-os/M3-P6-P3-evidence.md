@@ -1,9 +1,14 @@
 # M3 P6 P3 — Episodes, working summary, and prospective reminders
 
-**Implementation status: code and verification complete; not deployed.** Product repo:
-`~/Projects/TARS-OS`, branch `main`, base `95b005c`, initial P3 tip `f9b3eb8`, R1 follow-up tip
-`5fd7d74`, latest R2 tip `6904a4c`; working tree clean.
-No live database was opened or changed, and no robot deployment or hardware I/O occurred.
+**Status: CLOSED 2/2 and deployed 2026-12-17 at `6904a4c`.** Product repo `~/Projects/TARS-OS`,
+branch `main`, base `95b005c`, R1 tip `f9b3eb8`, R1-fix tip `5fd7d74`, R2-fix tip `6904a4c`.
+Formal R1: qwen4-max APPROVED (2 P3), deepseek-1017 REJECTED (1 P2 + 5 P3); R2 both APPROVED
+(2 new P3s); R3 both APPROVED (no new defects). Verified merged: laptop 2376/7 skipped, Pi 2380/3
+skipped, mypy strict 33, ruff clean; Pi recall p99 36.488 idle / 39.962 loaded ms (gates ≤50/≤120),
+summary refresh 1.464 / 25.675 ms. Deployed: backup pre-migration, migrations [1,2,3,4],
+tars-core active/NRestarts=0, memory wired, state IDLE normal boot_generation 45-…, doctor 8/9
+(PCA9685 expected until M6 P4); session_summaries 0 fresh session (per-user-turn refresh), legacy
+episodes salience NULL neutral.
 
 ## Commits
 
