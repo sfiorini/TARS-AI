@@ -544,3 +544,6 @@ M7 plan packages now P1 native openai/anthropic, P2 Responses provider, P3 direc
 
 ### D14 addendum 12 (probe, 2026-12-17 19:48 UTC) — Hydrogen still quota-exhausted
 - One-line probe returned OK again, but a small bash-tool task failed: "Individual quota reached … Resets in 96h51m2s" → reset at **2026-12-21 20:39 UTC / 14:39 CST**. Continue with codex/gpt-6-luna implementer + qwen4-max/deepseek-v4.1-flash-1017 reviewers until then; re-probe with a tool-using task (not a one-line probe) before switching.
+
+### D14 addendum 13 (2026-12-17) — qwen_code_1 option surface changed
+- `qwen_code_1` models now accept only `mode` and `workflow_mode` options; passing `reasoning_effort` is rejected ("Unknown option reasoning_effort; supported options: mode, workflow_mode"). Reviewers run with `options: {"workflow_mode":"off"}` (model defaults reason). Updated global AGENTS.md + STATE §3.
