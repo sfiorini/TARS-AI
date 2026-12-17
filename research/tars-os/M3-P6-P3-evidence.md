@@ -2,7 +2,7 @@
 
 **Implementation status: code and verification complete; not deployed.** Product repo:
 `~/Projects/TARS-OS`, branch `main`, base `95b005c`, initial P3 tip `f9b3eb8`, R1 follow-up tip
-`5fd7d74`; working tree clean.
+`5fd7d74`, latest R2 tip `6904a4c`; working tree clean.
 No live database was opened or changed, and no robot deployment or hardware I/O occurred.
 
 ## Commits
@@ -25,6 +25,10 @@ No live database was opened or changed, and no robot deployment or hardware I/O 
 - `d850a1c` — require explicit upcoming-reminder wording rather than a bare “upcoming” mention.
 - `4737c5c` — document the narrower reminder intent phrases.
 - `5fd7d74` — record the final Pi retry, latency measurements and reminder-intent red/green case.
+- `87fa472` — suppress covered turns only after their summary is actually included; recognize
+  `remind us` and typographic apostrophes.
+- `e790c2c` — document the R2 recall behavior and regression evidence.
+- `6904a4c` — record the R2 both-platform gates and Pi latency.
 
 ## Behavior and migration
 
@@ -115,3 +119,27 @@ reported no worker errors or drops. Both recall p99 values remain within their �
 ≤120 ms loaded gates. The final Pi suite's first run and isolated TTS retry reproduced the known
 TTS pacing test race; the second full suite passed. No deployed tree, live DB, or hardware was
 touched.
+
+## R2 follow-up (latest tip `6904a4c`)
+
+- Summary coverage is now applied only after the summary line is included in full or truncated.
+  When it cannot fit, covered turns remain eligible and may use the freed working `top_k` slot.
+  Red/green: the unfit-summary fallback test and reminder-question variant test failed before the
+  code delta; the focused summary coverage/budget and reminder intent selection passed afterward.
+- Reminder intents now accept `what’s due/upcoming` with either apostrophe style and `remind me` /
+  `remind us`. Five generic memory, bare-upcoming and “due to” negatives remain excluded.
+- The focused five-file memory selection passed **574**; full laptop suite **2,376 passed / 7
+  skipped**; full Pi scratch suite **2,380 passed / 3 skipped**. Strict mypy passed on 33 source
+  files and Ruff passed on both platforms.
+
+| R2 Pi measurement | p50 | p99 | max | Samples |
+|---|---:|---:|---:|---:|
+| Recall idle | 35.404 ms | 36.488 ms | 36.672 ms | 120 |
+| Recall during consolidation | 34.390 ms | 39.962 ms | 60.786 ms | 120; all overlapped |
+| Summary refresh idle | 1.036 ms | 1.464 ms | 1.846 ms | 120 |
+| Summary refresh during consolidation | 1.160 ms | 25.675 ms | 26.600 ms | 120; all overlapped |
+
+The loop processed 40 turns, created two episodes, applied one proposal plus one noop, embedded 95
+rows, and reported no worker errors or drops. Both recall p99 values remain within the ≤50 ms idle
+/ ≤120 ms loaded gates. The run used a temporary database that was removed on exit; no deployed
+tree, live DB or hardware was touched.
