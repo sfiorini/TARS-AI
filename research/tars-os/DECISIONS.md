@@ -551,3 +551,24 @@ M7 plan packages now P1 native openai/anthropic, P2 Responses provider, P3 direc
 ### D24 addendum 2 (owner direction, 2026-12-17) — M7 P3b direct APIs + fetch host policy
 - Owner approved direct OmniRoute APIs when needed/enabled (default auto: native web_search + client web_fetch mixed; direct loop web_search/web_fetch; separate [web] key field may equal LLM key but never inherited; robot secrets updated with explicit [web] api_key same value, 0600).
 - Fetch host allow/deny controls shipped (`[web] fetch_allow_domains`/`fetch_deny_domains`, env TARS_WEB_FETCH_ALLOW_DOMAINS/TARS_WEB_FETCH_DENY_DOMAINS; IDNA/suffix-safe; deny overrides allow; empty permissive) to close L28/L29 pre-P3b gates; OmniRoute-side DNS/redirect residual documented L28; L31 records chat wire hidden native-search objects not replayable.
+
+### M7 P6 live diagnosis & owner decision (owner, 2026-12-18)
+- Live P6 (robot `03eabe9`): wake ack rotation, filler, news web search, URL fetch, failure path passed.
+  Two defects found (evidence `M7-P6-live-diagnosis.md`):
+  1. **Wake-only spurious turns (fix in progress):** saying only "Hey Tars" seeds the wake phrase via
+     the 1.5 s pre-roll into capture; the live tail triggers VAD→GATE→STT, which mishears the wake
+     phrase ("8 hours"/"8 cars"/"in cars"/"he does") and, because wake turns bypass the gate, the LLM
+     answers it (plus hidden-native filler). Fix: exclude the wake-phrase audio from the seeded
+     capture on WAKE turns (keep post-hit/same-breath command audio), with TDD + formal review.
+  2. **Wake during TARS speech does not stop playback — owner chose (a) accept/document (this entry).**
+     Live recording of the actual `echo_cancel_source` stream shows playback periods dominated by
+     AEC residual tonal bursts (peak 0.503 — the ±0.500 AEC ceiling; RMS 0.174/−15 dBFS; dominant
+     370/480 Hz; ~16 dB above owner speech RMS 0.028), the exact S1b signature; the shipped
+     `OwnerSpotter` yields no candidate near the in-playback attempts (per-second max < −1.0 vs
+     threshold 0.0/cutoff 0.75) on both attempts. Same root cause as L1 (barge-in OFF); code path is
+     intact (always-on spotter fed every block; reducer's WakeDetected during THINKING/SPEAKING
+     tears down + PlayAck). Owner chose **(a) accept and document** as an L1 extension: the owner
+     cannot interrupt TARS mid-reply by voice; cancellation while speaking is via authenticated
+     `POST /api/tap` (UI tap button is M10). Revisit trigger: AEC/wake-during-playback spike
+     (persistent-stream double-talk, raw-mic vs post-AEC KWS, AEC options/level) or hardware change.
+     Update TARS-OS `docs/limitations.md` L1 wording + P6 plan/evidence accordingly.
