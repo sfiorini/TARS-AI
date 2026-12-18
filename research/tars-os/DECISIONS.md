@@ -547,3 +547,7 @@ M7 plan packages now P1 native openai/anthropic, P2 Responses provider, P3 direc
 
 ### D14 addendum 13 (2026-12-17) — qwen_code_1 option surface changed
 - `qwen_code_1` models now accept only `mode` and `workflow_mode` options; passing `reasoning_effort` is rejected ("Unknown option reasoning_effort; supported options: mode, workflow_mode"). Reviewers run with `options: {"workflow_mode":"off"}` (model defaults reason). Updated global AGENTS.md + STATE §3.
+
+### D24 addendum 2 (owner direction, 2026-12-17) — M7 P3b direct APIs + fetch host policy
+- Owner approved direct OmniRoute APIs when needed/enabled (default auto: native web_search + client web_fetch mixed; direct loop web_search/web_fetch; separate [web] key field may equal LLM key but never inherited; robot secrets updated with explicit [web] api_key same value, 0600).
+- Fetch host allow/deny controls shipped (`[web] fetch_allow_domains`/`fetch_deny_domains`, env TARS_WEB_FETCH_ALLOW_DOMAINS/TARS_WEB_FETCH_DENY_DOMAINS; IDNA/suffix-safe; deny overrides allow; empty permissive) to close L28/L29 pre-P3b gates; OmniRoute-side DNS/redirect residual documented L28; L31 records chat wire hidden native-search objects not replayable.
