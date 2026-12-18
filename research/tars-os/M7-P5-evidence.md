@@ -48,4 +48,12 @@ sha256 `6d534674e60ddd480fa37595dbc63f4cf7ff5f9f0a5bbdbe19134ce948feddf4`,
 `tests/test_tts.py` sha256 `3572b2270ccb6cb2764a33686ec3d55f3ce517c0465125d6326aa4a29b7d3ed0`;
 restarted `tars-tts tars-audio tars-core` all active; state IDLE normal, last_error null,
 boot_generation `53-7deb75185f7c4a3baa96896783a44945`; doctor **8/9** (only PCA9685 reset until
-M6 P4). No ack phrase override added; defaults apply (`Yes?`). P6 live Pi verification remains.
+M6 P4). P6 live Pi verification remains.
+
+P6 preparation 2026-12-18 (owner chose rotation phrases `Yes?` / `Listening.`): appended
+`[tts] ack_phrases = ["Yes?", "Listening."]` to `/etc/tars/secrets.toml` (0600; pre-change
+backup `/tmp/tars-secrets-before-p5-ack.toml`), verified `load_ack_phrases()` returns both,
+restarted `tars-tts`; both keyed caches present
+(`ack-mike-none-cbf333f1-b8b7cfdf4758.wav` for `Yes?`,
+`ack-mike-none-cbf333f1-35dbb3762cd5.wav` for `Listening.`), state still IDLE normal. Live audio/
+web probes and the URL/news topic remain owner-pending; no live web request was made in this prep.
