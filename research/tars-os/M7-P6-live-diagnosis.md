@@ -80,3 +80,17 @@ Silero VAD max probability **0.002** across 179 frames (0 frames ≥ 0.5); Pause
 Signal. So under this measurement the ack residual did not trigger VAD on the robot (the R1 P1
 finding remains a real code gap for longer/louder ack phrases and acoustic variation, and the
 fix will still key the guard to ack playback end).
+
+## Deploy + native probes (2026-12-18, after 2/2 at a4899ca)
+- Deployed `a4899ca` to robot `~/TARS-OS` (rsync excludes; restart tars-tts tars-audio tars-core):
+  all units active, NRestarts=0, state IDLE normal, boot_generation
+  `54-ae28fbe2dee343e785da92909a782535`, epoch 30, doctor 8/9 (PCA9685 only until M6 P4);
+  tars-audio `echo_cancel_source` epoch 30 always_on_wake=True tap_enabled=True.
+- Native provider live probes (`open_with_web_search`, same OmniRoute key/model):
+  - `anthropic`: 156 chars — "Evidence Stacks Up: NASA's Webb Details Some of First Stars to
+    Form", source URL all-nasa-news (citations tuple empty — L34).
+  - `openai-responses`: 212 chars — "NASA Leaders, Gene Kranz to Discuss Moon Base Mission
+    Control", source nasa.gov (citations tuple empty).
+  (chat openai-compatible auto native+client fetch exercised live in the owner session earlier.)
+- Owed: owner live retest wake-only silence (no turn) / same-breath / post-ack with rotation;
+  then M7-evidence.md + M7 close.
