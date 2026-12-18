@@ -69,3 +69,14 @@ same 16 kHz stream, ~5.5 ms offset) analysed:
 - Native provider tool paths live exercise: anthropic + openai-responses (`open_with_web_search`
   / `open_with_web_tools`), beyond default openai-compatible chat.
 - `M7-evidence.md`, plan/STATE closure, update L1/limitations.
+
+## Addendum (orchestrator probe, 2026-12-18 16:11 local) — ack playback residual measurement (P1 context)
+While evaluating deepseek R1 P1 (wake-tail guard ends at hit+300 ms while the wake ack is still
+playing from the same transition), measured the deployed path directly: captured
+`echo_cancel_source` (16 kHz mono s16) on the robot while playing the two cached wake ack WAVs
+through `echo_cancel_sink` via `pw-play` (`Yes?` then `Listening.`, 5.75 s capture). Result:
+overall RMS −64.5 dBFS, peak 0.0039 (−48.1 dBFS peak), per-100 ms RMS −60.9…−66.4 dBFS;
+Silero VAD max probability **0.002** across 179 frames (0 frames ≥ 0.5); PauseRuleEP fired no
+Signal. So under this measurement the ack residual did not trigger VAD on the robot (the R1 P1
+finding remains a real code gap for longer/louder ack phrases and acoustic variation, and the
+fix will still key the guard to ack playback end).
