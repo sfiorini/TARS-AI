@@ -31,3 +31,8 @@ file 0600) to /etc/tars/secrets.toml; tars-core active/NRestarts=0, logs `web mo
 direct_tools_enabled=True`, memory wired, state IDLE normal boot_generation 51-…, doctor 8/9 (PCA9685 until M6 P4).
 Live auto probe on robot: `open_with_web_tools` fetched https://example.com via client web_fetch loop and returned grounded
 one-sentence answer (155 chars). P4 filler, P5 wake-ack phrases, P6 live verification remain.
+
+## Owner live confirmation (2026-12-17)
+Owner tested web search in live robot conversations after P3b deploy: "the web search … seems to work great" and
+"so far the robot conversations are way better than the original TARS-AI code." Confirms P1–P3b live end-to-end
+(voice → LLM web tools → search/fetch → spoken answer) from the owner's side.
