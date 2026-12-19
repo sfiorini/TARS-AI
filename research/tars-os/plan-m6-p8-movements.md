@@ -64,16 +64,25 @@ Three independent gates; satisfying one never implies another:
    dials, reference, servo config/library revision) **revoke/invalidate** the approval automatically.
    Approval is per movement+variant; there is no wildcard/name-based/alias-based approval.
    - Unqualified movements are unavailable for ordinary dispatch/voice/co-speech/Studio live
-     preview; they are reachable **only** in an explicit secured maintenance/rehearsal session
-     (§6) with operator confirmation and no aliases.
+     preview; they are reachable **only** in an explicit secured maintenance session (§6) with
+     operator confirmation and no aliases — either (a) supported rehearsal (robot supported), or
+     (b) the dedicated one-use operator-authorized **standing qualification operation** (§5/§8)
+     run after supported rehearsal under the same maintenance lease. The qualification operation is
+     a distinct source/authority (not ordinary dispatch/CLI test/voice/Studio/model), has no
+     approval requirement (that would be circular), is bound to one request id/session/lease/
+     movement/variant/start/recovery, records qualification evidence on completion, and never
+     grants approval itself; only explicit operator `approve` after recorded qualification does.
    - Enforcement is authoritative in the servo owner under the shared writer lock at request
      acceptance (re-hash current clip/approval/calibration/dials/revision; never trust core/CLI
      metadata); core/CLI pre-checks are convenience only. Missing/stale/corrupt/ambiguous approval
      fails closed.
-   - Explicit CLI commands: `approve NAME [--variant base|hardware] --evidence <note>` (operator
-     only, records the bound digests; requires prior qualification evidence recorded and local
-     confirmation), `revoke NAME [--variant ...]`, `approvals [--json]`. No API/web/voice path can
-     approve; Studio edits/aliases/duplicated documents/renames cannot inherit approval.
+   - Explicit CLI commands: `qualify NAME [--variant base|hardware] [--confirm-standing]`
+     (one-use operator-authorized standing qualification under an armed maintenance lease, after a
+     recorded supported rehearsal; no approval needed; not ordinary dispatch), `approve NAME
+     [--variant base|hardware] --evidence <note>` (operator only, backed by recorded successful
+     qualification evidence for the same bound digests + local confirmation), `revoke NAME
+     [--variant ...]`, `approvals [--json]`. No API/web/voice path can qualify or approve; Studio
+     edits/aliases/duplicated documents/renames cannot inherit approval or qualification.
    - Automatic co-speech clips are physical sequences too: existing six arms-only clean-room clips
      require approval for live automatic cues in this model (or remain disabled in config); no
      source bypass: `COSPEECH`, `IDLE`, `SKILL`, `MOVEMENT_VOICE`, `CLI`, Studio/test all pass the
@@ -155,22 +164,36 @@ never writes on list/show/validate/status.
   - `test|play <name>` — dry-run default; complete movement live only if `--go` + explicit secured/
     clear confirmation + **approved** + all P7/P8 live prerequisites; dry-run prints resolved trace,
     durations, cap, approval/binding status.
-  - `rehearse <name> --through <phase>` — explicit supported rehearsal of an unapproved or approved
-    prefix from a checked start pose: operator-supplied/validated prefix boundary plus an
-    independently validated recovery for that prefix; refuses if no validated recovery or phase
-    unknown; runs only in secured maintenance session (§6); never promotes approval; drafts live in
-    a private quarantine directory outside all runtime roots (`models/movement-drafts/` or similar,
-    non-discoverable by ordinary dispatch/aliases/registry/skills/web/model/voice), and Studio
-    cannot grant live access.
+  - `rehearse <name> --through <phase>` — explicit **supported** rehearsal of an unapproved or
+    approved prefix from a checked start pose: robot supported/caught (declared in confirmation),
+    operator-supplied/validated prefix boundary plus an independently validated recovery for that
+    prefix; refuses if no validated recovery or phase unknown; runs only in secured maintenance
+    session (§6); never promotes approval; drafts live in a private quarantine directory outside
+    all runtime roots (`models/movement-drafts/` or similar, non-discoverable by ordinary dispatch/
+    aliases/registry/skills/web/model/voice), and Studio cannot grant live access. Records a
+    rehearsal-pass evidence entry used as prerequisite for `qualify`.
+  - `qualify <name> [--variant base|hardware] --confirm-standing` — dedicated **one-use
+    operator-authorized standing qualification operation**: only after a recorded supported
+    rehearsal for the same movement/variant; runs under the armed maintenance lease with robot
+    standing/area clear/owner present, explicit confirmation, continuous monitoring (§6.4) and
+    verified recovery; no approval required and no ordinary/voice dispatch rights; records
+    per-movement qualification evidence (request id, phases/emissions/current/voltage/recovery,
+    owner observation). A failed/aborted/refused run cannot be approved. It never writes the
+    approval store; `approve` consumes the recorded evidence and binds digests. Test the complete
+    transition: supported rehearsal → standing qualification → evidence → explicit approve →
+    ordinary/voice dispatch; and that qualification cannot be invoked via voice/web/model or
+    without maintenance lease/rehearsal evidence.
   - `calibrate show|probe|set|stage|activate|rollback` (§6), `arm`/`disarm`/`abort`/`status` (§6),
     `approve`/`revoke`/`approvals` (§3).
   - **Explicitly deferred (not implemented):** `import`, `merge`, `reset`, `prune`, `export`
     (bulk library operations are a future package; user edits/copies via `new/edit/delete`).
-- Approval commands are included here; physical approval requires recorded qualification evidence
-  and local confirmation (no daemon/web/voice approval). Tests: CLI parser/subprocess, atomic/lock/
-  symlink/no-follow, immutability, step editing/round-trip/invalid rejects, registry collisions/
-  dangling/duplicate, approval/revocation binding/invalidation, quarantine exclusion, trace output,
-  no writes in read commands.
+- Approval/qualification commands are included here; physical approval requires recorded
+  successful standing-qualification evidence for the same bound digests and local confirmation (no
+  daemon/web/voice approval; no circular approval requirement for qualification). Tests: CLI
+  parser/subprocess, atomic/lock/symlink/no-follow, immutability, step editing/round-trip/invalid
+  rejects, registry collisions/dangling/duplicate, rehearsal→qualify→approve transition,
+  failed/aborted/unrehearsed qualification cannot approve, approval/revocation binding/
+  invalidation, quarantine exclusion, trace output, no writes in read commands.
 
 ## 6. P3 — Exclusive sequence runtime, maintenance startup, tuning/calibration, monitoring
 
@@ -294,8 +317,20 @@ approved user clips) — not the crossfading LayerMixer path:
   the LLM path, mints a fully bound interactive request (required request_id, voice authorization
   evidence from current-turn admitted transcript + gates + approval, expected servo session,
   clip/approval/calibration/refs/revisions, core boot, expiry), emits the dedicated bound movement
-  effect, and emits a short deterministic acknowledgment (e.g. "Okay.") with defined ordering
-  relative to movement start; precedence rules: first movement turn claims single-flight ownership;
+  effect, **waits for authoritative servo acceptance** (correlated owner-health status under the
+  bound session/boot/request-id/expiry; acceptance deadline bounded, e.g. ≤2 s configured), and
+  only then enqueues a short deterministic acknowledgment (e.g. "Okay.") through the normal TTS/
+  SPEAKING path. Ordering rules: (a) accepted → acknowledgment starts after acceptance; early
+  `TtsDone` (ack finished) or missing `TtsDone` never cancels an accepted movement — movement
+  ownership persists until verified recovery/fault/abort; (b) refusal/expiry/timeout before
+  acceptance → request tombstoned/cancelled, no motion, deterministic spoken refusal (no ack that
+  implies success); (c) cancel/tap/wake before acceptance → request tombstoned, no motion/no success
+  ack; (d) cancel/abort after acceptance → graceful recovery per §6.1, ownership ends on terminal
+  recovery/fault; (e) turn-liveness recheck occurs at acceptance/consumption (already accepted
+  request survives reply completion; a cancelled turn before acceptance cancels pending request);
+  (f) unexpected/premature `TtsDone` before acceptance is ignored/refused by the turn state machine
+  and cannot start acks or dispatch. Precedence rules: first movement turn claims single-flight
+  ownership;
   busy → deterministic spoken refusal, no dispatch; tap/wake during active movement do **not**
   neutralise mid-sequence — they are queued/refused as busy unless an authenticated cancel/abort
   request (which uses graceful recovery §6.1) is sent; authenticated abort endpoint exists
@@ -305,13 +340,16 @@ approved user clips) — not the crossfading LayerMixer path:
   real reducer from both wake and tap, reducer invariants, replay, ack ordering, busy/refusal,
   abort priority, stale callbacks, no IDLE-only deadlock.
 - **Sources/guards:** co-speech remains arms-only; prebuilt standing sequences allowed only via
-  `MOVEMENT_VOICE`/approved `CLI`/rehearsal sources with full sequence/phase/recovery and approval;
-  user body clips ordinary dispatch requires explicit approval; no SKILL/Studio/model path bypass;
+  `MOVEMENT_VOICE`/approved `CLI`/maintenance `REHEARSE`/`QUALIFY` sources with full sequence/
+  phase/recovery; ordinary dispatch/voice/automatic cues require approval (§3); unapproved
+  rehearsal is supported-only and qualification is the explicit maintenance standing path; user
+  body clips ordinary dispatch requires explicit approval; no SKILL/Studio/model path bypass;
   same pure eligibility+approval helper used by CLI/core, authoritative at servo acceptance.
 - **Tests:** grammar matrix for all 33 prebuilt canonical names/IDs + aliases/verbs/rejections;
-  gates/approval/revocation; full reducer state tests from wake/tap; busy/cancel/abort/fault;
-  status/completion attestation from owner health only; simulated end-to-end all 33 hardware-
-  selected branches; mutations kill guards/binding/deadline/approval bypasses.
+  gates/approval/revocation; full reducer state tests from wake/tap; acceptance→ack ordering
+  (accepted, refusal/timeout, cancel pre/post acceptance, early/lost TtsDone, liveness recheck,
+  busy); status/completion attestation from owner health only; simulated end-to-end all 33
+  hardware-selected branches; mutations kill guards/binding/deadline/approval bypasses.
 
 ## 8. P5 — Hardware qualification, acceptance, docs/evidence
 
@@ -323,10 +361,12 @@ approved user clips) — not the crossfading LayerMixer path:
     selected movements must be individually qualified on hardware and explicitly approved (§3)
     before being released for ordinary standing/voice use. Trial sequence per movement: preflight
     (doctor 10/10 while active, health/session, battery/current mode, all ten channels predicted,
-    support/clear area owner-confirmed), supported/checked start, then owner-authorized standing
-    trial (owner present, area clear, immediate stop/abort); record per movement/variant: applied/
-    completed/fault/cancel, phase/emission evidence, current/voltage windows, sample counts/gaps,
-    settle/recovery readback, clean-stop proof, owner observation. Unqualified movements remain
+    support/clear area owner-confirmed), supported rehearsal (`rehearse`, robot supported/caught),
+    then the dedicated one-use operator-authorized standing qualification operation (`qualify`,
+    owner present, standing/area clear, immediate stop/abort, armed maintenance lease) and
+    explicit operator `approve` only after successful recorded qualification; record per movement/
+    variant: applied/completed/fault/cancel, phase/emission evidence, current/voltage windows,
+    sample counts/gaps, settle/recovery readback, clean-stop proof, owner observation. Unqualified movements remain
     unavailable; if any movement cannot qualify safely, milestone cannot claim "any defined move"
     — explicit owner decision required to exclude/replace it with evidence recorded.
   - *Owner standing voice acceptance:* during the acceptance session, owner asks TARS by voice to
