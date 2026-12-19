@@ -75,12 +75,12 @@ no hot reload of an energized servo; no multi-robot/remote tuning.
     sequence validated) or user-authored with explicit validation.
 - **Library/loading:** extend P7 shared root model to ship co-speech clips + read-only re-authored prebuilt
   catalog + user clips (`models/motions-user`); prebuilt ids cannot be overwritten by user files
-  (reserved namespace), collisions rejected whole; list/show labels source+licence. Shipped prebuilt
+  (reserved namespace), collisions rejected whole; list/show labels source. Shipped prebuilt
   movement entries are immutable; edit-as-copy (`new --from`) creates user clip.
 - **Tests:** all 33 authored clips validate/compile deterministically; row-order/leg-before-arm
   pins sampled across representative entries (right/left wave, greet, bow, walk_forward, neutral_legs, monster,
   happy_dance, nested refs if any); null/-1/0/arm_speed/hold/reference resolution; full 10-joint
-  materialized states; no out-of-range; bounded durations/masks; attribution/licence presence;
+  materialized states; no out-of-range; bounded durations/masks; provenance notes;
   no upstream module imports/copies; simulated trajectories finite/bounded.
 - **Exit:** reviewer 2/2; all 33 validate/compile; tests green; sequence fidelity recorded.
 
@@ -202,8 +202,7 @@ reference; no raw I2C duplicate of `tars-servo`, no concurrent I2C polling):
   claim without owner's explicit go). Owner confirms "any defined move" voice requests complete.
 - Update `docs/STATE.md`/roadmap (M6 P8 closes P6/M6; M8+ shift), `docs/deployment.md` (upstream
   licence asset dir, CLI commands, calibration/voice config, current motion status), `docs/
-  limitations.md` (replace L41/L43 status, L44+ for upstream CC-BY-NC assets/sequence safety if
-  needed; L42 calibration outcome), README/AGENTS, plan status; archive
+  limitations.md` (replace L41/L43 status, L44+ for prebuilt-sequence safety as needed; L42 calibration outcome), README/AGENTS, plan status; archive
   `M6-P8-evidence.md` + review ledgers.
 - **Exit:** reviewer 2/2; owner voice acceptance recorded for defined moves incl. actual requests;
   clean stop/servos disabled after session; all docs/plan/STATE updates complete; M6 closed and
