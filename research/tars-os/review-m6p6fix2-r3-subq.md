@@ -1,0 +1,2 @@
+# M6 P6 fix #2 R3 delta — subq-savant-1.4-free (fallback): APPROVED
+Verified acquisition timestamp (OSError untouched), cadence 0/60/100/160/200ms 20Hz average/no replay/one read per frame, unconditional hard ceiling + battery cutoff on uncounted reads, probe-once fresh second read, docs accurate; independently re-killed 5 mutations. Non-blocking deferred note: 60/40 pattern means 50ms gate counts every other read (~10Hz soft-sample rate → 3 samples ~200ms); documented semantics, hard ceiling immediate.
