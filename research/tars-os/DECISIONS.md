@@ -641,3 +641,28 @@ M7 plan packages now P1 native openai/anthropic, P2 Responses provider, P3 direc
   over-current safety (tolerance window/hysteresis; e.g. sustained-over-threshold samples and/or
   hard ceiling) with peak current/voltage telemetry for calibration; then supervised retest.
   `tars-servo` stopped+disabled, servos de-energised until retest.
+
+
+### M6 P7 (owner, 2026-12-19) — Movement CLI + associations + deterministic voice-by-name
+- Owner request: terminal CLI like legacy fork to create/test movements, associate to skills/
+  prompts ("instructions that if users asks for a particular thing it will do that particular
+  movement"), and execute a movement by name when told. Same drill.
+- Plan `plan-movements-cli.md` locked after gpt-6.3-astra plan-review loop R1–R5 rejected → R6
+  APPROVED (2026-12-19; ledger `review-plan-movements-cli.md`). Scope: deterministic P7 only —
+  CLI (`python -m tarsos.motion_cli`: list/show/new/edit/validate/delete/test/associate/
+  unassociate/associations), versioned JSON registry `models/motions-user/movements.json`
+  (aliases/trigger phrases/instructions/inert skills labels), strict full-utterance grammar on
+  raw transcript (no lossy punctuation normalization; negations/questions/hypotheticals rejected;
+  registry grammar validation/collision checks), shared shipped+user clip loader with controlled
+  reload/stale-revision refusal, source-independent standing guard (all sources arms-only),
+  dedicated fully bound interactive movement effect (required request_id—CLI-generated for HTTP,
+  core-generated for voice—servo owner session, clip revision, core boot, expiry, confirmation/
+  voice authorization), core-owned authenticated IDLE dispatch with correlated owner-health
+  status/cancel tombstones/validation-worker acceptance arbitration + shared writer lock,
+  wall-clock clips/bounded duration/independent deadline, CLI test default dry-run/--go + final
+  de-energisation with mandatory MODE1 sleep readback cleanup report, voice requires both
+  global TARS_MOVEMENT_VOICE=1 (default off) and per-movement voice_enabled (default false);
+  shipped clips no implicit auth. Deferred: LLM model-directed movement tool + actionable
+  instruction catalog to separately reviewed P7b/M8; hot reload; import/merge/reset/prune.
+  Preconditions: over-current fix #2 deployed+verified first; deploy de-energised; separate
+  owner-present preflight/go before hardware voice tests.
