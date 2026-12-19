@@ -721,5 +721,13 @@ TARS-OS Motion v2 clips from the upstream settings (IDs/names/sequences/speeds/h
 reference); no upstream code or verbatim JSON file is vendored and there is no licence gate or
 limitation for movement data.
 
-**Draft plan:** `plan-m6-p8-movements.md` (supersedes/amends locked `plan-movements-cli.md` where
-conflicting; submitted to gpt-6.3-astra plan-review loop before locking).
+**Plan locked 2026-12-19:** `plan-m6-p8-movements.md` after gpt-6.3-astra plan-review loop
+R1–R4 (R4 APPROVED; ledger `review-plan-m6-p8-movements.md`). It supersedes/amends locked
+`plan-movements-cli.md` where conflicting. Scope/packages P1–P5: re-authored 33 prebuilt move
+catalog (33 base + 18 nonempty arms branches, full sequence fidelity), terminal CLI sequence
+editor/registry/approvals, disarmed exclusive servo maintenance/sequence runtime/tuning
+calibration/monitoring, voice-by-name execution via reducer current-turn admission, exhaustive
+per-movement qualification + owner standing voice acceptance. Defaults stay off (global
+TARS_MOVEMENT_VOICE=0, no approvals) until acceptance config + per-move approval. Roadmap order:
+M6 P8 next, then M8 Skills, M9 MCP, M10 Display & soak, M11 docs site, M12 Owner Training, then
+Phase 2 (includes web Studio movement tuning/sequence UI over the same backend) and Phase 3.

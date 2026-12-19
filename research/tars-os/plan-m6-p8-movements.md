@@ -1,6 +1,6 @@
 # M6 P8 — Movement milestone: pre-built moves, terminal tuning/sequence CLI, voice execution
 
-Status: **DRAFT R2 for gpt-6.3-astra plan review (addresses R1 3 P0 + 5 P1) — not locked, not implemented.**
+Status: **LOCKED 2026-12-19 after plan review R4 APPROVED by gpt-6.3-astra (medium) — not yet implemented.**
 Owner answers 2026-12-19 and licence clarification recorded in `DECISIONS.md` (M6 P8 sections);
 research `M6-P8-motion-research.md`; R1 ledger `review-plan-m6-p8-movements.md`. This plan
 supersedes/amends locked `plan-movements-cli.md` (P7) where conflicting; P7's registry/reload/
@@ -428,3 +428,12 @@ independent motor path. Only planned here.
   qualified movement; no automatic approval from catalog membership or registry seeding.
 - Bulk operations (`import`/`merge`/`reset`/`prune`/`export`) deferred; no hidden implementation.
 - Licence: not a gate; re-authored clips, clean-room code.
+
+
+## 12. Plan approval record
+
+Plan-review loop by gpt-6.3-astra (medium): R1 REJECTED (3 P0 + 5 P1), R2 REJECTED (standing
+qualification circular; voice ack ordering), R3 REJECTED (partial rehearsal evidence; exact-
+operation lease conflict), R4 **APPROVED**. Ledger `review-plan-m6-p8-movements.md`. Locked
+2026-12-19. Implementation packages P1–P5 to follow with 2/2 blind review per package; owner
+present for hardware sessions; `tars-servo` stopped/disabled until then.
