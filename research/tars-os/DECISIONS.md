@@ -583,3 +583,26 @@ M7 plan packages now P1 native openai/anthropic, P2 Responses provider, P3 direc
   `qwen_code_1` / `deepseek-v4.1-flash-1017(openai)` as the second reviewer.
 - Fallbacks remain (free list, `qwen_code_1/glm-5.3(openai)`, Hydrogen when quota resets).
 - Updated: global `~/.pi/agent/AGENTS.md` crew block, TARS-OS `docs/STATE.md` §3.
+
+
+### D24 addendum 3 (owner, 2026-12-19) — web auto-mode tool availability fix (P7)
+- Owner reported live: TARS answered "web tools unavailable" on some current-information asks
+  while news fetch worked. Diagnosis: chat `auto` first round offered native `{"type":"web_search"}`
+  + client `web_fetch` only (no callable client `web_search`), and the policy note only stated
+  what to say if lookup was unavailable; failing turns had no client tool calls.
+- Owner directive: fix plan must be reviewed by `gpt-6.3-astra` (medium) in a loop until approved;
+  then usual implementation drill (implementer + two blind reviewers 2/2, deploy, evidence).
+- Plan `research/tars-os/plan-web-auto-tools.md` reviewed R1 rejected → R2 APPROVED
+  (3 non-blocking notes folded). **D24 amendment (carried in locked plan):** default
+  `TARS_WEB_MODE=auto` stays; on OpenAI-compatible chat wire `auto` = client function tools
+  `web_search` + `web_fetch` from round 1 (no provider-native chat web_search offered);
+  explicit chat `native` remains the native compatibility path; anthropic/openai-responses
+  `auto` keep native web_search + client fetch + refusal fallback; direct/off unchanged; startup
+  diagnostics report effective capability (chat auto native=False/direct=True); dedicated [web]
+  key required when direct tools are effectively enabled. Policy note becomes capability-
+  conditional/result-aware. Caps (3 rounds/2 searches/2 fetches), incomplete-call fail-loud,
+  provenance, filler, cancellation preserved. Residual: model-dependent plain-text no-tool
+  refusal under tool_choice=auto remains (L34), simulated + repeated live acceptance; incomplete
+  tool call and cap wording deferred with repro/revisit.
+- Implementation queued behind in-flight M6 P5 (shared repo), assigned to `codex/gpt-6-luna`
+  (`reasoningEffort: xhigh`); robot `tars-servo` stays stopped/disabled during deploy.
