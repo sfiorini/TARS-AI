@@ -685,3 +685,35 @@ M7 plan packages now P1 native openai/anthropic, P2 Responses provider, P3 direc
   calibration/rehearsal via servo owner, all-source ordinary standing restriction retained,
   clean-room/no CC-BY-NC vendoring. Six open owner decisions recorded in the report.
 - No product code changes yet; decisions/plan amendment required before implementation.
+
+### M6 P8 owner decisions (2026-12-19) — upstream pre-built moves + CLI tuning/authoring + voice
+Owner answered the six M6 P8 research decisions:
+1. **Pre-built moves:** copy the pre-built moves from the upstream fork (`src/movements_defaults.json`,
+   settings show each move's servo sequence). The existing clean-room six stay as co-speech clips;
+   upstream moves become the playable movement catalog.
+2. **Ordering:** address pre-built moves as the **next milestone** and shift everything else (M8
+   Skills, M9 MCP, M10 Display & soak, M11 docs site, M12 Owner Training, Phase 2/3) past it.
+3. **Support/power:** refer to the upstream fork (`docs/hardware.md` and config: 3S LiPo pack,
+   buck ~5–6 V to servo rail via V+ pin, 1000 µF capacitor, INA260 in series, Pi on its own USB-C,
+   staged boot movement). The fork has no numeric buck/servo current rating; keep the provisional
+   current limits and calibrate from measured current/voltage via the tuning CLI.
+4. **Tool surface:** **terminal CLI only now** (movement + servo tuning utility, modelled on the
+   upstream command-line workflow as factual reference; no upstream code copied). Adding tuning/
+   sequence editing to the web **Studio** is deferred to **Phase 2 (post-MVP, after M12 Owner
+   Training)** — defined as the web Studio movement tuning/authoring UI over the same
+   core/registry/validation.
+5. **Milestone completion:** the movement milestone must include the owner asking TARS (voice) to
+   perform any of the defined moves; deterministic strict full-utterance dispatch, not an LLM
+   tool-call.
+6. **Acceptance:** not supported-rehearsal-only — final acceptance includes real voice-requested
+   moves with the robot standing/clear and owner present (staged calibration/support still precedes
+   free-standing tests).
+
+**Licence consequence (flagged 2026-12-19):** upstream `movements_defaults.json` is **CC-BY-NC 4.0**
+(AtomikSpace dual-licence for some contributions). The copied/compiled movement assets are
+derivative upstream-licensed data and must be kept in a segregated, clearly attributed asset set
+(own LICENSE/ATTRIBUTION/THIRD-PARTY notice), **not** covered by the MIT project licence; commercial
+use of those assets requires upstream/AtomikSpace permission. No upstream module code is copied.
+
+**Draft plan:** `plan-m6-p8-movements.md` (supersedes/amends locked `plan-movements-cli.md` where
+conflicting; submitted to gpt-6.3-astra plan-review loop before locking).
