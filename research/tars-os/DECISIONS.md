@@ -715,5 +715,11 @@ derivative upstream-licensed data and must be kept in a segregated, clearly attr
 (own LICENSE/ATTRIBUTION/THIRD-PARTY notice), **not** covered by the MIT project licence; commercial
 use of those assets requires upstream/AtomikSpace permission. No upstream module code is copied.
 
+**Owner clarification (2026-12-19):** licence does not need to be checked / is not an issue; use the
+upstream fork as inspiration, rewrite all code. Therefore the 33 pre-built moves are re-authored as
+TARS-OS Motion v2 clips from the upstream settings (IDs/names/sequences/speeds/holds as factual
+reference); no upstream code or verbatim JSON file is vendored and there is no licence gate or
+limitation for movement data.
+
 **Draft plan:** `plan-m6-p8-movements.md` (supersedes/amends locked `plan-movements-cli.md` where
 conflicting; submitted to gpt-6.3-astra plan-review loop before locking).

@@ -32,25 +32,28 @@ deferred to M8/P7b unless the deterministic by-name grammar is later extended by
 no upstream module code copy; no Node; no hardware motion in tests; no new hardware/purchases (D1);
 no hot reload of an energized servo; no multi-robot/remote tuning.
 
-## 2. Licence and clean-room constraints (must ship with P1)
+## 2. Provenance and implementation basis
 
-- Upstream `movements_defaults.json` and all converted/compiled clips derived from it are
-  **CC-BY-NC 4.0** (upstream/AtomikSpace contributions; preserve attribution and licence file).
-  Store them in a segregated directory outside the MIT `models/motions/` directory, e.g.
-  `models/movements-upstream/` with `LICENSE`/`ATTRIBUTION.md` and `movements_defaults.json` as the
-  source of truth; generated v2 clips (if committed) live only there with a derivative notice.
-  TARS-OS MIT code is not affected; commercial use of these assets requires upstream/AtomikSpace
-  permission. Add `THIRD-PARTY.md` + `docs/limitations.md` entry and keep default deploy rsync
-  includes them (unlike gitignored `models/motions-local` local-only migrations).
-- **No upstream code copied** (`module_movementstore.py`, `module_servoctl.py`, `app-movements.py`,
-  `app-servotester.py` are factual reference only). Our compiler/runtime/tool use our own Python.
-- Existing `scripts/migrate_movements_v1.py` local-only migration remains unchanged for owner local
-  data; P1 adds a separately reviewed, deterministic compiler for the committed upstream asset set.
+- Owner clarification (2026-12-19): licence is not a blocker; the upstream fork is used as
+  **inspiration/factual reference**, and all code is rewritten clean-room for TARS-OS. No upstream
+  module code (`module_movementstore.py`, `module_servoctl.py`, `app-movements.py`,
+  `app-servotester.py`) is copied.
+- The 33 pre-built moves are **re-authored** as TARS-OS Motion v2 clips under our own tracked
+  catalog directory (e.g. `models/motions-library/` or `models/motions/prebuilt/`), preserving the
+  upstream move IDs/names/descriptions and their servo sequence/speed/hold semantics as factual
+  settings; no verbatim upstream JSON file is required in the repo. They follow the project's MIT
+  licence like the existing clean-room six clips (owner confirmed licence is not an issue; do not
+  add a licence gate/limitation for movement data).
+- Existing `scripts/migrate_movements_v1.py` local owner migration remains unchanged; P1's authored
+  prebuilt clips are committed with tests proving sequence fidelity against the upstream settings
+  inspected during research (fixture comparisons recorded locally/in evidence, not vendored).
 
-## 3. P1 — Upstream catalog import + Motion v2 compiler/runtime support
+## 3. P1 — Pre-built movement catalog (re-authored from upstream settings) + runtime support
 
-- **Assets:** add upstream `movements_defaults.json` (version 1, 33 entries) under
-  `models/movements-upstream/` with licence/attribution; record source commit/checksum.
+- **Assets:** author the 33 move clips as TARS-OS Motion v2 documents (or compile-time source in
+  our format) under the tracked catalog directory, keeping upstream IDs/display names/descriptions
+  and each move's servo sequences/phases/speeds/holds from the upstream settings as factual
+  reference; no upstream code or verbatim JSON file copied. Record provenance in evidence.
 - **Deterministic compiler** (pure Python `src/tarsos/movement_compile.py` or motion module):
   convert each upstream entry to our validated Motion v2 representation in memory (or cached
   validated files under the upstream dir) with faithful ordering:
@@ -70,16 +73,16 @@ no hot reload of an energized servo; no multi-robot/remote tuning.
   - Per-move `requires`/mask metadata: full standing moves mark standing/power/preconditions; no
     co-speech arms-only guard bypass; a movement is either in the upstream standing catalog (full
     sequence validated) or user-authored with explicit validation.
-- **Library/loading:** extend P7 shared root model to ship MIT co-speech clips + read-only upstream
-  catalog + user clips (`models/motions-user`); upstream ids cannot be overwritten by user files
-  (reserved namespace), collisions rejected whole; list/show labels source+licence. Shipped upstream
+- **Library/loading:** extend P7 shared root model to ship co-speech clips + read-only re-authored prebuilt
+  catalog + user clips (`models/motions-user`); prebuilt ids cannot be overwritten by user files
+  (reserved namespace), collisions rejected whole; list/show labels source+licence. Shipped prebuilt
   movement entries are immutable; edit-as-copy (`new --from`) creates user clip.
-- **Tests:** all 33 compile deterministically; row-order/leg-before-arm pins sampled across
-  representative entries (right/left wave, greet, bow, walk_forward, neutral_legs, monster,
+- **Tests:** all 33 authored clips validate/compile deterministically; row-order/leg-before-arm
+  pins sampled across representative entries (right/left wave, greet, bow, walk_forward, neutral_legs, monster,
   happy_dance, nested refs if any); null/-1/0/arm_speed/hold/reference resolution; full 10-joint
   materialized states; no out-of-range; bounded durations/masks; attribution/licence presence;
   no upstream module imports/copies; simulated trajectories finite/bounded.
-- **Exit:** reviewer 2/2; all 33 validate/compile; tests green; licence/attribution complete.
+- **Exit:** reviewer 2/2; all 33 validate/compile; tests green; sequence fidelity recorded.
 
 ## 4. P2 — Terminal CLI: movement sequence editor/manager + associations
 
@@ -179,13 +182,13 @@ reference; no raw I2C duplicate of `tars-servo`, no concurrent I2C polling):
 - **Hardware safety:** existing INA260 debounce/hard ceiling/throttle/watchdog/clean-stop remain;
   calibrate via P3; no concurrent I2C polling; `tars-servo` enable only owner-present; bounded
   clip duration; abort/cancel path; no auto-restart exit 4/5.
-- **Tests:** grammar matrix (all 33 upstream canonical names/aliases, optional verbs, rejects
+- **Tests:** grammar matrix (all 33 prebuilt canonical names/aliases, optional verbs, rejects
   negations/questions/unknown/ambiguous/substrings), permission gate and user `voice_enabled`
   default, IDLE-only dispatch, busy refusal, status/completion/fault/cancel, co-speech suppression,
   tap/cancel behavior, body-motion eligibility/guard, full compiled trajectories simulate bounds,
   core/reducer replay/invariants.
 - **Exit:** reviewer 2/2; simulated voice command → bound dispatch → servo status → completion for
-  all 33 upstream movements + user clips; safety tests/mutations green.
+  all 33 prebuilt movements + user clips; safety tests/mutations green.
 
 ## 7. P5 — Hardware verification, owner acceptance, docs/evidence
 
@@ -200,11 +203,11 @@ reference; no raw I2C duplicate of `tars-servo`, no concurrent I2C polling):
 - Update `docs/STATE.md`/roadmap (M6 P8 closes P6/M6; M8+ shift), `docs/deployment.md` (upstream
   licence asset dir, CLI commands, calibration/voice config, current motion status), `docs/
   limitations.md` (replace L41/L43 status, L44+ for upstream CC-BY-NC assets/sequence safety if
-  needed; L42 calibration outcome), README/AGENTS/THIRD-PARTY/ATTRIBUTION, plan status; archive
+  needed; L42 calibration outcome), README/AGENTS, plan status; archive
   `M6-P8-evidence.md` + review ledgers.
 - **Exit:** reviewer 2/2; owner voice acceptance recorded for defined moves incl. actual requests;
-  clean stop/servos disabled after session; all docs/licence notices updated; M6 closed and other
-  milestones re-ordered in STATE/design.
+  clean stop/servos disabled after session; all docs/plan/STATE updates complete; M6 closed and
+  other milestones re-ordered in STATE/design.
 
 ## 8. Phase 2 future work (defined, not in this milestone)
 
@@ -229,9 +232,6 @@ Phase 2 review.
 
 ## 10. Open items to settle during review (do not invent)
 
-- Confirm exact upstream asset check/licence notice (CC-BY-NC 4.0 + AtomikSpace attribution) and
-  whether owner can/will provide permission for MIT/commercial relicensing; until then treat as
-  segregated non-MIT assets.
 - Confirm whether all 33 upstream moves (including walkers/turns) must be physically tested
   standing for acceptance, or simulated/dry-run validation + owner-requested physical moves;
   plan requires the owner be able to ask TARS by voice for any defined move and all be validated.
