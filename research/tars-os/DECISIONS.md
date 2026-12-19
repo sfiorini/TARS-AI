@@ -572,3 +572,14 @@ M7 plan packages now P1 native openai/anthropic, P2 Responses provider, P3 direc
      `POST /api/tap` (UI tap button is M10). Revisit trigger: AEC/wake-during-playback spike
      (persistent-stream double-talk, raw-mic vs post-AEC KWS, AEC options/level) or hardware change.
      Update TARS-OS `docs/limitations.md` L1 wording + P6 plan/evidence accordingly.
+
+
+### D14 addendum 14 (owner, 2026-12-18) — implementer back to codex/gpt-6-luna; second reviewer replaced
+- **Development implementer for the next round/task: `codex` / `gpt-6-luna` (`reasoningEffort: xhigh`).**
+  Do not stop agents already running on older assignments (the M6 P4 run on
+  `qwen_code_1` / `glm-5.3(openai)` continues to completion).
+- **Blind reviewers (2/2 unchanged):** `qwen_code_1` / `qwen4-max(openai)` (`workflow_mode: off`) and
+  **`codex` / `gpt-6.3-astra` (`reasoningEffort: medium`)** — Astra replaces
+  `qwen_code_1` / `deepseek-v4.1-flash-1017(openai)` as the second reviewer.
+- Fallbacks remain (free list, `qwen_code_1/glm-5.3(openai)`, Hydrogen when quota resets).
+- Updated: global `~/.pi/agent/AGENTS.md` crew block, TARS-OS `docs/STATE.md` §3.
