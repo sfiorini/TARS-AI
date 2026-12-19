@@ -666,3 +666,22 @@ M7 plan packages now P1 native openai/anthropic, P2 Responses provider, P3 direc
   instruction catalog to separately reviewed P7b/M8; hot reload; import/merge/reset/prune.
   Preconditions: over-current fix #2 deployed+verified first; deploy de-energised; separate
   owner-present preflight/go before hardware voice tests.
+
+
+### M6 P8 (owner, 2026-12-19) — Servo tuning + movement sequences authored/tuned from legacy study
+- Owner feedback after fix #2 retest ("looked ok"): an isolated arm move trips TARS physically;
+  a movement is a sequence involving shoulder rise → leg forward → arm open. Owner directed:
+  study how legacy TARS-AI movements were defined, and create a tool to tune servos and
+  add/edit/update movements as sequences of different servo moves; dispatch gpt-6.3-astra for
+  complete research.
+- Research delivered 2026-12-19: `M6-P8-motion-research.md` (gpt-6.3-astra medium; archive).
+  Key facts: legacy movement rows (legs + arms arrays, speeds/hold/nested refs; mixed row leg
+  group finishes before arm group; no automatic neutral tail), channel/unit mapping
+  (PCA ticks vs legacy counts), greeting sequence support-prep → arm joints open in order →
+  forearm oscillation → reverse recovery; direction labels conflict with owner description, so
+  actual direction must be confirmed under support; Motion v2 already supports ordered
+  choreography; P7 locked design is unimplemented and its arms-only eligibility conflicts with
+  rehearsal drafts; proposed offline phase editor + quarantined drafts + exclusive supported
+  calibration/rehearsal via servo owner, all-source ordinary standing restriction retained,
+  clean-room/no CC-BY-NC vendoring. Six open owner decisions recorded in the report.
+- No product code changes yet; decisions/plan amendment required before implementation.
