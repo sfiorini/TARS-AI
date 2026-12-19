@@ -80,3 +80,11 @@ Owner present, confirmed "secured, go"; robot standing on its legs. Owner caught
   limits on hardware, then set a documented over-current threshold (configurable?) with margin
   below stall/brownout risk, and re-check `v_max`/`a_max`/clip speeds. Supervisor remains
   stopped+disabled (safe, servos de-energised) until calibrated fix + review + retest.
+
+
+## Supervised retest on fix #2 `97bf095` (2026-12-19 ~13:44–13:51 CST)
+See `M6-P6-fix2-evidence.md` §Supervised retest. Summary: doctor 10/10; one arms-only gesture per
+fresh `tars-servo` process: greet applied (peak 1.4125 A), wave applied (peak 1.325 A), nod
+applied (peak 0.5675 A); no faults, no refusals, min voltage ≥11.93 V, throttle current bits 0;
+clean stop readback MODE1 0xB0, MODE2 0x04, PRESCALE 121, arms ch4–9 FULL_OFF, legs hold;
+`tars-servo` stopped + disabled, servos de-energised. Owner visual smoothness verdict pending.
