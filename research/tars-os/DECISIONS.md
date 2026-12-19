@@ -628,3 +628,16 @@ M7 plan packages now P1 native openai/anthropic, P2 Responses provider, P3 direc
   amplitudes/speeds; provisional v_max/a_max not calibrated yet); standing guard refusing
   leg/height motion in co-speech gestures; tests + 2/2 review; then supervised hardware retest
   with safer posture/one gesture at a time.
+
+
+### M6 P6 retest + owner tolerance direction (owner, 2026-12-19 ~11:24 CST)
+- Arms-only fix `db72092` deployed/retested: `tars-servo` healthy/doctor 10/10; prompt `nod`
+  applied (small arm movement, no fault); `greet` right arm applied then tripped **INA260
+  OverCurrent 1.505 A > 1.5 A (voltage 12.36 V)** at 1.14 s → exit 4 clean-stop (arms FULL_OFF/
+  sleep verified, no Pi brownout/throttle, no damage; owner present). Fault reason logging and
+  standing/arms-only guard work.
+- Owner decision: **the over-current threshold needs tolerance — 1.505 A vs 1.5 A is "just a
+  little" over and should not trip normal arm motion.** Next fix round: configurable/debounced
+  over-current safety (tolerance window/hysteresis; e.g. sustained-over-threshold samples and/or
+  hard ceiling) with peak current/voltage telemetry for calibration; then supervised retest.
+  `tars-servo` stopped+disabled, servos de-energised until retest.
