@@ -1,238 +1,371 @@
-# M6 P8 — Movement milestone: upstream pre-built moves, terminal tuning/sequence CLI, voice execution
+# M6 P8 — Movement milestone: pre-built moves, terminal tuning/sequence CLI, voice execution
 
-Status: **DRAFT R1 for gpt-6.3-astra plan review — not locked, not implemented.**
-Owner answers 2026-12-19 recorded in `DECISIONS.md` (M6 P8 owner decisions). Research:
-`M6-P8-motion-research.md`. This plan supersedes/amends locked `plan-movements-cli.md` (P7) wherever
-they conflict (leg/height standing sequences, upstream catalog, CLI tuning); P7's registry,
-controlled reload, cancellation/status/cleanup and voice authorization contracts are retained
-unless explicitly changed here. No product code changes yet. `tars-servo` stays inactive/disabled.
+Status: **DRAFT R2 for gpt-6.3-astra plan review (addresses R1 3 P0 + 5 P1) — not locked, not implemented.**
+Owner answers 2026-12-19 and licence clarification recorded in `DECISIONS.md` (M6 P8 sections);
+research `M6-P8-motion-research.md`; R1 ledger `review-plan-m6-p8-movements.md`. This plan
+supersedes/amends locked `plan-movements-cli.md` (P7) where conflicting; P7's registry/reload/
+cancellation-tombstone/binding/status/cleanup contracts are retained unless changed here. No product
+changes yet; `tars-servo` stays inactive/disabled and servos de-energised.
 
 ## 1. Owner decisions and scope
 
-1. **Copy upstream pre-built moves** (`src/movements_defaults.json`, 33 entries: 19 legs-only +
-   14 arm-capable with arms variants; each row's leg/arm servo sequence, speed/hold/nested refs)
-   into TARS-OS as the movement catalog. Clean-room six `models/motions/*.motion.json` remain
-   available as co-speech clips.
+1. Copy/derive the upstream fork's **33 pre-built moves** (`src/movements_defaults.json`: 19
+   legs-only + 14 arm-capable; settings give each move's servo sequences) into TARS-OS as the
+   playable movement catalog. Existing clean-room six co-speech clips remain.
 2. This is the **next milestone**; M8 Skills, M9 MCP, M10 Display & soak, M11 docs site, M12 Owner
    Training and Phase 2/3 shift after it.
-3. Support/power follows upstream fork `docs/hardware.md` (3S LiPo, buck 5–6 V to PCA9685 V+ pin,
-   1000 µF capacitor, INA260 in series on pack positive, Pi own USB-C supply, staged boot motion).
-   Fork states no numeric buck/servo current rating: current/voltage limits remain provisional
-   until calibrated by the tuning CLI; 4.0 A hard ceiling stays, no deliberate stall.
-4. **Terminal CLI only now** for movement management + servo tuning/sequence editing (modelled on
-   upstream `app-movements.py` workflow as factual reference; clean-room implementation; no pygame
-   GUI, no Node). **Web Studio movement tuning/sequence UI is deferred to Phase 2 (post-MVP, after
-   M12 Owner Training)**, built over the same backend/registry/validation defined here.
+3. Support/power follows upstream `docs/hardware.md` (3S LiPo; buck ~5–6 V to PCA9685 V+ pin;
+   1000 µF cap; INA260 in series on pack positive; Pi own USB-C; staged boot). Fork has no numeric
+   buck/servo current rating: keep provisional limits and calibrate measured current/voltage via
+   CLI; 4.0 A hard ceiling stays; no deliberate stall.
+4. **Terminal CLI only now** for movement management/tuning/sequence editing (upstream
+   `app-movements.py`/`app-servotester.py` are factual reference; clean-room rewrite; no pygame GUI,
+   no Node). Web **Studio** movement tuning/sequence UI is deferred to **Phase 2 (post-MVP, after
+   M12 Owner Training)**, over the same core/registry/validation/approval backend.
 5. Milestone completion includes the owner **asking TARS by voice to perform any defined move**.
-6. Final acceptance includes **real voice-requested moves** (standing, clear, owner present), not
-   supported-rehearsal only; supported calibration/rehearsal steps still precede standing tests.
+6. Final acceptance includes real voice-requested **standing** moves (owner present, area clear/
+   secure per hardware rules), not supported-rehearsal only; supported calibration/rehearsal
+   precedes standing tests.
 
-**Non-goals:** no web Studio tuning UI now (Phase 2); no LLM planned-tool movement execution (still
-deferred to M8/P7b unless the deterministic by-name grammar is later extended by separate review);
-no upstream module code copy; no Node; no hardware motion in tests; no new hardware/purchases (D1);
-no hot reload of an energized servo; no multi-robot/remote tuning.
+**Non-goals:** no web Studio tuning UI now (Phase 2); no LLM tool-call movement execution (deferred
+P7b/M8; deterministic grammar only); no upstream module code or verbatim JSON vendored; no Node; no
+hardware motion in tests; no new hardware/purchases (D1); no hot reload of an energized servo; no
+bulk `import`/`merge`/`reset`/`prune` or `export` in P8 (deferred; see §5).
 
-## 2. Provenance and implementation basis
+## 2. Provenance and clean-room basis
 
-- Owner clarification (2026-12-19): licence is not a blocker; the upstream fork is used as
-  **inspiration/factual reference**, and all code is rewritten clean-room for TARS-OS. No upstream
-  module code (`module_movementstore.py`, `module_servoctl.py`, `app-movements.py`,
-  `app-servotester.py`) is copied.
-- The 33 pre-built moves are **re-authored** as TARS-OS Motion v2 clips under our own tracked
-  catalog directory (e.g. `models/motions-library/` or `models/motions/prebuilt/`), preserving the
-  upstream move IDs/names/descriptions and their servo sequence/speed/hold semantics as factual
-  settings; no verbatim upstream JSON file is required in the repo. They follow the project's MIT
-  licence like the existing clean-room six clips (owner confirmed licence is not an issue; do not
-  add a licence gate/limitation for movement data).
-- Existing `scripts/migrate_movements_v1.py` local owner migration remains unchanged; P1's authored
-  prebuilt clips are committed with tests proving sequence fidelity against the upstream settings
-  inspected during research (fixture comparisons recorded locally/in evidence, not vendored).
+- Owner clarification: licence is not a blocker; upstream fork is **inspiration/factual reference**;
+  all code is rewritten clean-room. No upstream module code (`module_movementstore.py`,
+  `module_servoctl.py`, `app-movements.py`, `app-servotester.py`) is copied.
+- The 33 moves are **re-authored** as TARS-OS Motion v2 clips in our own tracked catalog
+  (`models/movements/` or `models/motions/prebuilt/`), preserving upstream IDs/display names/
+  descriptions and servo sequence/speed/hold semantics as factual settings; no verbatim upstream
+  JSON file is vendored. They are project files under MIT (no licence gate/limitation).
+- Existing local-only `scripts/migrate_movements_v1.py` remains unchanged.
 
-## 3. P1 — Pre-built movement catalog (re-authored from upstream settings) + runtime support
+## 3. Authorization model: catalog vs voice vs physical approval (R1 P0)
 
-- **Assets:** author the 33 move clips as TARS-OS Motion v2 documents (or compile-time source in
-  our format) under the tracked catalog directory, keeping upstream IDs/display names/descriptions
-  and each move's servo sequences/phases/speeds/holds from the upstream settings as factual
-  reference; no upstream code or verbatim JSON file copied. Record provenance in evidence.
-- **Deterministic compiler** (pure Python `src/tarsos/movement_compile.py` or motion module):
-  convert each upstream entry to our validated Motion v2 representation in memory (or cached
-  validated files under the upstream dir) with faithful ordering:
-  - Per row, legacy mixed leg+arm step semantics: leg group completes before arm group starts
-    (research §1); split into ordered segments (leg phase then arm phase), then `hold_time` dwell.
-  - Target semantics: null skips, `-1` arm reasserts last command, `0` skip as legacy conversion,
-    1–100 maps to normalized `[-1, +1]` using `models/tars_servo.toml` joint limits; arm `arm_speed`
-    override applied; `movement` references inline with cycle detection/bounded expansion.
-  - Materialize full joint state per phase from a defined standing reference (`standing_ready`,
-    derived from upstream neutral/reset config and mapped/pinned against `arms_ready`), so each
-    movement is deterministic regardless of previous pose; mixed arms variant selection: use
-    `steps_arms` when present (arm hardware present per D1), `steps` variant retained/selectable for
-    tests or explicit CLI variant flag; preserve descriptions/names/IDs (canonical IDs from upstream,
-    display names/aliases).
-  - Requested duration approximation documented (leg/arm speed → ms, hold→dwell); runtime v_max/
-    a_max limiter still stretches; reject unconvertible/excessively long clips with clear errors.
-  - Per-move `requires`/mask metadata: full standing moves mark standing/power/preconditions; no
-    co-speech arms-only guard bypass; a movement is either in the upstream standing catalog (full
-    sequence validated) or user-authored with explicit validation.
-- **Library/loading:** extend P7 shared root model to ship co-speech clips + read-only re-authored prebuilt
-  catalog + user clips (`models/motions-user`); prebuilt ids cannot be overwritten by user files
-  (reserved namespace), collisions rejected whole; list/show labels source. Shipped prebuilt
-  movement entries are immutable; edit-as-copy (`new --from`) creates user clip.
-- **Tests:** all 33 authored clips validate/compile deterministically; row-order/leg-before-arm
-  pins sampled across representative entries (right/left wave, greet, bow, walk_forward, neutral_legs, monster,
-  happy_dance, nested refs if any); null/-1/0/arm_speed/hold/reference resolution; full 10-joint
-  materialized states; no out-of-range; bounded durations/masks; provenance notes;
-  no upstream module imports/copies; simulated trajectories finite/bounded.
-- **Exit:** reviewer 2/2; all 33 validate/compile; tests green; sequence fidelity recorded.
+Three independent gates; satisfying one never implies another:
 
-## 4. P2 — Terminal CLI: movement sequence editor/manager + associations
+1. **Catalog membership** = validated compiled clip exists and loads (all 33 authored moves + user
+   clips). Membership alone grants **no live or voice execution**.
+2. **Voice opt-in** = per-movement `voice_enabled` (default **false**, including all prebuilt moves)
+   plus default-off global `TARS_MOVEMENT_VOICE=0`. Operator may set `voice_enabled` only on
+   approved/qualified movements; deployment sets global gate `1` for the acceptance session.
+3. **Physical authorization** = explicit operator approval for each live sequence/variant, stored in
+   an operator-controlled approval store separate from clips/registry/Studio files, **default
+   none**. Approval binds and is keyed to:
+   - movement ID + selected variant/branch (`steps` vs `steps_arms`; hardware-selected branch) +
+     full expanded trajectory hash (poses/segments/phases/dwells/marks),
+   - calibration digest (active TOML revision/hash), reference pose id/hash,
+   - effective dials/time-scale/amplitude/emotion TTL snapshot, runtime/library revision and
+     servo-owner/runtime schema revision, and operator/approval id + timestamp/evidence reference.
+   Changes to any bound item (clip edit, Studio/CLI save, alias/copied doc, calibration activate,
+   dials, reference, servo config/library revision) **revoke/invalidate** the approval automatically.
+   Approval is per movement+variant; there is no wildcard/name-based/alias-based approval.
+   - Unqualified movements are unavailable for ordinary dispatch/voice/co-speech/Studio live
+     preview; they are reachable **only** in an explicit secured maintenance/rehearsal session
+     (§6) with operator confirmation and no aliases.
+   - Enforcement is authoritative in the servo owner under the shared writer lock at request
+     acceptance (re-hash current clip/approval/calibration/dials/revision; never trust core/CLI
+     metadata); core/CLI pre-checks are convenience only. Missing/stale/corrupt/ambiguous approval
+     fails closed.
+   - Explicit CLI commands: `approve NAME [--variant base|hardware] --evidence <note>` (operator
+     only, records the bound digests; requires prior qualification evidence recorded and local
+     confirmation), `revoke NAME [--variant ...]`, `approvals [--json]`. No API/web/voice path can
+     approve; Studio edits/aliases/duplicated documents/renames cannot inherit approval.
+   - Automatic co-speech clips are physical sequences too: existing six arms-only clean-room clips
+     require approval for live automatic cues in this model (or remain disabled in config); no
+     source bypass: `COSPEECH`, `IDLE`, `SKILL`, `MOVEMENT_VOICE`, `CLI`, Studio/test all pass the
+     same eligibility+approval gate at servo acceptance. Tests directly attempt bypass via every
+     source, alias, copied document, Studio save, stale approval/cache and reject.
 
-`python -m tarsos.motion_cli` (terminal-only, stdlib, no GUI; extend P7 CLI; upstream
-`app-movements.py` workflow is factual reference). All writes atomic/locked, validated; dry-run
-default; machine-readable `--json` where useful; no live hardware implied by editing.
+## 4. P1 — Pre-built movement catalog (33 moves) + variant/fidelity coverage (R1 P1)
 
-- Movement commands:
-  - `list [--all|--user|--upstream] [--json]`, `show <name|id>` (human-readable phase/segment table:
-    ordered servo moves, targets, requested/effective ms, holds, masks, source/licence, eligibility,
-    registry/voice status; raw JSON optional).
-  - `new <name> [--from <movement>]` (user clip; validated scaffold / copy-as-user; shipped/upstream
-    ids immutable), `edit <name>` ($EDITOR on temp + full validation + atomic save; user only),
-    `update` alias of edit; `delete <name> --yes` (user only; registry references handled/refused).
-  - Sequence authoring without hand-editing JSON: `step add|set|insert|remove|move` (ordered steps:
-    select joints/pose/target normalized values, move_ms, dwell_ms, optional phase label/mark; grouped
-    simultaneous targets vs serial steps explicit; target range checked against config; auto-preview
-    trace). `validate [name] [--trace]` (schema + config-aware limits + duration + standing/catalog
-    rules; nonzero on error; never writes).
-  - `import <file>` / `export <name|--all>` optionally for user/library backups (all-or-nothing
-    validation, collision policy; if included must not overwrite upstream/clean-room without
-    explicit copy flag); `reset`/`prune` only user restore semantics if reviewed; otherwise list as
-    deferred. (Owner asked add/edit/update; keep scope to list/show/new/edit/update/delete/step/
-    validate/test/import-export if implementation fits; explicitly state deferred commands.)
-- Registry/associations (per P7 §3.2): `associate`/`unassociate`/`associations` for aliases, trigger
-  phrases, instructions, inert skill labels, voice_enabled. Upstream catalog names/aliases seeded
-  from upstream IDs/names/descriptions; user edits validated; associations remain metadata until
-  voice execution consumes them (P4).
-- Eligibility label in CLI (`arms-only` co-speech vs `standing-catalog` upstream vs `unassigned user
-  standing motion requiring validation`) so editing never silently enables body motion.
-- Tests: CLI subprocess/parser tests; atomic/lock/symlink/no-follow; shipped/upstream immutability;
-  step editing round-trips, invalid rejects before write; trace deterministic; registry duplicate/
-  dangling/collision; no writes in list/show/validate; cleanup temp files.
-- **Exit:** reviewer 2/2; user can create/edit/update/validate movement sequences from terminal;
-  upstream/clean-room remain read-only; tests/mutations green.
+- **Catalog shape:** 33 authored entries. Each entry may contain a **base branch** (`steps`) and an
+  **arms branch** (`steps_arms`). Facts pinned from upstream settings:
+  - 33 base branches exist; **18 entries have non-empty `steps_arms`** — the 14 `has_arms` entries
+    plus four `legs_only` step/walk entries (`step_forward`, `step_backward`, `walk_forward`,
+    `walk_backward`; e.g. `step_backward` base 7 rows vs arms 8 rows). Branch selection at runtime
+    on D1 hardware (arms present): use non-empty `steps_arms`, else `steps` — **not** the `type`
+    label. Both branches of all 18 entries are compiled/authored and tested; all 33 base branches
+    are tested; all 33 hardware-selected branches are compiled/validated.
+  - Distinguish names/IDs exactly: `left_hi`/`right_hi`, `left_wave_open`/`right_wave_open`,
+    `wave_left`/`wave_right` (leg waves), `left_shy_wave`, `left_point`, `left_poke`,
+    `left_pezz_dispenser`, `monster`, `happy_dance`, `neutral_legs`, etc. Upstream display names
+    and IDs preserved; aliases/triggers are separate registry metadata.
+  - Turn-direction mapping for the four turn IDs (`turn_left`, `turn_left_slow`, `turn_right`,
+    `turn_right_slow`) follows the upstream `swap_turn_directions` setting; implement explicit
+    mapping and pin both config states in tests.
+- **Legacy semantics to reproduce (factual, documented in our compiler/tests):**
+  - Per step: `null` skips joint; arm `-1` reasserts/holds last commanded target; `0` skips per legacy
+    conversion; 1–100 maps nominally `q = 2*(pct-1)/99 - 1` to normalized `[-1,+1]` using
+    `models/tars_servo.toml` mapping (pulse min/max, invert, trim/offset), then quantize to PCA ticks
+    via the actual config; pin trims/inversion/rounding and the legacy sentinel 50 versus the
+    `standing_ready` midpoint.
+  - Mixed row: **leg group completes before the arm group starts** in legacy execution; within a
+    group channels advance together and shorter trips finish early (unequal-axis completion
+    policy); `arm_speed` overrides step speed for the arm group; `hold_time` is a post-step dwell
+    (capped at 10 s per legacy validation); `movement` reference composes/replaces the nested row's
+    steps inline (cycle detection, bounded expansion, reference resolved against same catalog).
+  - Standing/neutral semantics: materialize every joint target state per phase from an authored
+    `standing_ready` reference derived from upstream neutral/reset settings and mapped/pinned
+    against existing `arms_ready`; neutrals differ where upstream reset vs ready differs — do not
+    silently equate them. Define explicit start transition and end recovery (normal recovery returns
+    to verified `standing_ready` per movement/phase; recovery is part of the expanded trajectory
+    and approval hash).
+  - Duration: requested segment time approximates legacy speed (formula documented and tested);
+    effective duration = limiter-stretched requested time (current minimum-jerk v_max/a_max from
+    config) + group order + authored holds + settle/recovery margin. Using current limits the
+    research/R1 calculation gives ~29.5 s for `happy_dance`, ~18.1 s `monster`, ~14.7 s
+    `left_pezz_dispenser`; publish a per-move computed duration table and reviewed per-move caps
+    (no blanket 10 s interactive cap; absolute safety ceiling e.g. ≤60 s including recovery/settling,
+    refused if exceeded; caps recomputed when config/limits change and approval invalidated).
+- **Compiler/authoring + tests:** deterministic compile/validate of all 33 base + 18 arms branches
+  against independently recorded factual expectations (phase ordering, leg-before-arm split, joint
+  values after mapping/trims/quantization, holds, references, selected branch, variant differences,
+  durations/caps, recovery). Tests for null/-1/0, arm_speed, hold cap, nested refs, cycles, turn
+  swap, name distinctions, range/quantization, quantized limit validity, full mask materialization,
+  no out-of-range, provenance note. No upstream code imports/copies; simulated trajectories finite/
+  bounded. **Every hardware-selected branch must pass before catalog coverage is claimed.**
 
-## 5. P3 — Servo tuning CLI + calibration persistence (terminal, owner-present)
+## 5. P2 — Terminal CLI: movement/sequence editor, registry, approvals
 
-Extend CLI with `calibrate` / `probe` (modelled on upstream servo-tester functionality as factual
-reference; no raw I2C duplicate of `tars-servo`, no concurrent I2C polling):
+`python -m tarsos.motion_cli` (terminal-only, stdlib, no GUI; clean-room; upstream
+`app-movements.py` workflow is factual reference). Every write atomic/fsync+replace, permissions,
+shared writer lock, revision check/no-follow descriptors; validation before write; dry-run default;
+never writes on list/show/validate/status.
 
-- `calibrate show [joint]` — loaded config/path/digest, all 10 channels, side/mapping/sign, pulse
-  endpoints, invert/offset, normalized bounds, current calibration revision, predicted start ticks,
-  ready/pose references; staged vs active.
-- `calibrate probe <joint> --delta-ticks N` (or bounded normalized increment): dry-run default;
-  live requires `--go` + explicit secured/clear confirmation + authenticated core/servo maintenance
-  path. Single approved signed increment per action (initially tiny bounded envelope, rejected no-op/
-  overflow/cumulative drift); returns commanded/emitted ticks, timestamped current/voltage from
-  owner health, predicted vs observed direction (operator confirms observed direction/clearance).
-  No sweep to hard stops, no auto-increasing through deadband, no deliberate stall; stop on binding/
-  slip/noise/clearance loss/current rise; bounded settle then approved return/disarm.
-- `calibrate set <joint> <field>=<value>` / `calibrate save [--message]`: stage a full validated
-  machine-local TOML (narrowed safe bounds, trims, measured direction/comfort notes) with audit
-  metadata; `calibrate activate` / `calibrate rollback` only while `tars-servo` is stopped and
-  de-energised, compare-and-swap/digest check, atomic fsync+replace, permissions, previous known-
-  good copy. Revalidate `arms_ready`/standing reference, every loaded pose/emotion/clip, and
-  quantized/inverted limits; refuse unsafe remapping. Restart only with fresh owner go; driver
-  process remains the sole I2C/PCA owner.
-- **Maintenance/session contract:** reuse P7 bound request_id/session/boot/revision/expiry,
-  authenticated local HTTP/core IDLE dispatch, cancellation tombstones, deadline, abort, cleanup
-  report, mandatory MODE1 SLEEP readback + arms FULL_OFF + preserved leg registers; supported/
-  secured posture preflight (all ten channels disclosed, startup itself is motion; prefer selective
-  startup with nonparticipating outputs FULL_OFF if needed; never assume unpowered joint held);
-  suppress ordinary cues/emotion/breath; latch failure/gaps; no indefinite energized inspection.
-  Core/watchdog/timeout/lost health/health stale → inhibit further steps; fault must not blindly
-  reverse into obstruction; stop in `finally`; software cannot guarantee disarm after dead process.
-- **Tests:** virtual clock/simulated transport/health; stale health, missing INA, sensor loss,
-  threshold/hard trip, competing owner, watchdog reset, blocked validator+cancel, disconnect/replay,
-  dead lease/phase timeout, write/readback failure, misleading stopped status; calibration
-  validate/activate/rollback and pose invalidation; mutations kill guard/binding/deadline/cleanup.
-- **Exit:** reviewer 2/2; simulated tuning/calibration/cleanup contracts green; owner-present
-  supported calibration procedure documented and ready.
+- Exact command surface (locked scope):
+  - `list [--all|--user|--prebuilt] [--json]`, `show <name> [--json]` (human-readable ordered phase/
+    step table: servo moves, targets, requested/effective ms, holds, masks, variant/source,
+    eligibility, approval/voice status; raw JSON optional).
+  - `new <name> [--from <movement>]` (validated user clip/scaffold; prebuilt IDs reserved/immutable),
+    `edit <name>` (alias `update`; `$EDITOR` on temp + full validation + atomic save; user only),
+    `delete <name> --yes` (user only; registry/approval references refused/handled).
+  - `step add|set|insert|remove|move` — sequence authoring without hand-editing JSON: ordered steps
+    with joint targets (normalized/percent input validated against config), `move_ms`, `dwell_ms`,
+    optional phase label/mark; grouped vs serial steps explicit; duplicate joint assignment refused;
+    auto trace preview; persists validated Motion v2 doc.
+  - `validate [name] [--trace]` — schema + config-aware limits + duration caps + reference/recovery +
+    branch rules + content/ownership; nonzero on errors; writes nothing.
+  - `associate <movement> [--alias ...] [--phrase ...] [--instruction ...] [--skill ...]
+    [--voice]`, `unassociate ...`, `associations [--json]` — P7 registry semantics; shared registry
+    lock/validation; voice opt-in only on qualified movements.
+  - `test|play <name>` — dry-run default; complete movement live only if `--go` + explicit secured/
+    clear confirmation + **approved** + all P7/P8 live prerequisites; dry-run prints resolved trace,
+    durations, cap, approval/binding status.
+  - `rehearse <name> --through <phase>` — explicit supported rehearsal of an unapproved or approved
+    prefix from a checked start pose: operator-supplied/validated prefix boundary plus an
+    independently validated recovery for that prefix; refuses if no validated recovery or phase
+    unknown; runs only in secured maintenance session (§6); never promotes approval; drafts live in
+    a private quarantine directory outside all runtime roots (`models/movement-drafts/` or similar,
+    non-discoverable by ordinary dispatch/aliases/registry/skills/web/model/voice), and Studio
+    cannot grant live access.
+  - `calibrate show|probe|set|stage|activate|rollback` (§6), `arm`/`disarm`/`abort`/`status` (§6),
+    `approve`/`revoke`/`approvals` (§3).
+  - **Explicitly deferred (not implemented):** `import`, `merge`, `reset`, `prune`, `export`
+    (bulk library operations are a future package; user edits/copies via `new/edit/delete`).
+- Approval commands are included here; physical approval requires recorded qualification evidence
+  and local confirmation (no daemon/web/voice approval). Tests: CLI parser/subprocess, atomic/lock/
+  symlink/no-follow, immutability, step editing/round-trip/invalid rejects, registry collisions/
+  dangling/duplicate, approval/revocation binding/invalidation, quarantine exclusion, trace output,
+  no writes in read commands.
 
-## 6. P4 — Voice-by-name execution + full movement dispatch/safety
+## 6. P3 — Exclusive sequence runtime, maintenance startup, tuning/calibration, monitoring
 
-- **Voice grammar (deterministic, strict full-utterance, no LLM tool):** canonical movement IDs,
-  display names, aliases and registry trigger phrases from upstream catalog + user registry.
-  Accept bounded optional polite verbs (`do`, `perform`, `play`, `show me`, `make`) + canonical
-  name/alias/phrase; casefold/whitespace normalization only; reject negation/questions/hypotheticals/
-  substring/ambiguous matches; normalize selected deterministic acks. No prompt-injected catalog
-  until separately reviewed P7b/M8. Global voice gate `TARS_MOVEMENT_VOICE` enabled for this
-  milestone's owner acceptance (shipped config default documented; per-move `voice_enabled` true
-  for upstream prebuilt catalog, user moves default false unless `--voice`).
-- **Turn path:** understand the command on the user transcript; core owns dispatch, suppresses
-  co-speech gesture cues for that turn, replies with a short deterministic confirmation (or agreed
-  ack) and emits a bound `PlayMovement`/interactive effect with core-minted request id to servo;
-  only from IDLE/no active movement/no pending turn; correlated acceptance/refusal/completion/fault
-  status; movement runs to completion (bounded duration caps), then returns to defined neutral/
-  standing recovery; new voice/tap movement requests while active refused with clear spoken reply;
-  authenticated `POST /api/tap`/cancel semantics defined and tested (no hazard).
-- **Standing guard change:** co-speech remains arms-only. Upstream prebuilt movements are allowed to
-  drive leg/height/arms **only as complete validated compiled sequences** from `standing_ready`
-  with full target materialization; no arbitrary body clip may be triggered by voice/user source
-  without eligibility validation and (for user body clips) explicit CLI validation/approval.
-  Remove any reliance on SKILL hack; source-independent checks; verify servo/LayerMixer/limiter
-  path with full sequences; startup/end posture consistent with upstream neutral.
-- **Hardware safety:** existing INA260 debounce/hard ceiling/throttle/watchdog/clean-stop remain;
-  calibrate via P3; no concurrent I2C polling; `tars-servo` enable only owner-present; bounded
-  clip duration; abort/cancel path; no auto-restart exit 4/5.
-- **Tests:** grammar matrix (all 33 prebuilt canonical names/aliases, optional verbs, rejects
-  negations/questions/unknown/ambiguous/substrings), permission gate and user `voice_enabled`
-  default, IDLE-only dispatch, busy refusal, status/completion/fault/cancel, co-speech suppression,
-  tap/cancel behavior, body-motion eligibility/guard, full compiled trajectories simulate bounds,
-  core/reducer replay/invariants.
-- **Exit:** reviewer 2/2; simulated voice command → bound dispatch → servo status → completion for
-  all 33 prebuilt movements + user clips; safety tests/mutations green.
+### 6.1 Exclusive sequence execution mode (R1 P0)
 
-## 7. P5 — Hardware verification, owner acceptance, docs/evidence
+A new dedicated servo-owned **sequence runner** executes movement clips (re-authored prebuilt and
+approved user clips) — not the crossfading LayerMixer path:
 
-- Preflight (owner present, robot secured/supported then standing per accepted plan): deploy code +
-  upstream assets + calibration; verify doctor 10/10, owner health, MODEL/PCA; no concurrent polling;
-  supported/safe first run for CLI tuning (one axis/prefix at a time) and representative gestures.
-- Owner-present standing acceptance: owner asks TARS by voice to perform defined moves; record
-  each requested move, applied/completed status, current/voltage peak/min, emitted-tick/frame
-  timing, any refusal/fault/clean-stop/readback; first verify categories and all moves playable;
-  physical checks per owner's risk tolerance (clear area/support as owner directs; no free-standing
-  claim without owner's explicit go). Owner confirms "any defined move" voice requests complete.
-- Update `docs/STATE.md`/roadmap (M6 P8 closes P6/M6; M8+ shift), `docs/deployment.md` (upstream
-  licence asset dir, CLI commands, calibration/voice config, current motion status), `docs/
-  limitations.md` (replace L41/L43 status, L44+ for prebuilt-sequence safety as needed; L42 calibration outcome), README/AGENTS, plan status; archive
-  `M6-P8-evidence.md` + review ledgers.
-- **Exit:** reviewer 2/2; owner voice acceptance recorded for defined moves incl. actual requests;
-  clean stop/servos disabled after session; all docs/plan/STATE updates complete; M6 closed and
-  other milestones re-ordered in STATE/design.
+- **Starting state verified:** before a live sequence/rehearsal, read/confirm commanded start output
+  matches `standing_ready`/expected start within tolerance; explicit checked transition to start if
+  needed; refuse if unattainable; shaft position remains unobserved (record limitation).
+- **Suppress unrelated layers:** no emotion/breath/co-speech/idle/crossfade during sequence or
+  recovery; fixed effective settings captured at acceptance (dials/time scale/amplitude/reference/
+  frozen approval snapshot); conflicts with any active gesture/effect/emotion refused or terminated
+  safely before acceptance.
+- **Phase barriers:** ordered phases (each leg group before arm group, dwells, recovery) advance only
+  after emitted PCA ticks/commanded output reach the phase target within tolerance **and** a post-
+  settle dwell completes; bounded lateness (late frames do not skip phases; exceeded phase deadline
+  latches failure); no phase skipping/coalescing; limiter lag accounted for; `requires`/posture
+  checked against actual planned trajectory; no crossfade during motion.
+- **Three distinct endings:**
+  - *Normal recovery:* verify commanded recovery (per-movement authored recovery back to verified
+    `standing_ready`/safe pose); complete only after recovery target achieved + settle + readback
+    evidence; if recovery blocked/times out → faulted (not completed).
+  - *Operator cancel/abort:* graceful bounded recovery from every phase using the independently
+    validated recovery for that phase/prefix; if no safe recovery is available from the current phase
+    or operator cancel arrives before acceptance → bounded stop/hold per policy; never blindly
+    retract support/arm mid-sequence; authenticated abort independent of D18 tap entry.
+  - *Emergency fault* (INA260/throttle/watchdog/expiry/process fault): existing safety clean-stop
+    (arms FULL_OFF then SLEEP; legs hold; no blind reverse/return through obstruction); report
+    faulted, never "completed"; require owner reset/repair.
+- **No skipped phases/blocked recovery;** tests: delayed frames, limiter lag, interrupted opening,
+  stale callbacks, cancel pre/post acceptance, blocked recovery, late frames, phase timeout,
+  fault mid-phase, recovery timeout, shaft-unknown limitation.
 
-## 8. Phase 2 future work (defined, not in this milestone)
+### 6.2 Disarmed maintenance startup, arming, lease (R1 P0)
 
-**Phase 2 (post-MVP, after M12 Owner Training) — web Studio movement tuning/authoring UI:**
-extend `/studio` to list upstream/user movements, edit ordered step/phase timelines + calibration
-controls + safe rehearsal through the same core/registry/validation/maintenance backend and
-authorization contracts; no independent motor path. Only planned here; no implementation until
-Phase 2 review.
+- `tars-servo` service starts **disarmed**: initializes PCA/register owner lock but produces no PWM
+  output/energization and publishes `disarmed/active=false`. **Explicit one-use arming operation**
+  (authenticated local maintenance request from CLI/core, bound to operator/session/boot/nonce/
+  planned operation) is required before any PWM output. Arming selects **selective energization**
+  (only required joints, nonparticipants FULL_OFF) or an independently approved full holding
+  posture; never energize all unspecified joints implicitly. Startup itself is disclosed as motion.
+- **Bounded operator lease:** exact operation + allowed joints/reference/limits/dials bound to the
+  owner session; lease has explicit monotonic expiry, must be renewed by the operator for continued
+  maintenance; expiry locally enforced in ServoLoop (stops accepting phases, graceful/emergency
+  policy per §6.1, disarms). No indefinite energized inspection.
+- **Restart safety:** watchdog timeout, crash, exit, systemd restart, ownership loss or lease expiry
+  **cannot re-energize**; any new process starts disarmed and requires fresh one-use arming consent.
+  Prevent systemd restart loop from re-energizing; `RestartPreventExitStatus`/unit policy reviewed
+  and tested (unit starts disarmed; explicit restart after maintenance requires fresh approval).
+- **Exclusive activation lock:** one shared flock covers servo owner initialization/startup AND
+  calibration activation/replacement; `calibrate activate/rollback` requires servo stopped/
+  disarmed and holds exclusive lock (no race with concurrent service start; fail closed if held);
+  compare-and-swap/digest check, atomic fsync+replace, 0600/0700, known-good backup.
+- Tests: crash/watchdog/restart never energizes; expired consent; concurrent activation/start;
+  selective startup outputs; arming replay/duplicate/stale session; disarmed behavior.
 
-## 9. Review / delivery sequence
+### 6.3 Tuning/calibration CLI contract (R1 P1)
 
-1. Plan review by `gpt-6.3-astra` (medium) loop until APPROVED; lock plan; update design/STATE
-   roadmap ordering (M6 P8 before M8–M12).
-2. Implement packages P1→P5 with crew per global rules: implementer `codex/gpt-6-luna` (xhigh),
-   blind reviewers `qwen_code_1/qwen4-max` (fallback `pi/opencode-go/subq-savant-1.4-free`) +
-   `codex/gpt-6.3-astra` (medium); 2/2 approval per package; no hardware in implementation tasks.
-3. Deploy only after 2/2; hardware sessions owner-present with separate preflight/go; keep
-   `tars-servo` disabled outside approved sessions. Record evidence/reviews in archive and update
-   STATE/limitations/readme/licence docs.
-4. Post-milestone: M8 Skills, M9 MCP, M10 Display & soak, M11 Documentation/site, M12 Owner Training,
-   Phase 2 (incl. Studio movement UI), Phase 3.
+- `calibrate show [--json]`: loaded path/digest, all 10 channels, mapping/side/sign, pulse endpoints,
+  invert/offset/trims, normalized travel, current active vs staged calibration, reference/ready
+  computed ticks, predicted start output, catalog/clips validity, approval invalidation if changed.
+- `calibrate probe <joint> --delta-ticks N`: dry-run default; live requires `--go` + explicit
+  secured/clear confirmation + armed lease (§6.2). **Initial probe cap: one effective PCA tick per
+  action** inside a pre-approved safe envelope; expansions (up to e.g. 5 ticks) require explicit
+  recorded calibration step; reject no-op quantization, range/normalization overflow, cumulative
+  drift, multi-joint probe; show commanded vs emitted ticks, timestamped current/voltage from owner
+  health, observed direction confirmation separately; short settle deadline then approved return/
+  disarm; stop on binding/slip/noise/clearance loss/direction disagreement/current rise; no
+  auto-increase through deadband, no sweep to hard stop, no stall.
+- **Calibration fields (allowlist):** separate *mapping* (`pulse_min_us`, `pulse_max_us`, `invert`,
+  `offset_us`/trim) from *allowed travel* (`norm_min`, `norm_max`/comfort endpoints, per-joint
+  `v_max`/`a_max` when reviewed) plus audit metadata (measured sign/observations/comfort notes).
+  `calibrate set <joint> <field>=<value>` validates allowlist/range; `stage` writes a complete
+  candidate TOML under a staged path (`$TARS_SERVO_CONFIG`-style machine-local path; tracked
+  `models/tars_servo.toml` untouched unless owner selects it); `activate`/`rollback` under §6.2
+  exclusive lock, revalidate `standing_ready`, every loaded pose/emotion/clip and approval bindings
+  including post-offset quantized/inverted limits; **refuse unsafe remapping** (e.g., narrowing that
+  invalidates ready or catalog) with clear error; no silent rescale/clamp of stored values. Activation
+  invalidates all prior physical approvals; restart only with fresh arming/owner go.
 
-## 10. Open items to settle during review (do not invent)
+### 6.4 Continuous monitoring/attribution for standing (R1 P1)
 
-- Confirm whether all 33 upstream moves (including walkers/turns) must be physically tested
-  standing for acceptance, or simulated/dry-run validation + owner-requested physical moves;
-  plan requires the owner be able to ask TARS by voice for any defined move and all be validated.
-- Confirm default `TARS_MOVEMENT_VOICE` / prebuilt `voice_enabled` deployment values (owner wants
-  voice requests working; user-created defaults remain off).
+- For maintenance and ordinary standing sequences, require **fresh functioning INA260 protection
+  continuously from startup through completion/settling**: bounded sample gap (e.g. max allowable
+  gap expressed in multiples of the 50 ms sample period; define exact bound in implementation and
+  tests, e.g. ≤200 ms), valid non-NaN readings, configured battery mode verified against actual
+  supply setup at preflight (fail closed if mismatch/unverified), fail-closed latch on sensor loss,
+  three read errors, watchdog repair, or monitoring unwire — no continuing motion on stale/absent
+  protection. Session safety counters remain intact; monitoring loss during sequence → emergency
+  fault (§6.1).
+- **Per-request/phase measurement windows** (additive owner-health/status evidence, schema kept
+  backward-compatible or versioned): request id/phase boundaries, sample count, first/last
+  timestamps, max sample gap, min voltage, peak and sustained current, plus emitted-tick/settle/
+  frame-lateness/throttle/reset indicators; preserve session cumulative counters. If per-request
+  attribution is not implementable safely in P8, fallback explicitly defined: one sequence per
+  fresh process, baseline startup separately, record pre/post extrema and label cumulative; reject
+  missing/contaminated evidence. Calibration and acceptance evidence must be valid (missing or
+  contaminated samples invalidate the trial; no threshold increase merely to pass a clip; no
+  external concurrent I2C polling).
+
+## 7. P4 — Voice-by-name execution, reducer transitions, safety
+
+- **Grammar (P7 strict, no LLM tool):** raw transcript validated first (reject `?`/`？`, negations,
+  questions, hypotheticals, unsupported language; no lossy punctuation normalization); then
+  casefold/collapse whitespace + strip at most a single terminal `.`/`!`; accept exact registered
+  alias/trigger or bounded generated forms `do [the] <name>`, `play [the] <name>`,
+  `perform [the] <name>`, `show me <name>`, `movement <name>` (bounded per P7), covering all 33
+  prebuilt names/IDs (e.g. `happy_dance`, `left_pezz_dispenser`, `turn_left_slow`, `wave_left`) and
+  user aliases; reject ambiguous/substring/multiple commands; registry grammar validation rejects
+  collisions with generated forms.
+- **Gates:** global `TARS_MOVEMENT_VOICE` default **0** and per-movement `voice_enabled` default
+  **false** (all prebuilt seeded false). Voice dispatch requires both + physical approval (§3);
+  owner acceptance config sets global `1` and operator approves each qualified movement. Defaults
+  remain off in repo/config templates.
+- **Reducer/turn lifecycle (resolves R1 P1):** external CLI/HTTP live admission remains **IDLE-only**
+  (`POST /api/movements/play` rejects if not IDLE/single-flight). Voice uses a **separate
+  current-turn admission transition**: after `StartThinking`/transcript admission the reducer is in
+  THINKING; core matches the transcript once before calling the LLM. On match, it cancels/bypasses
+  the LLM path, mints a fully bound interactive request (required request_id, voice authorization
+  evidence from current-turn admitted transcript + gates + approval, expected servo session,
+  clip/approval/calibration/refs/revisions, core boot, expiry), emits the dedicated bound movement
+  effect, and emits a short deterministic acknowledgment (e.g. "Okay.") with defined ordering
+  relative to movement start; precedence rules: first movement turn claims single-flight ownership;
+  busy → deterministic spoken refusal, no dispatch; tap/wake during active movement do **not**
+  neutralise mid-sequence — they are queued/refused as busy unless an authenticated cancel/abort
+  request (which uses graceful recovery §6.1) is sent; authenticated abort endpoint exists
+  independent of D18 tap enable; follow-up turns while movement active refused busy; automatic
+  clause gestures/emotion suppressed for the movement turn and through recovery; movement ownership
+  persists after reply/TtsDone until verified recovery (or fault/abort terminal). Tests through the
+  real reducer from both wake and tap, reducer invariants, replay, ack ordering, busy/refusal,
+  abort priority, stale callbacks, no IDLE-only deadlock.
+- **Sources/guards:** co-speech remains arms-only; prebuilt standing sequences allowed only via
+  `MOVEMENT_VOICE`/approved `CLI`/rehearsal sources with full sequence/phase/recovery and approval;
+  user body clips ordinary dispatch requires explicit approval; no SKILL/Studio/model path bypass;
+  same pure eligibility+approval helper used by CLI/core, authoritative at servo acceptance.
+- **Tests:** grammar matrix for all 33 prebuilt canonical names/IDs + aliases/verbs/rejections;
+  gates/approval/revocation; full reducer state tests from wake/tap; busy/cancel/abort/fault;
+  status/completion attestation from owner health only; simulated end-to-end all 33 hardware-
+  selected branches; mutations kill guards/binding/deadline/approval bypasses.
+
+## 8. P5 — Hardware qualification, acceptance, docs/evidence
+
+- **Acceptance criteria locked (R1 P1):**
+  - *Simulated:* exhaustive — all 33 prebuilt hardware-selected branches (and both branches of 18
+    variants) validate/compile/simulate, voice grammar matches, reducer dispatch/status/recovery
+    paths pass; all safety/mutation tests green; implementation reviewed 2/2 per package.
+  - *Physical qualification:* **exhaustive per released movement** — each of the 33 hardware-
+    selected movements must be individually qualified on hardware and explicitly approved (§3)
+    before being released for ordinary standing/voice use. Trial sequence per movement: preflight
+    (doctor 10/10 while active, health/session, battery/current mode, all ten channels predicted,
+    support/clear area owner-confirmed), supported/checked start, then owner-authorized standing
+    trial (owner present, area clear, immediate stop/abort); record per movement/variant: applied/
+    completed/fault/cancel, phase/emission evidence, current/voltage windows, sample counts/gaps,
+    settle/recovery readback, clean-stop proof, owner observation. Unqualified movements remain
+    unavailable; if any movement cannot qualify safely, milestone cannot claim "any defined move"
+    — explicit owner decision required to exclude/replace it with evidence recorded.
+  - *Owner standing voice acceptance:* during the acceptance session, owner asks TARS by voice to
+    perform defined moves; each released movement's voice path/dispatch is evidenced; owner confirms
+    the observed behavior and that any defined move can be requested (all 33 qualified/released).
+  - *Defaults:* repo/config defaults remain global voice gate 0 and no physical approvals; the
+    acceptance deploy explicitly sets voice gate 1 and operator approves each qualified movement;
+    approval/qualification evidence recorded in archive; clean stop and re-disable `tars-servo`
+    after session; no standing body motion claimed without these records.
+- **Docs/evidence:** update roadmap to move M6 P8 before M8–M12 (and note Phase 2 Studio deferred);
+  update STATE/deployment/limitations (L41/L43 status → resolved/replaced; L42 calibration outcomes;
+  L44+ sequence/safety limitations e.g. shaft unobserved, monitoring limits, recovery/fault policy);
+  README/AGENTS; archive `M6-P8-evidence.md` + per-move qualification table + review ledgers. Close
+  P6/M6 only after all above pass; otherwise record open items.
+
+## 9. Phase 2 future work (defined, not implemented here)
+
+**Phase 2 (post-MVP, after M12 Owner Training) — web Studio movement tuning/sequence UI:**
+extend `/studio` to browse/edit user movement sequences, calibration controls, approval/status and
+safe rehearsal through the same backend/registry/validation/maintenance/approval contracts; no
+independent motor path. Only planned here.
+
+## 10. Delivery/review sequence
+
+1. Plan review gpt-6.3-astra (medium) loop until APPROVED; lock; update design/STATE/README roadmap
+   ordering (M6 P8 next; M8–M12/Phase 2/3 after).
+2. Packages P1→P5 implemented by delegated implementer (`codex/gpt-6-luna` xhigh per crew) with
+   blind reviewers (`qwen_code_1/qwen4-max` fallback `pi/opencode-go/subq-savant-1.4-free` +
+   `codex/gpt-6.3-astra` medium), 2/2 per package, delta rounds; no hardware in implementation tasks.
+3. Deploy only after 2/2; hardware sessions owner-present separate preflight/go; `tars-servo`
+   disabled outside approved sessions; evidence/reviews archived; STATE/docs updated.
+4. Then M8 Skills, M9 MCP, M10 Display & soak, M11 docs site, M12 Owner Training, Phase 2 (incl.
+   Studio movement UI), Phase 3.
+
+## 11. Resolved decisions (formerly open)
+
+- Physical qualification: **exhaustive per movement** (all 33 hardware-selected branches qualified
+  and approved before release; owner voice acceptance covers defined moves). No sampled-only exit.
+- Voice defaults: repo defaults off; acceptance explicitly turns global gate on and approves each
+  qualified movement; no automatic approval from catalog membership or registry seeding.
+- Bulk operations (`import`/`merge`/`reset`/`prune`/`export`) deferred; no hidden implementation.
+- Licence: not a gate; re-authored clips, clean-room code.
