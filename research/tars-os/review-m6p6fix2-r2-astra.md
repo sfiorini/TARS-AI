@@ -1,0 +1,2 @@
+# M6 P6 fix #2 R2 delta — gpt-6.3-astra (medium): REJECTED (1 P1)
+P1 delayed runtime read timestamp uses scheduled frame `now` not actual sensor completion; 59ms delay + frame resync reproduced actual read times [0,119,119,179] counted 3 high across 60ms → false fault. Timestamp successful runtime reads with self._clock.now() after acquisition; anchor sampling to actual acquisition; add delayed-reader regression through ServoLoop.run().
