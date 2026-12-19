@@ -67,22 +67,26 @@ Three independent gates; satisfying one never implies another:
      preview; they are reachable **only** in an explicit secured maintenance session (§6) with
      operator confirmation and no aliases — either (a) supported rehearsal (robot supported), or
      (b) the dedicated one-use operator-authorized **standing qualification operation** (§5/§8)
-     run after supported rehearsal under the same maintenance lease. The qualification operation is
-     a distinct source/authority (not ordinary dispatch/CLI test/voice/Studio/model), has no
-     approval requirement (that would be circular), is bound to one request id/session/lease/
-     movement/variant/start/recovery, records qualification evidence on completion, and never
+     run after a successful **full-trajectory** supported rehearsal with matching bound digests.
+     Rehearsal and qualification are distinct maintenance operations: each requires its own fresh
+     one-use arming + lease bound to that exact operation (§6.2) — the rehearsal lease/token is
+     never reused for qualification. The qualification operation is a distinct source/authority
+     (not ordinary dispatch/CLI test/voice/Studio/model), has no approval requirement (that would
+     be circular), is bound to one request id/session/fresh-lease/movement/variant/full expanded
+     trajectory/digests/start/recovery, records qualification evidence on completion, and never
      grants approval itself; only explicit operator `approve` after recorded qualification does.
    - Enforcement is authoritative in the servo owner under the shared writer lock at request
      acceptance (re-hash current clip/approval/calibration/dials/revision; never trust core/CLI
      metadata); core/CLI pre-checks are convenience only. Missing/stale/corrupt/ambiguous approval
      fails closed.
    - Explicit CLI commands: `qualify NAME [--variant base|hardware] [--confirm-standing]`
-     (one-use operator-authorized standing qualification under an armed maintenance lease, after a
-     recorded supported rehearsal; no approval needed; not ordinary dispatch), `approve NAME
-     [--variant base|hardware] --evidence <note>` (operator only, backed by recorded successful
-     qualification evidence for the same bound digests + local confirmation), `revoke NAME
-     [--variant ...]`, `approvals [--json]`. No API/web/voice path can qualify or approve; Studio
-     edits/aliases/duplicated documents/renames cannot inherit approval or qualification.
+     (one-use operator-authorized standing qualification under a **fresh qualification-specific**
+     armed lease+token after a recorded **full-trajectory** supported rehearsal with matching bound
+     digests; no approval needed; not ordinary dispatch), `approve NAME [--variant base|hardware]
+     --evidence <note>` (operator only, backed by recorded successful qualification evidence for
+     the same bound digests + local confirmation), `revoke NAME [--variant ...]`, `approvals
+     [--json]`. No API/web/voice path can qualify or approve; Studio edits/aliases/duplicated
+     documents/renames cannot inherit approval or qualification.
    - Automatic co-speech clips are physical sequences too: existing six arms-only clean-room clips
      require approval for live automatic cues in this model (or remain disabled in config); no
      source bypass: `COSPEECH`, `IDLE`, `SKILL`, `MOVEMENT_VOICE`, `CLI`, Studio/test all pass the
@@ -164,25 +168,32 @@ never writes on list/show/validate/status.
   - `test|play <name>` — dry-run default; complete movement live only if `--go` + explicit secured/
     clear confirmation + **approved** + all P7/P8 live prerequisites; dry-run prints resolved trace,
     durations, cap, approval/binding status.
-  - `rehearse <name> --through <phase>` — explicit **supported** rehearsal of an unapproved or
-    approved prefix from a checked start pose: robot supported/caught (declared in confirmation),
-    operator-supplied/validated prefix boundary plus an independently validated recovery for that
-    prefix; refuses if no validated recovery or phase unknown; runs only in secured maintenance
-    session (§6); never promotes approval; drafts live in a private quarantine directory outside
+  - `rehearse <name> [--through <phase>]` — explicit **supported** rehearsal from a checked start
+    pose under its own fresh one-use supported-rehearsal arming+lease: robot supported/caught
+    (declared in confirmation); with no `--through`, runs the **full expanded trajectory including
+    recovery** and records a rehearsal-pass evidence entry bound to movement/variant/full
+    trajectory hash/digests for `qualify`; with `--through <phase>`, runs only the validated prefix
+    (operator-supplied/validated boundary + independently validated recovery for that prefix) for
+    diagnostics/tuning and records **partial rehearsal evidence that is NOT valid as a `qualify`
+    prerequisite**. Refuses unknown phase/no validated recovery; runs only in secured maintenance
+    session (§6); never promotes approval. Drafts live in a private quarantine directory outside
     all runtime roots (`models/movement-drafts/` or similar, non-discoverable by ordinary dispatch/
-    aliases/registry/skills/web/model/voice), and Studio cannot grant live access. Records a
-    rehearsal-pass evidence entry used as prerequisite for `qualify`.
+    aliases/registry/skills/web/model/voice); Studio cannot grant live access.
   - `qualify <name> [--variant base|hardware] --confirm-standing` — dedicated **one-use
-    operator-authorized standing qualification operation**: only after a recorded supported
-    rehearsal for the same movement/variant; runs under the armed maintenance lease with robot
-    standing/area clear/owner present, explicit confirmation, continuous monitoring (§6.4) and
-    verified recovery; no approval required and no ordinary/voice dispatch rights; records
-    per-movement qualification evidence (request id, phases/emissions/current/voltage/recovery,
-    owner observation). A failed/aborted/refused run cannot be approved. It never writes the
-    approval store; `approve` consumes the recorded evidence and binds digests. Test the complete
-    transition: supported rehearsal → standing qualification → evidence → explicit approve →
-    ordinary/voice dispatch; and that qualification cannot be invoked via voice/web/model or
-    without maintenance lease/rehearsal evidence.
+    operator-authorized standing qualification operation**: requires recorded successful
+    **full-trajectory** supported rehearsal evidence whose bound movement/variant/trajectory hash/
+    calibration/reference/dials/runtime digests match the current qualification request and are
+    fresh (stale/mismatched/partial evidence refused); requires a **fresh qualification-specific**
+    one-use arming+lease (never the rehearsal token/lease) under which it runs with robot standing/
+    area clear/owner present, explicit confirmation, continuous monitoring (§6.4) and verified
+    recovery; no approval required and no ordinary/voice dispatch rights; records per-movement
+    qualification evidence (request id, phases/emissions/current/voltage/recovery, owner
+    observation). A failed/aborted/refused run cannot be approved. It never writes the approval
+    store; `approve` consumes the recorded evidence and binds digests. Test the complete transition:
+    full supported rehearsal → fresh armed standing qualification → evidence → explicit approve →
+    ordinary/voice dispatch; partial rehearsal never authorizes qualification; stale/mismatched
+    digests and reused rehearsal lease/token refused; qualification cannot be invoked via voice/
+    web/model or without maintenance arming/full rehearsal evidence.
   - `calibrate show|probe|set|stage|activate|rollback` (§6), `arm`/`disarm`/`abort`/`status` (§6),
     `approve`/`revoke`/`approvals` (§3).
   - **Explicitly deferred (not implemented):** `import`, `merge`, `reset`, `prune`, `export`
@@ -191,9 +202,11 @@ never writes on list/show/validate/status.
   successful standing-qualification evidence for the same bound digests and local confirmation (no
   daemon/web/voice approval; no circular approval requirement for qualification). Tests: CLI
   parser/subprocess, atomic/lock/symlink/no-follow, immutability, step editing/round-trip/invalid
-  rejects, registry collisions/dangling/duplicate, rehearsal→qualify→approve transition,
-  failed/aborted/unrehearsed qualification cannot approve, approval/revocation binding/
-  invalidation, quarantine exclusion, trace output, no writes in read commands.
+  rejects, registry collisions/dangling/duplicate, full-rehearsal→fresh-lease qualify→approve
+  transition, partial-prefix rehearsal evidence rejected for qualification, stale/mismatched
+  digests and reused rehearsal lease refused, failed/aborted/unrehearsed qualification cannot
+  approve, approval/revocation binding/invalidation, quarantine exclusion, trace output, no
+  writes in read commands.
 
 ## 6. P3 — Exclusive sequence runtime, maintenance startup, tuning/calibration, monitoring
 
@@ -234,9 +247,14 @@ approved user clips) — not the crossfading LayerMixer path:
 - `tars-servo` service starts **disarmed**: initializes PCA/register owner lock but produces no PWM
   output/energization and publishes `disarmed/active=false`. **Explicit one-use arming operation**
   (authenticated local maintenance request from CLI/core, bound to operator/session/boot/nonce/
-  planned operation) is required before any PWM output. Arming selects **selective energization**
-  (only required joints, nonparticipants FULL_OFF) or an independently approved full holding
-  posture; never energize all unspecified joints implicitly. Startup itself is disclosed as motion.
+  exact planned operation) is required before any PWM output. Each maintenance operation
+  (`REHEARSE_FULL`, `REHEARSE_PREFIX`, `QUALIFY_STANDING`, calibration `PROBE`/`RECOVERY`, etc.)
+  gets its own fresh one-use arming token + bounded lease; tokens/leases are single-use,
+  non-transferable and never reused across operations (notably qualification requires a fresh
+  token/lease issued after rehearsal evidence, not the rehearsal lease even within one maintenance
+  session). Arming selects **selective energization** (only required joints, nonparticipants
+  FULL_OFF) or an independently approved full holding posture; never energize all unspecified
+  joints implicitly. Startup itself is disclosed as motion.
 - **Bounded operator lease:** exact operation + allowed joints/reference/limits/dials bound to the
   owner session; lease has explicit monotonic expiry, must be renewed by the operator for continued
   maintenance; expiry locally enforced in ServoLoop (stops accepting phases, graceful/emergency
@@ -363,8 +381,9 @@ approved user clips) — not the crossfading LayerMixer path:
     (doctor 10/10 while active, health/session, battery/current mode, all ten channels predicted,
     support/clear area owner-confirmed), supported rehearsal (`rehearse`, robot supported/caught),
     then the dedicated one-use operator-authorized standing qualification operation (`qualify`,
-    owner present, standing/area clear, immediate stop/abort, armed maintenance lease) and
-    explicit operator `approve` only after successful recorded qualification; record per movement/
+    owner present, standing/area clear, immediate stop/abort, **fresh qualification-specific**
+    armed maintenance lease after full-trajectory rehearsal evidence) and explicit operator
+    `approve` only after successful recorded qualification; record per movement/
     variant: applied/completed/fault/cancel, phase/emission evidence, current/voltage windows,
     sample counts/gaps, settle/recovery readback, clean-stop proof, owner observation. Unqualified movements remain
     unavailable; if any movement cannot qualify safely, milestone cannot claim "any defined move"

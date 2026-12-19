@@ -11,3 +11,6 @@ P1 unresolved acceptance/defaults: lock exhaustive simulated dispatch, per-relea
 ## R2 REJECTED (1 P0, 1 P1)
 P0 standing qualification circular: approval requires prior qualification incl. standing trial, live play requires approval, unapproved rehearsal supported-only, §7 requires approval for rehearsal. Fix: one-use operator-authorized standing qualification operation under maintenance lease after supported rehearsal, no ordinary dispatch rights; test full qualify→approve transition.
 P1 voice acknowledgment ordering unspecified: choose ordering relative to authoritative servo acceptance, rejection/timeout, early TtsDone, turn-liveness conflict.
+## R3 REJECTED (1 P0, 1 P1)
+P0 partial rehearsal authorizes standing motion: qualify checks only movement/variant; rehearsing first phase could authorize full standing sequence. Require successful full-trajectory supported rehearsal with matching bound digests; reject partial/stale evidence.
+P1 qualification conflicts with exact-operation lease: §3 requires same maintenance lease for rehearsal/qualification while §6.2 binds one-use arming/lease to exact operation. Require fresh qualification-specific arming/lease after rehearsal or separately authorized operations within shared session.
