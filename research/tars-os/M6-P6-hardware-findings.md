@@ -63,3 +63,20 @@ Owner present, confirmed "secured, go"; robot standing on its legs. Owner caught
   ready to power off). Calibrate `v_max`/`a_max` from slow single-joint tests before multi-joint
   clips; measure real smoothness/commanded-tick plateau then.
 - Record all disorders honestly; P6 evidence/review only after a clean supervised retry.
+
+## Retest after arms-only fix (`db72092`, 2026-12-19 ~11:21–11:24 CST)
+- `tars-servo` clean start, health active MODE1 0x20/MODE2 0x04/PRESCALE 121, doctor 10/10.
+- Prompt 1: gesture `nod` applied (arms-only) — owner saw small arm movement; no fault.
+- Prompt 2 (`greet`, arms-only right arm): `gesture applied: clip=greet` at 11:23:49.998;
+  at 11:23:51.138 (1.14 s later) **`INA260 safety fault OverCurrent: over-current 1.505 A > 1.5 A
+  (reading voltage=12.36125 V current=1.505 A)`**; `tars-servo` exited safety fault 4 and
+  clean-stopped. Hardware readback: PCA MODE1 0xB0 sleep, MODE2 0x04, PRESCALE 121; arms ch4–9
+  FULL_OFF (OFF_H 0x10), legs hold. `vcgencmd get_throttled` current bits 0 (no Pi brownout).
+  Owner saw one arm move then servos off; a second prompt did nothing because unit was already
+  stopped/disabled. No fall/no jerk; owner present.
+- **Diagnosis:** arms-only redesign + standing guard work; fault reason logging works. The hard
+  provisional `OVER_CURRENT_A = 1.5 A` threshold trips normal arm-raise current (peak 1.505 A
+  with supply sag 12.75→12.36 V). Needs calibration: measure per-joint/clip current & speed
+  limits on hardware, then set a documented over-current threshold (configurable?) with margin
+  below stall/brownout risk, and re-check `v_max`/`a_max`/clip speeds. Supervisor remains
+  stopped+disabled (safe, servos de-energised) until calibrated fix + review + retest.
