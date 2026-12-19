@@ -2,7 +2,7 @@
 
 Status: **P6 NOT PASSED — hardware motion exposed safety defects; `tars-servo` stopped +
 disabled and de-energised; fixes and a repeat supervised session required before M6 closes.**
-Owner present, confirmed "secured, go"; robot standing on its legs. Deployed code `3a803ee`
+Owner present, confirmed "secured, go"; robot standing on its legs. Owner caught the robot during the bad motion **before it fell; no physical damage** (owner confirmed). Deployed code `3a803ee`
 (M7 P7; includes M6 P4/P5).
 
 ## What passed
@@ -26,14 +26,14 @@ Owner present, confirmed "secured, go"; robot standing on its legs. Deployed cod
    → `wave` — "movements are jerky and make the robot fall."
    Clips: `nod` mask = `left_height,right_height,left_leg,right_leg` (body lean used as a nod);
    `greet` mask = legs/height + right arm; `tilt`/`idle_look` also move height/legs.
-   A biped standing open-loop (no IMU/balance control) topples when height/leg targets move
-   (verified by observed fall). `wave` arm clip (right_main −1→0.8, forearm −1→0.7, hand −1→1.0
+   A biped standing open-loop (no IMU/balance control) becomes unstable/tips when height/leg targets move
+   (observed tipping; owner caught it before it fell, no damage). `wave` arm clip (right_main −1→0.8, forearm −1→0.7, hand −1→1.0
    over 550 ms) also appeared jerky on hardware; provisional unmeasured `v_max`/`a_max` in
    `models/tars_servo.toml` were never calibrated (P6 was to measure them).
-2. **Safety fault exit 4 did fire after the fall, but the reason is not logged.**
+2. **Safety fault exit 4 did fire after the tipping incident, but the reason is not logged.**
    `tars-servo` exited status 4 at 08:51:11 (2 s after `wave` trigger at 08:51:09), health
    `status: stopped`; PCA9685 clean-stop verified. `ServoLoop._step` catches `ServoFault`
-   (likely INA260 `OverCurrent > 1.5 A` from stalled/fallen servos; battery_mode=False rules out
+   (likely INA260 `OverCurrent > 1.5 A` from stalled/strained servos as the robot tipped (owner caught it); battery_mode=False rules out
    battery cutoff; throttle current bits 0) **without logging the reason or reading** —
    diagnosability defect. Clean stop after fault worked; unit did not auto-restart
    (`RestartPreventExitStatus=4`).

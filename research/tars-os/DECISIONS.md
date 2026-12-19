@@ -606,3 +606,25 @@ M7 plan packages now P1 native openai/anthropic, P2 Responses provider, P3 direc
   tool call and cap wording deferred with repro/revisit.
 - Implementation queued behind in-flight M6 P5 (shared repo), assigned to `codex/gpt-6-luna`
   (`reasoningEffort: xhigh`); robot `tars-servo` stays stopped/disabled during deploy.
+
+
+### M6 P6 hardware attempt & owner decisions (owner, 2026-12-19)
+- Supervised P6 attempt on `3a803ee` (owner present, robot standing): passed init/doctor 10/10,
+  MODE1 AI-loss reset injection auto-repair, clean-stop hardware readback (arms FULL_OFF, legs
+  hold, sleep). Failed motion: owner voice gestures (`shrug`, `nod`, `wave`) were jerky and
+  `nod` (mask left/right_height + left/right_leg) tipped the standing robot; owner caught it
+  before it fell, **no damage**. `tars-servo` exited safety fault 4 shortly after (INA260
+  `ScriptFault` reason not logged; likely over-current from strained servos) and clean-stopped;
+  unit stopped+disabled, servos de-energised. First-start false fault was caused by orchestrator
+  external concurrent INA260 polling (I2C contention), not a product defect — do not poll
+  INA260/PCA9685 concurrently with tars-servo.
+- Owner decisions: (a) **yes** — redesign our 6 original MIT shipped clips to **arms-only**
+  standing gestures (keep leg/height motion reserved for future balanced/docked contexts);
+  suggested looking at the old TARS-AI app's movement definitions/runtime as reference (our
+  clean-room clips remain MIT; fork CC-BY-NC movement data stays out of the published repo per
+  D5 — local migration path only if used at all). (b) Robot undamaged.
+- Fix package before P6 retry: log `ServoFault` reason/reading + applied/refused gesture clips;
+  arms-only safe clips with gentler pacing (old-app-style intermediate steps/holds, lower
+  amplitudes/speeds; provisional v_max/a_max not calibrated yet); standing guard refusing
+  leg/height motion in co-speech gestures; tests + 2/2 review; then supervised hardware retest
+  with safer posture/one gesture at a time.
