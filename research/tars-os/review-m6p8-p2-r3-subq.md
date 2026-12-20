@@ -1,0 +1,2 @@
+# M6 P8 P2 R3 delta — subq-savant-1.4-free (bounded fallback): APPROVED
+Shipped-root union resolved (sym path containment, overrides appended, studio roots updated; probed both/relative/empty/ancestor/separate). Astra R2 fixes resolved (telemetry boundary <=200ms first/last/internal + >=3 samples; recalibration matching-calibration check; repeated serial nested IDs). Independent mutation reversions 4 each failed intended tests; full suite 3238/7, mypy 45, ruff clean.

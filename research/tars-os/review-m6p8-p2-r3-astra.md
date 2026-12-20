@@ -1,0 +1,2 @@
+# M6 P8 P2 R3 delta — gpt-6.3-astra (medium): REJECTED (1 P1)
+P1 stale calibration binding still returns approval: movement_store.py:1280,1847 historical validation exemption applies during active approval checks; after 15µs recalibration approval_status(..., old_binding) returns approved=True while is_dispatchable rejects (rebuilds binding). Restrict exemption to historical store validation; active evidence/approval checks require current calibration. Telemetry, repeated serial edits, shipped-root resolved.
