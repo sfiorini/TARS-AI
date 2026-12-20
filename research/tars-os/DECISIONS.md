@@ -731,3 +731,11 @@ per-movement qualification + owner standing voice acceptance. Defaults stay off 
 TARS_MOVEMENT_VOICE=0, no approvals) until acceptance config + per-move approval. Roadmap order:
 M6 P8 next, then M8 Skills, M9 MCP, M10 Display & soak, M11 docs site, M12 Owner Training, then
 Phase 2 (includes web Studio movement tuning/sequence UI over the same backend) and Phase 3.
+
+
+### M6 P8 P1 CLOSED (2026-12-19)
+Prebuilt movement catalog + Motion v2 compiler approved 2/2 (Astra R3 APPROVED + one P3 docs
+qualification folded; subq-savant fallback R2 APPROVED) at commits `1160cc8`, `3c871c0`,
+`fde410d`, `6a84750`. Evidence archive `M6-P8-P1-evidence.md`. Laptop 3,129/7 skipped; Pi
+3,124/12; mypy 43; ruff; no hardware/deploy/push. Next package P2 (terminal CLI sequence editor,
+registry/associations, quarantine drafts, approval/qualification command surface).
