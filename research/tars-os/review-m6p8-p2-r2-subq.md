@@ -1,0 +1,2 @@
+# M6 P8 P2 R2 delta — subq-savant-1.4-free (bounded fallback): APPROVED
+All R1 findings verified resolved independently; positive chain and negatives verified; 9/9 claim partly reproducible (two full-trajectory mutants killed; exact-equality branch equivalent mutant with binding validation). Residual non-blocking P3: runtime_paths uses TARS_SERVO_MOTIONS_DIR or models/motions replacing shipped root; Studio shipped models/motions should always be protected in addition to override; two overrides required; add unconditional shipped root + test both envs.
