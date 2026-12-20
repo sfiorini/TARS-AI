@@ -739,3 +739,12 @@ qualification folded; subq-savant fallback R2 APPROVED) at commits `1160cc8`, `3
 `fde410d`, `6a84750`. Evidence archive `M6-P8-P1-evidence.md`. Laptop 3,129/7 skipped; Pi
 3,124/12; mypy 43; ruff; no hardware/deploy/push. Next package P2 (terminal CLI sequence editor,
 registry/associations, quarantine drafts, approval/qualification command surface).
+
+
+### M6 P8 P2 CLOSED (2026-12-20)
+Terminal CLI editor/registry/approvals package approved 2/2 (Astra R4 APPROVED + subq-savant
+fallback R4 APPROVED) at `4d9c59b`, `49244c9`, `0e3c48d`, `482e089` (+ docs `d5fb0a1`). Evidence
+archive `M6-P8-P2-evidence.md`; P2 record `docs/plans/2026-12-19-m6-p8-p2-cli.md`. Laptop
+3,239/7 skipped; Pi 3,234/12; mypy 45; ruff; no hardware/deploy/live. Next package P3 (disarmed
+exclusive sequence runtime, arming/lease, tuning/calibration, continuous monitoring + live
+evidence recorder). `tars-servo` remains inactive/disabled.
