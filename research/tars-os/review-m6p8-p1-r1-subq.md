@@ -1,0 +1,7 @@
+# M6 P8 P1 R1 — subq-savant-1.4-free (bounded fallback) on 1160cc8: REJECTED (2 P2, 4 P3)
+P2 compiled movements collide in shared MotionLibrary: every branch emits clip name "movement" and pose phase_NNNN; MotionLibrary rejects differing duplicate names. Namespace clip/pose by movement ID (shared poses only where identical) or enforce one-movement-at-a-time contract; test loading all compiled docs in one library.
+P2 LegacyGroupTiming.joint_completion_ms 1000x too large (extra *1000; requested already ms). Drop factor/share helper; test completion<=effective and longest ≈ requested.
+P3 nested references ignored swap_turn_directions (only top-level swapped; legacy swaps recursively). Apply swap per recursion before lookup/branch selection; nested turn test.
+P3 declared requires standing_ready but flattened from arms_ready (tolerance hides mismatch; runner strict would start differently). Compile from required start or declare actual start posture (e.g. arms_ready) + document/pin opening transition/P3 semantics.
+P3 load_prebuilt_catalog lazy validation: load succeeds while custom calibration makes hardware branches uncompilable (25/33 with right_main.norm_max=0.5). Add bounded validate() compiling all 51 branches or document lazy contract + per-branch validity.
+P3 README overstates config source ("uses models/tars_servo.toml every compile" actual caller-supplied ServoConfig) and test pinning (no branch rows/speeds/holds pre-3c871c0); correct or add independent fixture.
