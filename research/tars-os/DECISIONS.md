@@ -748,3 +748,18 @@ archive `M6-P8-P2-evidence.md`; P2 record `docs/plans/2026-12-19-m6-p8-p2-cli.md
 3,239/7 skipped; Pi 3,234/12; mypy 45; ruff; no hardware/deploy/live. Next package P3 (disarmed
 exclusive sequence runtime, arming/lease, tuning/calibration, continuous monitoring + live
 evidence recorder). `tars-servo` remains inactive/disabled.
+
+
+### M6 P8 P4 CLOSED (2026-12-21)
+Voice-by-name movement execution approved 2/2 (Astra R5 APPROVED + subq-savant fallback R4
+APPROVED) at `f75beea` on `main` (P4 commits `9fc087a`…`f75beea`, docs `8f918cf`). Evidence
+archive `M6-P8-P4-evidence.md`; record `docs/plans/2026-12-19-m6-p8-p4-voice.md`. Delivered
+deterministic exact-transcript grammar for all 33 moves + user registrations, three independent
+gates (catalog / default-off global+per-move voice / physical approval), current-turn admission
+before the LLM, core-observed acceptance with a one-use start invocation, ack only after
+authoritative servo acceptance, correlated reconciliation, graceful abort/recovery ownership,
+replay schema v4 with v3 migration, and L44 (exact-transcript matching: punctuation-free questions
+or coincidental aliases can trigger; gated off by default). Laptop 3,528/7 skipped; Pi 3,523/12;
+mypy 50; ruff; mutations 14/14. Not deployed; no hardware/live motion. Next: M6 P8 P5 owner-present
+hardware qualification (per-movement qualification + approval, standing voice requests);
+`tars-servo` remains inactive/disabled until then.
