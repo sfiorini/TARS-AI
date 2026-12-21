@@ -1,0 +1,3 @@
+# M6 P8 P3 R1 — gpt-6.3-astra (medium): REJECTED (6 P0, 7 P1)
+P0 revoked approval/qualification revalidation gap at acceptance; initial PWM burst bypasses start sequencing; abort can ack cancellation before later energize; failed stop reported successful disarm/qualification; 200ms monitoring gap erased on overrun; PCA gate failure re-energizes via fallback.
+P1 authored timing/dwells discarded; prefix rehearsal lacks support gate/valid recovery; disarmed bus traffic blocks maintenance; stale operation responses/confirmations; calibration rollback resurrects approvals; phase/lease faults not latched; sync health I/O on safety loop.
