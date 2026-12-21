@@ -1,0 +1,2 @@
+# M6 P8 P3 R2 delta — iceman (high): REJECTED (1 P2)
+Iceman R1 findings 5/5 resolved verified. New P2: MeasurementWindow.record gap-check path with previous_sample_at never sets first_at for non-first phase windows (only prior_at is None branch sets it); phase 2+ evidence loses first_at. Set first_at when unset on first accepted sample regardless of prior_at; retain gap check; test non-first phase windows first_at/evidence.

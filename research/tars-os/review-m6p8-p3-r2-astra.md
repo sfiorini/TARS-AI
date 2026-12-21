@@ -1,0 +1,6 @@
+# M6 P8 P3 R2 delta — gpt-6.3-astra (medium): REJECTED (2 P0, 3 P1)
+P0 staged arming energizes after lease expiry: expiry check before blocking writer lock + two 75ms stages; no live deadline recheck; 100ms lease can expire before right-arm burst; next frame uses pre-staging timestamp. Recheck monotonic expiry before every energizing stage and active control.
+P0 maintenance startup bypasses monitoring gap/read-error fences: staging _check_safety updates sample timestamp without prior-gap check; 3 read errors unwire monitor but return success allowing burst. Apply maintenance gap/terminal-error checks inside stage guard before output.
+P1 test/play and probe report completed before async disarm; failed disarm leaves terminal success CLI accepts. Publish completion only after verified disarm; propagate failure.
+P1 concurrent arm+probe can occupy both slots: _arm checks probe before store IO, _prepared only at commit; probe accepted meanwhile survives; status prioritizes probe. Revalidate both slots under final acceptance lock.
+P1 direct disarm leaves active probe stranded: disarm handles only _prepared; probe callbacks removed without terminalizing/revoking; guard blocks future arms. Route probe through cancellation/verified disarm.
