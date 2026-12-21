@@ -1,0 +1,2 @@
+# M6 P8 P3 R3 delta — iceman (high): REJECTED (1 P3)
+All R2 fixes verified (first_at, staged expiry/monitoring fences, completion after verified disarm, atomic slots, probe disarm). New P3: disarm_pending lease-expiry callback masks verified-disarm failure diagnostic (maintenance_owner expire/probe on_expiry lack disarm_pending guard; servo _apply_disarm failure leaves is_disarmed false then next frame expiry overwrites fault with lease expired). Preserve disarm-failure cause; safety remains fail-closed. Add guard/tests.
