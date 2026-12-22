@@ -789,3 +789,10 @@ crew). Review protocol (R1 cold, R2+ fixes only, 2/2) is unchanged.
   chains, use another model only when the owner names it.
 - **Always pass an explicit `target` and options to `delegate_task`** and verify the returned
   provider/model; an omitted target inherits the parent model.
+
+
+### M5-G gap milestones (owner, 2026-12-22)
+Owner: close the plan-versus-code gaps BEFORE proceeding with M6, as M5-G milestones. Order and scope:
+M5-G1 Personality, M5-G2 Emotions, M5-G3 Talking gestures (arming), M5-G4 Live/Config/Character web
+pages. M6 P8 P5 waits for all four. Plan: TARS-OS `docs/plans/2026-12-22-m5-gaps.md`. The orchestrator
+organizes and owns quality; the crew implements and reviews.
