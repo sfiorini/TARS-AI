@@ -796,3 +796,14 @@ Owner: close the plan-versus-code gaps BEFORE proceeding with M6, as M5-G milest
 M5-G1 Personality, M5-G2 Emotions, M5-G3 Talking gestures (arming), M5-G4 Live/Config/Character web
 pages. M6 P8 P5 waits for all four. Plan: TARS-OS `docs/plans/2026-12-22-m5-gaps.md`. The orchestrator
 organizes and owns quality; the crew implements and reviews.
+
+
+### M5-G D1/D2 (owner, 2026-12-22)
+- **D1 session consent: yes, limited.** One confirmed `conversation enable` (default 30, max 240 min) covers
+  repeated automatic gestures in that window. Owner's limit: automatic movements in conversation, meaning those
+  not explicitly requested by the user, must be "safe/simple" only: "movements like raising both shoulders,
+  raising one arm, swing side to side", which are not in "fall danger".
+- **D2 approval lifetime: yes.** An approval lasts until its binding changes or it is revoked; 24 h remains
+  only the limit between qualification and `approve`. Applies to all movements.
+- Neither answer authorizes hardware motion now: G3 is simulation only, and qualification (M6 P8 P5) is
+  owner-present.
