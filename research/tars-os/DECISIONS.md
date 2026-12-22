@@ -763,3 +763,32 @@ or coincidental aliases can trigger; gated off by default). Laptop 3,528/7 skipp
 mypy 50; ruff; mutations 14/14. Not deployed; no hardware/live motion. Next: M6 P8 P5 owner-present
 hardware qualification (per-movement qualification + approval, standing voice requests);
 `tars-servo` remains inactive/disabled until then.
+
+
+### D14 addendum 15 (owner, 2026-12-22) — subscription/model strategy: new crew with fallback chains
+Supersedes addenda 4, 7, 10, 11 and 14 (free-model priority, Hydrogen workhorse, Luna/qwen4/Astra
+crew). Review protocol (R1 cold, R2+ fixes only, 2/2) is unchanged.
+
+| Role | Primary | Fallback 1 | Fallback 2 |
+|---|---|---|---|
+| **Orchestrator** | `claudeAgent` / `claude-opus-5-6` | `codex` / `gpt-6.3-astra` | none: wait for whichever 5-hour/weekly quota resets first |
+| **Reviewer 1** | `claudeAgent` / `claude-sonnet-5-6`, `effort: medium` | `antigravity` / `gemini-helium` (Gemini 4 Helium), `thought_level: medium` | `opencode` / `opencode/muse-ember-1.1-free` |
+| **Reviewer 2** | `codex` / `gpt-6.2-sol` (†) | `opencode` / `opencode/iceman-free` | `pi` / `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` |
+| **Implementer** | `claudeAgent` / `claude-haiku-5-5`, `effort: high` | `codex` / GPT-6.1-Luna, `reasoningEffort: high` (‡) | `pi` / `openrouter/tencent/hy4-flash`, `thinking: high` |
+
+- (†) The owner gave no effort for Sol; the catalog default is `low`. Orchestrator default: pass
+  `reasoningEffort: medium` explicitly, matching Reviewer 1, unless the owner says otherwise.
+- (‡) **OPEN:** the owner wrote "GPY-6.1-Luna"; on 2026-12-22 the refreshed catalog offers
+  `gpt-6-luna` and `gpt-6.1-terra`/`gpt-6.1-sol`, but no 6.1 Luna. Owner to confirm the id before this
+  fallback is used.
+- Ids were checked against the provider catalog on 2026-12-22, not probed with a real task.
+- **Scheduled revisions (ask the owner, do not switch unasked):**
+  - **Sunday 2026-12-27 17:28** (owner-stated time): OpenCode Go subscription (`opencode` and
+    `pi/opencode-go`) resets; revise to re-introduce the paid opencode models. Exhausted until then.
+  - **2027-01-13 00:00 UTC+8** (= 2027-01-12 16:00 UTC): Qwen subscription resets; revise to
+    re-introduce qwen models and relieve Claude and Codex usage. Exhausted until then.
+- Walk each role's chain in order; go back to the primary for the next new task once its quota
+  returns. Never re-dispatch a running task because a preferred model came back. Outside these
+  chains, use another model only when the owner names it.
+- **Always pass an explicit `target` and options to `delegate_task`** and verify the returned
+  provider/model; an omitted target inherits the parent model.
