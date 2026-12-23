@@ -1,0 +1,10 @@
+# M5-G plan amendment A5 review R3 — Reviewer 2 (Sol)
+
+A5 round 3, Reviewer 2. Reviewed amendment commit `29924ad`. No P0 or P1 findings.
+
+- **[P2] Recall benchmark gives two overlap requirements** / §3. The text requires every model-on recall to start during inference, then invalidates only runs below 90% overlap. A run with 190 overlapping recalls out of 200 passes one rule and fails the other. State whether 90% is the validity threshold and whether all trials enter the p95 calculation. The promotion-time recall check resolves the other half of the R2 finding. **Confidence verified.** [Plan §3](/Users/stefano/Projects/TARS-OS/docs/plans/2026-12-22-m5-gaps.md:257)
+- **[P3] The new tie-break changes the exploratory results** / §§2, 7. The supplied script reproduces all four head rows and the nine duplicate removals. Applying §2’s new tie-break changes set 1 sad recall from 1.00 to 0.94 and neutral false positives from 0.15 to 0.13. Pooled happy recall stays at 0.53, so the gate conclusion stands. Identify the table’s original tie-break or regenerate it using the new one. **Confidence verified.** [Plan §2](/Users/stefano/Projects/TARS-OS/docs/plans/2026-12-22-m5-gaps.md:109) · [Plan §7](/Users/stefano/Projects/TARS-OS/docs/plans/2026-12-22-m5-gaps.md:492)
+
+The R2 blocker is closed. §3 gives held selections a three-second clause age limit, checks it on entry to `SPEAKING`, and caps cue expiry by it. The half-second inference deadline remains separate. §6 now agrees with the §2 question selector. The committed label guide and clause data close the documentation findings. I verified that all 438 committed rows match the scratch data after schema conversion. The default-off switch, acceptance freeze, Jaccard rule, and post-filter sample minimums are explicit. The Pi gates remain pending. [Plan](/Users/stefano/Projects/TARS-OS/docs/plans/2026-12-22-m5-gaps.md:201) · [Label guide](/Users/stefano/Projects/TARS-OS/docs/emotion-labels.md) · [Clause data](/Users/stefano/Projects/TARS-OS/models/emotion/clauses-orchestrator.json)
+
+SIGN-OFF: APPROVED
