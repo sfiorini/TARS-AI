@@ -1,0 +1,24 @@
+{
+  "answering_models": {
+    "gemini-3.5-flash-lite": {
+      "failures": 1,
+      "replies": 46
+    }
+  },
+  "followup": {
+    "What do you look like?": {
+      "asks": 10,
+      "failures": 0
+    }
+  },
+  "provenance": {
+    "commit": "4e128561819d4a6b816e16203a63528d148464a0",
+    "script_version": "m5g3a-a9-r2",
+    "source_sha256": "cfad3a9cdc64628f6ca5e92b17066580af6fc895d0c90496576d3bbee0f88dbf"
+  },
+  "stage_one_failures": [
+    "What do you look like?"
+  ],
+  "unnamed_answers": 0,
+  "verdict": "pass"
+}

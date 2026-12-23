@@ -1,0 +1,25 @@
+{
+  "commit": "4e128561819d4a6b816e16203a63528d148464a0",
+  "failing_questions": [
+    "What do you look like?"
+  ],
+  "ids": [
+    "q03-f01",
+    "q03-f02",
+    "q03-f03",
+    "q03-f04",
+    "q03-f05",
+    "q03-f06",
+    "q03-f07",
+    "q03-f08",
+    "q03-f09",
+    "q03-f10"
+  ],
+  "kind": "followup_record",
+  "out_relpath": "body3_followup.jsonl",
+  "out_sha256": "bbf9d203da7e50d1db8e422b070a37c9b6715d1d6f11de23d1a2aaa0f8876a17",
+  "prompt_sha256": "2b79295c630ac3d8a21c59ac634690b94fbcf5f9e43e539030ed7f6be583edc0",
+  "script_version": "m5g3a-a9-r2",
+  "source_sha256": "cfad3a9cdc64628f6ca5e92b17066580af6fc895d0c90496576d3bbee0f88dbf",
+  "stage_one_sha256": "b09919c2d1c888bd26444f3e46568494692d4a66135f3e880023398886638996"
+}
