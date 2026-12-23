@@ -29,6 +29,6 @@
 - `scripts/m5g1_persona_samples.py` on the Pi scratch copy, production provider (`openai-compatible`, `auto-fast-free`), 6 pairs at humor and
   sarcasm 0 versus 90, shuffled; key not opened before the owner answered.
 - **Result (2026-12-22): owner picked 1B 2B 3A 4B 5B 6B; key 1B 2B 3A 4B 5A 6B. 5 of 6, target at least 5: PASS.** The miss is the router
-  instruction, where both replies are plain by design. The owner did not say whether the amount of humor is right; dials stay at their defaults.
+  instruction, where both replies are plain by design. The owner calls the amount of humor about right; dials stay at their defaults.
 - Factual restraint: neither reply claims to have waved. One reply says TARS has no arms, which is false. The prompt gives the
-  model no facts about its own body. Follow-up to decide after the owner's answers.
+  model no facts about its own body. The owner approved a body description: plan amendment A8, M5-G3.

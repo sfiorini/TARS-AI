@@ -813,3 +813,8 @@ organizes and owns quality; the crew implements and reviews.
   test replies 5 had an advertisement; the only one with a known model came from that endpoint.
 - **Owner: do not change it if it does not hurt testing; the owner will fix it later.** Until then agents leave the route alone. Changing the
   route or its models means running the M5-G3 tone acceptance again (plan §3, "Route (A7)").
+
+## 2026-12-22: humor level and body description
+- **Humor is about right:** the dials keep their defaults (humor 40, sarcasm 50).
+- **Body description: yes.** The owner's robot is the V3 community build (https://github.com/TARS-AI-Community/TARS-AI/wiki/V3), with one temporary
+  difference: the Raspberry Pi 5 runs from a power block instead of the battery. Plan amendment A8.
