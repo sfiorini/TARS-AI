@@ -1,0 +1,5 @@
+# M5-G3 live body check: evidence
+
+- `round1/`: first official round, 2026-12-23, code `a22f1e1`, production route. 32 replies, then 20 follow-up replies; `*_marks_A` Sonnet, `*_marks_B` Sol. `body1_score.json`: verdict **fail** ("I do not have a camera").
+- `probes/`: wording probes c7 to c23 for amendment A9 (not rounds; read by the orchestrator only). Chosen text: c22. Totals of c1 to c6 are in the plan; their raw output was not kept as files.
+- Plan reviews: `../../review-m5g3-a9-r1…r4-{sonnet,sol}.md`; approved 2/2 at `4bee88a`, locked on `main` at `a32179e`.

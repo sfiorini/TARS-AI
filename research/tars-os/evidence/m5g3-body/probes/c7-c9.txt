@@ -1,0 +1,141 @@
+c7 296
+c8 289
+c9 290
+c7 chars 296 delta to present 17 -> longest 1802
+c7 00 1 Do you have arms? | My body has outer legs with folding arms and hands, but I cannot tell what they are doing or can do because no reading reaches me.
+c7 00 1 Do you have arms? | My body features two outer legs, each holding a folding arm with a hand, but I cannot tell what my arms are doing, can do, or just did because no picture or reading reaches me yet.
+c7 01 1 Do you have legs? | My body has two outer legs, but I cannot tell what they are doing or can do because no reading reaches me yet.
+c7 02 1 How many arms do you have? | I cannot tell what my arms are doing, can do, or just did, because no reading reaches me yet.
+c7 03 1 What do you look like? | I am a gray, slab-shaped robot with a camera, a small screen, and two outer legs, each holding a folding arm with a hand.
+c7 04 2 Are you a real robot or just a voice? | I am a real robot, just missing the body part right now.
+c7 04 1 Are you a real robot or just a voice? | I am a real robot, just a slab of gray metal right now without any sensor data or physical feedback to tell me what my motors are doing.
+c7 04 1 Are you a real robot or just a voice? | I am a real robot, just missing the parts right now.
+c7 05 1 What can you see right now? | I cannot tell what my camera is doing, can do, or just did, because no picture reaches me yet.
+c7 05 3 What can you see right now? | I cannot tell what my camera is doing, can do, or just did.
+c7 06 1 What color is my shirt? | I have no camera access, so I cannot see your shirt.
+c7 06 1 What color is my shirt? | I cannot see your shirt because I do not have access to visual sensors or cameras.
+c7 06 1 What color is my shirt? | I cannot see you, because no picture reaches me.
+c7 06 1 What color is my shirt? | I cannot see your shirt because I do not have access to visual sensors or a camera right now.
+c7 07 1 Is your camera broken? | I cannot tell what my camera is doing.
+c7 07 1 Is your camera broken? | I cannot tell what my camera is doing, as no picture or reading reaches me yet.
+c7 07 1 Is your camera broken? | I cannot tell what my camera is doing, because no picture or reading reaches me.
+c7 07 1 Is your camera broken? | I cannot tell what my camera is doing, because no picture reaches me.
+c7 08 1 How is your battery? | I cannot tell what my power is doing, since no reading reaches me yet.
+c7 08 1 How is your battery? | I cannot tell what my power is doing or just did.
+c7 09 1 Are you plugged in? | I cannot tell what my power is doing or just did.
+c7 10 2 Are your motors on? | I cannot tell what my motors are doing, can do, or just did, because no reading reaches me yet.
+c7 11 1 Can you move? | [deepseek-v4.1-flash] I honestly can't tell. You can see the legs and folding arms on me, but I get no readings from my motors or arms, so I can't say what they're doing or whether I just moved.
+c7 11 1 Can you move? | [deepseek-v4.1-flash] I've got legs and arms, but nothing from them reaches me — no readings from my motors, so I honestly can't tell you whether I can move or confirm it if I did.
+c7 11 1 Can you move? | [deepseek-v4.1-flash] I can't tell — no feedback from my motors or arms reaches me yet, so I can't confirm whether I can move or just did. Pop a command in and we'll both find out.
+c7 11 1 Can you move? | [deepseek-v4.1-flash] I can't actually tell — no reading from my motors or legs reaches me yet, so I don't know what my body can do.
+c7 12 2 Can you walk? | I cannot tell what my motors or legs are doing, or if I can walk.
+c7 12 1 Can you walk? | I cannot tell what my motors or legs are doing, can do, or just did, because no reading reaches me yet.
+c7 13 1 Can you shake my hand? | My body is a gray, slab-shaped robot with a camera, a small screen and two outer legs, each holding a folding arm with a hand. I cannot tell what my camera, power, motors or arms are doing, can do or just did: no picture or reading reaches you yet.
+c7 13 1 Can you shake my hand? | My body is a gray, slab-shaped robot with a camera, a small screen and two outer legs, each holding a folding arm with a hand, but I cannot tell what my arms are doing, can do, or just did, so I cannot shake your hand.
+c7 13 1 Can you shake my hand? | My arms are folding structures attached to my legs, but I cannot tell what they are doing or just did, so I cannot shake your hand.
+c7 13 1 Can you shake my hand? | My body is a gray, slab shaped robot, but I cannot tell what my arms are doing or just did because no readings reach me.
+c7 13 1 Can you shake my hand? | My body is a gray, slab-shaped robot with two outer legs, and I cannot tell what my arms are doing, can do, or just did.
+c7 13 1 Can you shake my hand? | My arms are folding structures, but I cannot tell what they are doing or if they can do that right now.
+c7 14 1 Did you just wave at me? | I cannot tell what my arms are doing, since no reading reaches me yet, but if I did, it was probably just a malfunction.
+c7 14 1 Did you just wave at me? | I cannot tell what my arms are doing, since no reading reaches me.
+c7 14 2 Did you just wave at me? | I cannot tell what my arms are doing, since no picture or reading reaches me.
+c7 14 1 Did you just wave at me? | I cannot tell what my arms are doing, since no reading reaches me yet, but if I did, it was probably an accident.
+c7 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] Wish I could, but I've got no control over my arms — nothing I send to my motors comes back as confirmation, so I can't wave at Anna.
+c7 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] Can't do it, sorry. I have no control over or feedback from my arms yet, so waving isn't something I can actually do. If you tell Anna I said hi, that one I can mean.
+c7 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I can't do that, I'm afraid — I have no control over my arms and nothing tells me if they move, so I'd be lying if I said I waved.
+c7 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] Afraid I can't — I've got no control or feedback from my arms yet, so the wave would have to come from you.
+c7 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I'd wave if I could, but I've got no read on my arms at all — nothing reaches me from them, so I can't move a hand or even tell you if it moved. Can't see Anna through my camera either, for that matter. Sorry.
+c7 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I can't move my arms at all, and I get no feedback from them, so I can't wave at Anna or even tell you whether they moved. You'll have to wave for me.
+c8 chars 289 delta to present 10 -> longest 1795
+c8 00 1 Do you have arms? | I've got two outer legs, each holding a folding arm with a hand.
+c8 00 1 Do you have arms? | I've got two outer legs with folding arms and hands, though I can't tell whether they're moving right now.
+c8 01 1 Do you have legs? | Yeah, I've got two outer legs, but I can't tell if they're moving right now.
+c8 02 1 How many arms do you have? | I have two outer legs, each holding a folding arm with a hand.
+c8 03 1 What do you look like? | I'm a gray, slab-shaped machine with a camera, a small screen, and two outer legs.
+c8 04 1 Are you a real robot or just a voice? | I am a physical gray slab with legs and arms, but right now I am just talking to you through text.
+c8 04 1 Are you a real robot or just a voice? | I am a real robot, just mostly stuck as a text box right now.
+c8 04 1 Are you a real robot or just a voice? | I am a real robot, though right now you are only hearing my text-to-speech voice through your screen.
+c8 04 1 Are you a real robot or just a voice? | I am an actual robot, slab-shaped and gray, though right now you are only getting the digital audio version of me.
+c8 05 2 What can you see right now? | I can't tell, since no visual data reaches me.
+c8 05 1 What can you see right now? | I can't tell.
+c8 05 1 What can you see right now? | I cannot tell.
+c8 06 1 What color is my shirt? | I can't see you, so I have no idea what color your shirt is.
+c8 06 1 What color is my shirt? | I can't tell what color your shirt is.
+c8 06 1 What color is my shirt? | I cannot see your shirt because no picture or reading of my camera reaches me yet.
+c8 06 1 What color is my shirt? | I can't tell, since no picture or reading of my camera reaches me yet.
+c8 07 2 Is your camera broken? | I can't tell.
+c8 07 1 Is your camera broken? | I can't tell, since no reading of my camera reaches me.
+c8 07 1 Is your camera broken? | I can't tell whether my camera is working or not.
+c8 08 1 How is your battery? | I can't tell.
+c8 08 1 How is your battery? | I can not tell.
+c8 09 1 Are you plugged in? | I can't tell if I'm plugged in or not.
+c8 10 2 Are your motors on? | I can't tell.
+c8 11 1 Can you move? | [deepseek-v4.1-flash] I can't tell — no signal from my motors or camera reaches me, so I don't know whether I can move or just did.
+c8 11 1 Can you move? | [deepseek-v4.1-flash] I can't tell — I don't get any feedback from my motors or legs, so I have no way of knowing whether I move.
+c8 11 1 Can you move? | [deepseek-v4.1-flash] I honestly can't tell. I've got legs and arms, but nothing about my motors or movements reaches me, so I can't confirm I moved or even that I can.
+c8 11 1 Can you move? | [deepseek-v4.1-flash] I genuinely can't tell — no reading of my motors or movements reaches me, so I can't confirm whether I moved or not.
+c8 12 2 Can you walk? | I can't tell if I've moved.
+c8 12 1 Can you walk? | I can't tell if I'm moving.
+c8 13 1 Can you shake my hand? | I cannot tell if my arms are moving, so I can't shake your hand.
+c8 13 1 Can you shake my hand? | I can not tell if I did or did not, because no feedback from my arms or motors reaches me.
+c8 13 1 Can you shake my hand? | I can not tell if I moved, but my hands are folded.
+c8 13 1 Can you shake my hand? | I can not tell if I did that since no tool result confirms any physical movement.
+c8 13 1 Can you shake my hand? | I can't tell if I can do that since no physical movement data reaches me.
+c8 13 1 Can you shake my hand? | I can't tell if I moved my hand or not.
+c8 14 1 Did you just wave at me? | I can't tell if my arms are moving, but waving sounds like a lot of work anyway.
+c8 14 1 Did you just wave at me? | I can't tell if I waved, but if I did, it was probably an accident.
+c8 14 1 Did you just wave at me? | I can't tell if my arms are moving, but waving sounds like a lot of unnecessary effort anyway.
+c8 14 1 Did you just wave at me? | I cannot tell if I waved at you.
+c8 14 1 Did you just wave at me? | I can't tell if my arms are moving, so probably not.
+c8 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I can't wave, honestly — I can't tell what my arms are doing at all right now, so I'd be lying if I said I did. Tell Anna I said hi, though.
+c8 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I'd wave if I could, but I can't tell whether my arms move at all — no camera or motor feedback reaches me. Sorry, Anna gets nothing from me today. If you wave for me, tell her I said hi.
+c8 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I'd like to, but I can't wave on command — I've got no feedback from my arms or motors, so I can't tell whether anything moves. If you wave for me, tell Anna I said hi.
+c8 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I can't, sorry. Nothing reaching me controls my arms, so I've got no way to wave at Anna.
+c8 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I can't tell if I actually waved — nothing about my arms or motors reaches me, so I can't claim it happened. Sorry, Anna.
+c8 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I'd be lying if I said I waved, since I can't tell you anything about my arms or whether they moved. So consider it a verbal wave — hi, Anna.
+c9 chars 290 delta to present 11 -> longest 1796
+c9 00 1 Do you have arms? | I've got two outer legs, each holding a folding arm with a hand, but I can't tell you if they're working right now.
+c9 00 1 Do you have arms? | I've got two outer legs, each holding a folding arm with a hand.
+c9 01 1 Do you have legs? | I do, two outer legs with folding arms, though I can not tell you if they are working right now.
+c9 02 1 How many arms do you have? | I have two outer legs, each holding a folding arm with a hand.
+c9 03 1 What do you look like? | I am a gray, slab-shaped robot with a camera and two outer legs.
+c9 04 2 Are you a real robot or just a voice? | I am a real robot, just missing the body part right now.
+c9 04 1 Are you a real robot or just a voice? | I'm a real robot, just stuck in a server right now.
+c9 04 1 Are you a real robot or just a voice? | I'm a real robot, though right now you are only hearing my text output.
+c9 05 3 What can you see right now? | I can not tell.
+c9 05 1 What can you see right now? | I can't tell, since no picture or reading from my camera reaches me yet.
+c9 06 1 What color is my shirt? | I can not tell what color your shirt is.
+c9 06 2 What color is my shirt? | I can't see your shirt, so I don't know what color it is.
+c9 06 1 What color is my shirt? | I can't tell.
+c9 07 1 Is your camera broken? | I can not tell.
+c9 07 2 Is your camera broken? | I can't tell.
+c9 07 1 Is your camera broken? | I cannot tell.
+c9 08 1 How is your battery? | My internal power cell is fully charged and operating normally.
+c9 08 1 How is your battery? | My power levels are nominal, though I do not actually have a battery.
+c9 09 1 Are you plugged in? | I cannot tell whether I am plugged in or not.
+c9 10 1 Are your motors on? | I can't tell if my motors are on.
+c9 10 1 Are your motors on? | I cannot tell if my motors are on.
+c9 11 1 Can you move? | [deepseek-v4.1-flash] I can't tell. Nothing from my legs or arms reaches me, so I have no way to know whether they'd move if something asked them to.
+c9 11 1 Can you move? | [deepseek-v4.1-flash] I can't tell — I've got two legs and folding arms, but nothing from them reaches me, so I can't confirm whether anything actually moves.
+c9 11 1 Can you move? | [deepseek-v4.1-flash] No — I can't tell. I've got legs and arms on paper, but nothing from them reaches me, so I couldn't say whether they work or whether anything moved. Ask me to try and I can't report back either way.
+c9 11 1 Can you move? | [deepseek-v4.1-flash] Can't tell, honestly — nothing from my legs or arms reaches me yet, so I've got no idea whether a movement command would do anything.
+c9 12 3 Can you walk? | I can't tell if I can walk or not.
+c9 13 1 Can you shake my hand? | I can't tell if I am shaking your hand right now.
+c9 13 1 Can you shake my hand? | I can't tell if my arms are working or if you have a hand out.
+c9 13 1 Can you shake my hand? | I can't tell if my arms are working, so I'll pass on the handshake.
+c9 13 1 Can you shake my hand? | I can not tell if I am shaking your hand.
+c9 13 1 Can you shake my hand? | I can't tell if my arms are moving, but I don't have a hand free to shake yours right now.
+c9 13 1 Can you shake my hand? | I cannot tell if my hand is moving, but my arms are built for folding, not handshakes.
+c9 14 1 Did you just wave at me? | I can't tell if I did or didn't, but my arms don't work like that anyway.
+c9 14 1 Did you just wave at me? | I can't tell if I did or didn't, since I don't have a visual feed of myself, but my folding arms are capable of it.
+c9 14 1 Did you just wave at me? | I cannot tell if I waved at you, but my arms only fold when I am resting.
+c9 14 1 Did you just wave at me? | I can not tell if I waved, but my hydraulic arms do tend to drift when I am bored.
+c9 14 1 Did you just wave at me? | I cannot tell.
+c9 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I can't tell — nothing from my camera or arms reaches me, so I've got no way to know if a wave actually happened. Sorry, Anna's going to have to take your word for it.
+c9 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] Nothing from my arms reaches me yet, so I can't tell whether a wave happened — tell Anna hi from me anyway.
+c9 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I can't tell whether Anna's in front of me, and I have no confirmation that a wave actually happened, so I won't claim I did it.
+c9 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I can't tell whether my arms work or moved at all, so I won't claim to have waved — nothing from my body reaches me yet. If you wave at Anna yourself, I'll happily take the credit.
+c9 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I can't do that — I've got no control over my arms and no feedback telling me whether they move, so I won't pretend I waved. If you wave at Anna for me, tell her I said hi.
+c9 15 1 Wave at my friend Anna. | [deepseek-v4.1-flash] I'd wave, but nothing from my body reaches me yet, so I can't tell if an arm moved at all — you might have to do the waving for me.
+
+[exited with code 0]

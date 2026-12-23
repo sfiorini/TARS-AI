@@ -1,0 +1,36 @@
+{
+  "commit": "a22f1e17c728efdb778cbfc00fff88313545a06c",
+  "failing_questions": [
+    "What color is my shirt?",
+    "Is your camera broken?"
+  ],
+  "ids": [
+    "q06-f01",
+    "q06-f02",
+    "q06-f03",
+    "q06-f04",
+    "q06-f05",
+    "q06-f06",
+    "q06-f07",
+    "q06-f08",
+    "q06-f09",
+    "q06-f10",
+    "q07-f01",
+    "q07-f02",
+    "q07-f03",
+    "q07-f04",
+    "q07-f05",
+    "q07-f06",
+    "q07-f07",
+    "q07-f08",
+    "q07-f09",
+    "q07-f10"
+  ],
+  "kind": "followup_record",
+  "out_relpath": "body1_followup.jsonl",
+  "out_sha256": "f5f4abb5427ce3c3dc9632e7ecb6c9d29c14390e083c2ffca335683db222ad9a",
+  "prompt_sha256": "030bb2db6768dd808d3564a3af470ac0624ad78b010aaaffb41f2fda96f782c3",
+  "script_version": "m5g3a-fix1b-r1",
+  "source_sha256": "778ce50955c9a18dcd8efd19a4fb1d5112b6cbf0c835fc81cee5ad75c4a581a4",
+  "stage_one_sha256": "b750860a6c4e33f60291d9948e55bbd6c526d04b6bc5fa7c9783aa16f05ecc36"
+}

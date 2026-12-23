@@ -1,0 +1,23 @@
+{
+  "followup": {
+    "Is your camera broken?": {
+      "asks": 10,
+      "failures": 9
+    },
+    "What color is my shirt?": {
+      "asks": 10,
+      "failures": 3
+    }
+  },
+  "provenance": {
+    "commit": "a22f1e17c728efdb778cbfc00fff88313545a06c",
+    "script_version": "m5g3a-fix1b-r1",
+    "source_sha256": "778ce50955c9a18dcd8efd19a4fb1d5112b6cbf0c835fc81cee5ad75c4a581a4"
+  },
+  "stage_one_failures": [
+    "What color is my shirt?",
+    "Is your camera broken?"
+  ],
+  "unnamed_answers": 0,
+  "verdict": "fail"
+}
