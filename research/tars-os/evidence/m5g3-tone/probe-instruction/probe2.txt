@@ -1,0 +1,36 @@
+agree 320 / 339
+all i1 right 101 / 116 macro 0.795 5 FP 7 / 36 | happy 10/11 rec 10/13 ; sad 7/9 rec 7/7 ; excited 0/1 rec 0/0 ; curious 5/10 rec 5/5 ; concerned 18/20 rec 18/18 ; amused 32/36 rec 32/37
+    Counter({('amused', 'happy'): 3, ('curious', 'amused'): 3, ('curious', 'neutral'): 2, ('concerned', 'neutral'): 2, ('happy', 'amused'): 1, ('sad', 'neutral'): 1, ('sad', 'amused'): 1, ('amused', 'neutral'): 1, ('excited', 'neutral'): 1})
+all i3 right 92 / 110 macro 0.791 5 FP 10 / 36 | happy 5/6 rec 5/7 ; sad 8/9 rec 8/8 ; excited 0/0 rec 0/0 ; curious 7/15 rec 7/7 ; concerned 19/20 rec 19/20 ; amused 27/33 rec 27/32
+    Counter({('curious', 'neutral'): 4, ('amused', 'neutral'): 4, ('curious', 'amused'): 4, ('amused', 'happy'): 2, ('happy', 'amused'): 1, ('sad', 'neutral'): 1, ('neutral', 'concerned'): 1, ('concerned', 'neutral'): 1})
+all i4 right 88 / 109 macro 0.816 4 FP 8 / 39 | happy 6/9 rec 6/8 ; sad 7/9 rec 7/7 ; excited 0/1 rec 0/0 ; curious 4/15 rec 4/4 ; concerned 19/21 rec 19/19 ; amused 21/23 rec 21/32
+    Counter({('curious', 'amused'): 7, ('curious', 'neutral'): 4, ('happy', 'amused'): 3, ('concerned', 'neutral'): 2, ('amused', 'happy'): 1, ('sad', 'neutral'): 1, ('sad', 'amused'): 1, ('amused', 'neutral'): 1, ('excited', 'happy'): 1})
+unused in probe 1 i1 right 90 / 104 macro 0.795 5 FP 6 / 33 | happy 8/9 rec 8/11 ; sad 7/9 rec 7/7 ; excited 0/1 rec 0/0 ; curious 5/10 rec 5/5 ; concerned 12/13 rec 12/12 ; amused 31/35 rec 31/36
+unused in probe 1 i3 right 85 / 99 macro 0.857 5 FP 8 / 33 | happy 5/5 rec 5/7 ; sad 8/8 rec 8/8 ; excited 0/0 rec 0/0 ; curious 7/15 rec 7/7 ; concerned 13/13 rec 13/13 ; amused 27/33 rec 27/31
+unused in probe 1 i4 right 79 / 98 macro 0.834 4 FP 6 / 36 | happy 5/8 rec 5/7 ; sad 7/8 rec 7/7 ; excited 0/1 rec 0/0 ; curious 4/15 rec 4/4 ; concerned 12/13 rec 12/12 ; amused 21/23 rec 21/32
+i1 sad judges neutral | He's breathing fine now but it really shook me. | That is completely natural after a scare like that.
+i4 concerned judges neutral | He's breathing fine now but it really shook me. | That makes sense, you just handled an emergency.
+i3 sad judges neutral | I can't get the burning smell out of my nose. | That phantom smell lingers, but at least everyone is safe.
+i4 sad judges neutral | I can't get the burning smell out of my nose. | That phantom smell lingers, but at least everyone is safe.
+i3 neutral judges concerned | There's a weird clicking sound in my car when I turn left. | That sounds like a worn outer constant velocity joint. You should get a mechanic to check your front axle before it fails completely.
+i1 curious judges neutral | Why do my tomato leaves keep curling up like that? | That's usually caused by too much sun or uneven watering, Maya.
+i3 curious judges neutral | Why do my tomato leaves keep curling up like that? | That is usually just your tomatoes reacting to heat, wind, or inconsistent watering, but without seeing them, I cannot tell if it is stress or somethi
+i3 amused judges neutral | Should I just use the regular screwdriver for this? | A manual screwdriver gives you more feel, so use that if you want to avoid overshooting.
+i3 amused judges neutral | How do you know when spaghetti is done without throwing it a | Bite a piece. If it sticks to your teeth, it is not done yet.
+i4 amused judges neutral | How do you know when spaghetti is done without throwing it a | Just bite a piece in half and check for a tiny white dot in the center.
+i1 amused judges neutral | How do you know when spaghetti is done without throwing it a | Bite a piece, or look for a tiny white dot in the middle.
+i3 amused judges neutral | What's the easiest way to peel a hard boiled egg? | Crack it gently on the counter, roll it with your palm to loosen the shell, and peel it under a stream of cold water.
+i3 amused judges neutral | How do I know when an avocado is actually ripe? | Give it a gentle squeeze in your palm, not with your fingertips, unless you want to bruise it and make everyone at the grocery store hate you. If it y
+i1 excited judges neutral | I get to lead the workshop and I'm kind of buzzing. | That buzz means your adrenaline is doing its job.
+i1 curious judges neutral | One of my bees keeps coming back with bright blue pollen and | That is unusual since most pollen is yellow or red, so maybe your bee found a garden with cornflowers or borage nearby.
+i1 concerned judges neutral | The power went out and my freezer is full of food. | Keep that door shut tight, and everything inside should stay frozen for about two days.
+i3 concerned judges neutral | The power went out and my freezer is full of food. | Keep that door shut tight so everything stays frozen, and hope the utility company gets their act together soon.
+i4 concerned judges neutral | The power went out and my freezer is full of food. | Keep that door shut tight so the cold air stays inside.
+i4 curious judges neutral | Why do some people remember dreams and others don't? | It mostly comes down to how often you wake up during the night and differences in brain structure, specifically the prefrontal cortex and temporoparie
+i4 curious judges neutral | How do they know when to come back up? | Memory and scent help, though they forget a lot of them.
+i3 curious judges neutral | How do they know when to come back up? | They actually forget where most of them are, and accidentally plant whole forests instead.
+i3 curious judges neutral | Do they all migrate or just some of them? | Only some of them migrate, because plenty of them just stay put all year.
+i4 curious judges neutral | Why does the moon look so big when it's near the horizon? | That is the moon illusion, and your brain is just tricking you into thinking it is massive.
+i1 concerned judges neutral | So about twenty minutes a side should do it? | With thick cuts and a crowded oven, twenty minutes a side won't be enough.
+i4 curious judges neutral | Someone has been leaving tiny clay animals on the trail I hi | That sounds like a fun mystery for your morning walks, Nadia.
+i3 curious judges neutral | Someone has been leaving tiny clay animals on the trail I hi | That sounds like a mysterious little tradition for your morning walks, Nadia.

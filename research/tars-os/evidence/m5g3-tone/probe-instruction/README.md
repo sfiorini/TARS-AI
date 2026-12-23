@@ -1,5 +1,13 @@
-# Three tone instructions compared (2026-12-23, code `b8bd65f`)
+# Seven wordings of the tone instruction compared (2026-12-23, code `b8bd65f`)
 
-A probe, not an acceptance attempt. 110 prompts taken from attempt 1 and its top-up, each asked once with each instruction (`i0` = present text, `i1`, `i2`; texts in `probe_tone.py`), one turn at a time, order of the three shuffled per prompt.
-330 replies, all from `gemini-3.5-flash-lite`. The same reply to the same prompt was labelled once: 310 sheets, blind, A Sonnet, B Sol. `with_ids.json` joins replies and sheet ids (`sid`).
-The figures are in plan amendment A10 (TARS-OS `docs/plans/2026-12-22-m5-gaps.md`).
+Probes, not acceptance attempts. All prompts come from attempt 1 and its top-up; replies through the real turn path on the production route, labelled blind by A Sonnet and B Sol. The same reply to the same prompt is one sheet row; `with_ids.json` joins them (`sid`). Texts are in each `probe_tone*.py`.
+
+| Folder | Texts | Replies | Note |
+|---|---|---|---|
+| `1` | i0 (present), i1, i2 | 330 | one turn at a time |
+| `2` | i1, i3, i4 | 354 | two runs side by side. A first run is discarded: two copies wrote one file by mistake (`overlapped-discarded.jsonl`) |
+| `3` | i5, i6 | 310 | two side by side; 125 plain main prompts and 30 curious top-up prompts |
+| `4` | i6 on the other 135 main prompts (web included), i7 on all 290 | 425 | two side by side |
+
+`final.txt`: i0 (attempt 1's own replies), i6 and i7 on the same 290 prompts (`final.py`; its paths are those of the working folder). `probe2.txt`: probe 2 (`cmp2.py`).
+Six of the replies in probes 2 to 4 came from `deepseek-v4.1-flash`, all others from `gemini-3.5-flash-lite`. Voice movement matching was off in all probes, on in attempt 1.

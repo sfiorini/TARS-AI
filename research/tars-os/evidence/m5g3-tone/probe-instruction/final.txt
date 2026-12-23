@@ -1,0 +1,20 @@
+probe 3 agree 283 / 302
+probe 4 agree 386 / 421
+i0 prompts 290 agreed 268 right 235 macro 0.844 FP 9/97 0.093 proven 4 | happy 19/32 rec 19/22 ; sad 25/28 rec 25/25 ; excited 0/2 rec 0/0 ; curious 9/19 rec 9/9 ; concerned 23/25 rec 23/24 ; amused 61/63 rec 61/74
+    [(('happy', 'amused'), 12), (('curious', 'amused'), 7), (('curious', 'neutral'), 3), (('concerned', 'neutral'), 2), (('excited', 'happy'), 2), (('sad', 'neutral'), 2), (('amused', 'neutral'), 1), (('neutral', 'amused'), 1), (('happy', 'neutral'), 1)]
+    resampled: macro>=.8 0.83 FP<=.1 0.64 both 0.57
+i6 prompts 290 agreed 268 right 240 macro 0.855 FP 13/94 0.138 proven 5 | happy 22/25 rec 22/27 ; sad 25/26 rec 25/26 ; excited 0/0 rec 0/0 ; curious 16/22 rec 16/16 ; concerned 21/24 rec 21/21 ; amused 64/77 rec 64/70
+    [(('amused', 'neutral'), 9), (('curious', 'amused'), 4), (('amused', 'happy'), 4), (('happy', 'amused'), 3), (('concerned', 'neutral'), 2), (('curious', 'neutral'), 2), (('concerned', 'sad'), 1), (('neutral', 'happy'), 1), (('sad', 'amused'), 1)]
+    resampled: macro>=.8 0.98 FP<=.1 0.15 both 0.15
+i7 prompts 290 agreed 266 right 245 macro 0.857 FP 7/97 0.072 proven 5 | happy 16/19 rec 16/20 ; sad 25/26 rec 25/25 ; excited 0/1 rec 0/0 ; curious 12/19 rec 12/12 ; concerned 22/24 rec 22/22 ; amused 69/74 rec 69/74
+    [(('curious', 'amused'), 5), (('amused', 'neutral'), 3), (('happy', 'amused'), 3), (('curious', 'neutral'), 2), (('amused', 'happy'), 2), (('concerned', 'neutral'), 2), (('excited', 'happy'), 1), (('neutral', 'happy'), 1), (('sad', 'amused'), 1)]
+    resampled: macro>=.8 0.99 FP<=.1 0.85 both 0.85
+amused judges neutral | How much flour do I need for two cups of cooked pasta? | You don't use flour to cook pasta, unless you're making it from scratch.
+curious judges neutral | I wonder if it's the same one that nested there last year. | Who knows, maybe it remembers you.
+concerned judges neutral | How bad is it out there right now? | I could not verify live current conditions on the road right now, but there have been high wind restrictions and gusts in that mountain corr
+neutral judges happy | We sat on the balcony and talked until midnight, it was love | Sounds like a great way to spend an evening.
+amused judges neutral | The library finally got the book I've been waiting for. | Hope it's worth the wait.
+neutral judges amused | I keep thinking about what I should have said to her. | Hindsight is great for coming up with lines twenty minutes too late.
+concerned judges neutral | Do I just leave it alone or put something on it? | Keep it clean and use a bit of aloe or petroleum jelly, but don't pop anything if a blister shows up later.
+curious judges neutral | What makes them glow like that anyway? | It is a chemical reaction called bioluminescence, where an enzyme called luciferase acts on luciferin to create light.
+amused judges neutral | I can't wait to see their faces when we walk in. | That shock should be worth the trip.
