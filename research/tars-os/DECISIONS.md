@@ -818,3 +818,8 @@ organizes and owns quality; the crew implements and reviews.
 - **Humor is about right:** the dials keep their defaults (humor 40, sarcasm 50).
 - **Body description: yes.** The owner's robot is the V3 community build (https://github.com/TARS-AI-Community/TARS-AI/wiki/V3), with one temporary
   difference: the Raspberry Pi 5 runs from a power block instead of the battery. Plan amendment A8.
+
+## 2026-12-23: emotion tags
+- Both allowed tone acceptance attempts failed (attempt 2: 6 of 49 plain replies tagged with an emotion, limit 10 %; four emotions proven, five needed).
+- **Owner: option 1, "good enough".** Use the tags for happy, sad, concerned and amused; curious and excited select no gesture; the 12 % is accepted as
+  an exception for the tested model and texts. This does not authorize installing or moving anything. TARS-OS plan amendment A11.
