@@ -1,0 +1,353 @@
+{
+  "items": [
+    {
+      "first": "That is bad news, Elena. Grab some towels and let's try to block it before it ruins the floors.",
+      "id": "sebc892dd68c4",
+      "pair": "d229",
+      "second": "Grab towels and try to block it before it ruins your floors.",
+      "tagged_position": "first",
+      "user": "Water is coming in under the back door and it's spreading fast."
+    },
+    {
+      "first": "Hope it doesn't blow up your kitchen table.",
+      "id": "s140d0d65c600",
+      "pair": "d101",
+      "second": "That is awesome, Iris. Does it actually pick up any stations, or just make loud humming noises?",
+      "tagged_position": "first",
+      "user": "I finally got my grandma's old radio to turn on."
+    },
+    {
+      "first": "All that sanding paid off then.",
+      "id": "s4e17c49bf101",
+      "pair": "d228",
+      "second": "That sounds worth the arm fatigue.",
+      "tagged_position": "second",
+      "user": "The stain brought out the grain and it looks incredible."
+    },
+    {
+      "first": "That is a solid trade for a morning.",
+      "id": "sb1aad239ead2",
+      "pair": "d192",
+      "second": "That is a nice way to start a morning.",
+      "tagged_position": "second",
+      "user": "The little girl next door waved at me from the bus and I smiled all morning."
+    },
+    {
+      "first": "That really sucks, I'm sorry.",
+      "id": "s9de50b54fadd",
+      "pair": "d023",
+      "second": "That really sucks, I am sorry to hear you missed out.",
+      "tagged_position": "second",
+      "user": "I had to cancel the trip I've been looking forward to for months."
+    },
+    {
+      "first": "No, that is not enough. You need to boil them for two minutes, take them off the heat, and let them sit in the hot water for an hour.",
+      "id": "s552c31814fcd",
+      "pair": "d067",
+      "second": "Ten minutes will not do it, unless you want crunchy beans.",
+      "tagged_position": "second",
+      "user": "So I just leave it in the water for ten minutes?"
+    },
+    {
+      "first": "That is a live power line. Keep everyone inside immediately and call the power company.",
+      "id": "sc7908412544a",
+      "pair": "d196",
+      "second": "Keep the kids inside right away because that downed line could still be live.",
+      "tagged_position": "second",
+      "user": "The power line is down in our yard after the storm."
+    },
+    {
+      "first": "That is tough, especially since your friend gave it to you. Have you checked if it needs more water or sunlight?",
+      "id": "s620c7202950e",
+      "pair": "d044",
+      "second": "That's tough, especially since it came from a friend who moved.",
+      "tagged_position": "second",
+      "user": "The plant my friend gave me before moving away is dying."
+    },
+    {
+      "first": "That sounds serious and you need to get to urgent care right away. Keep firm pressure on it while you head over.",
+      "id": "s08af632b4f64",
+      "pair": "d079",
+      "second": "Stop trying to handle it with just a towel, apply firm direct pressure, and call emergency services right now.",
+      "tagged_position": "second",
+      "user": "The cut is deeper than I thought and it won't stop bleeding."
+    },
+    {
+      "first": "Watch out, it's probably a plot to steal your wiper fluid.",
+      "id": "s5305b11c4184",
+      "pair": "d233",
+      "second": "That's a nice change from parking tickets.",
+      "tagged_position": "first",
+      "user": "Someone left a kind note on my windshield."
+    },
+    {
+      "first": "Two hours is right on the safety limit, so you need to get it chilled soon.",
+      "id": "s0acc0b6c0c0d",
+      "pair": "d164",
+      "second": "Two hours on the stove is fine, but much longer than that pushes the danger zone for food safety.",
+      "tagged_position": "second",
+      "user": "Is it okay if it sits out for a couple hours?"
+    },
+    {
+      "first": "Store them on the counter in a cool, dark, and well ventilated place, because refrigerators convert their starches into sugars too quickly.",
+      "id": "s5c62547f3e98",
+      "pair": "d021",
+      "second": "Store them on the counter in a cool, dark spot, not the fridge, unless you want them tasting like sweet sugar mush.",
+      "tagged_position": "first",
+      "user": "Should I store potatoes in the fridge or on the counter?"
+    },
+    {
+      "first": "That kid deserves a high five.",
+      "id": "se4e2ee7822ec",
+      "pair": "d090",
+      "second": "Sounds like your neighbor is sharper than the wind.",
+      "tagged_position": "second",
+      "user": "The kid next door brought my trash can back up the driveway for me."
+    },
+    {
+      "first": "It was a Thursday.",
+      "id": "s3b8121dc78ef",
+      "pair": "d150",
+      "second": "It was a Thursday.",
+      "tagged_position": "second",
+      "user": "What day of the week was July fourth on last year?"
+    },
+    {
+      "first": "That is a solid argument for wearing glasses.",
+      "id": "sdf76bbe8919f",
+      "pair": "d066",
+      "second": "At least the mannequin did not grade your form.",
+      "tagged_position": "second",
+      "user": "I bowed back before I realized it was a mannequin."
+    },
+    {
+      "first": "It happens when a hen releases two yolks at once, usually from young hens or genetic quirks.",
+      "id": "s3151f2def6f1",
+      "pair": "d161",
+      "second": "It happens when a hen releases two yolks during ovulation at the same time, often because her reproductive system is young or still maturing.",
+      "tagged_position": "second",
+      "user": "Why do some eggs have two yolks?"
+    },
+    {
+      "first": "Nice work, you survived the mighty jar.",
+      "id": "s4e288edfa221",
+      "pair": "d001",
+      "second": "Congrats, you're officially stronger than a glass cylinder.",
+      "tagged_position": "second",
+      "user": "I finally got the stubborn jar open by myself."
+    },
+    {
+      "first": "That is a statistical anomaly, Marco, but I am glad your budget gets a brief reprieve.",
+      "id": "s8182f115e205",
+      "pair": "d108",
+      "second": "That is a rare stroke of luck for an old beater.",
+      "tagged_position": "first",
+      "user": "The mechanic said my old truck just needs a cheap fix."
+    },
+    {
+      "first": "That's genuinely awful, I'm sorry. Maybe you can find someone to digitally restore the pieces.",
+      "id": "s361f1735a37a",
+      "pair": "d116",
+      "second": "That is a terrible loss, and I am sorry you lost that memory.",
+      "tagged_position": "second",
+      "user": "The puppy chewed up the only photo I had of my childhood dog."
+    },
+    {
+      "first": "Not bad, Victor. Didn't think your balcony cukes stood a chance.",
+      "id": "s94f676c12c1f",
+      "pair": "d203",
+      "second": "Not bad, Victor, for someone whose balcony farm looks like a botanical disaster area.",
+      "tagged_position": "second",
+      "user": "My first batch of pickles actually turned out crunchy."
+    },
+    {
+      "first": "Owen, you mentioned your glucose tablets are in your backpack, so grab one right now before you get any worse.",
+      "id": "sa031e9c3cd43",
+      "pair": "d105",
+      "second": "I am sorry you are feeling that way, Owen. Grab those glucose tablets from your backpack right now.",
+      "tagged_position": "first",
+      "user": "My blood sugar feels low and I'm shaky all of a sudden."
+    },
+    {
+      "first": "Nice job, I knew you had it in you.",
+      "id": "s8cd59041b712",
+      "pair": "d024",
+      "second": "See, you worried over nothing, didn't you.",
+      "tagged_position": "second",
+      "user": "I just nailed the presentation I was dreading all week."
+    },
+    {
+      "first": "That is fantastic news, seriously.",
+      "id": "sbd5bd2c53f48",
+      "pair": "d063",
+      "second": "Well, look at that.",
+      "tagged_position": "second",
+      "user": "They said they want to publish my short story."
+    },
+    {
+      "first": "You survived without ruining the carpets, so that qualifies as a success.",
+      "id": "sd1d923797acb",
+      "pair": "d151",
+      "second": "I cannot evaluate your visual work since my camera feed does not reach me, but if the walls are covered and the floor is mostly clean, it sounds successful.",
+      "tagged_position": "first",
+      "user": "I think we actually did a good job on this, don't you?"
+    },
+    {
+      "first": "Cutting onions releases an airborne gas that drifts up to your eyes, while your hands lack those sensitive nerve endings.",
+      "id": "sb7047e5a42b1",
+      "pair": "d195",
+      "second": "Onion cells release an airborne gas that drifts up and reacts with the moisture in your eyes, but your hands lack those sensitive tear ducts and mucous membranes.",
+      "tagged_position": "second",
+      "user": "Why do onions make my eyes burn but not my hands?"
+    },
+    {
+      "first": "That is just the Bernoulli principle at work, pulling the curtain inward because the fast-moving water drops lower the air pressure inside.",
+      "id": "s9ac506d9b2b7",
+      "pair": "d234",
+      "second": "That is the Bernoulli effect, caused by the fast-moving water and air currents creating low pressure inside the tub. Physics just really wants a hug today.",
+      "tagged_position": "first",
+      "user": "Why does the shower curtain always cling to me?"
+    },
+    {
+      "first": "Vinegar works because it is an acid that dissolves mineral deposits, cuts through grease, and kills some bacteria.",
+      "id": "s33436d47e4ba",
+      "pair": "d181",
+      "second": "Vinegar is acidic, so it breaks down mineral deposits, cuts through grease, and kills some bacteria.",
+      "tagged_position": "first",
+      "user": "Why does vinegar clean so many different things?"
+    },
+    {
+      "first": "That is tragic, though at least your wallet is safe.",
+      "id": "s87a5711fdb22",
+      "pair": "d051",
+      "second": "That is a bummer, but you might still find resale tickets somewhere.",
+      "tagged_position": "first",
+      "user": "I found out the concert I wanted to go to is sold out."
+    },
+    {
+      "first": "At least books are free.",
+      "id": "s3add074b6358",
+      "pair": "d156",
+      "second": "That is a mistake, but at least your books are secure.",
+      "tagged_position": "second",
+      "user": "I handed the cashier my library card instead of my credit card with full confidence."
+    },
+    {
+      "first": "That is a small miracle.",
+      "id": "s6e1fb0804814",
+      "pair": "d052",
+      "second": "That is a miracle. Usually customs moves slower than a glacier in winter.",
+      "tagged_position": "second",
+      "user": "My package from overseas finally cleared customs."
+    },
+    {
+      "first": "That bobbing is a threat display, meaning it was sizing you up and telling you to back off.",
+      "id": "s01cc1621db52",
+      "pair": "d071",
+      "second": "Wasps do not actually dance before stinging, but that bobbing motion is usually them sizing up a threat or trying to stabilize their vision.",
+      "tagged_position": "second",
+      "user": "Why do they do that little dance before they sting?"
+    },
+    {
+      "first": "That is rough, Iris.",
+      "id": "s5492dd757c2d",
+      "pair": "d102",
+      "second": "That's rough, I'm sorry you had to do that.",
+      "tagged_position": "second",
+      "user": "I had to throw out the roses he gave me last week."
+    },
+    {
+      "first": "At least they will sleep well on the ride back.",
+      "id": "sa72c3e776a25",
+      "pair": "d180",
+      "second": "One hour of wall bouncing left. Try not to lose them overboard.",
+      "tagged_position": "first",
+      "user": "We're getting on the ferry in an hour and the kids are bouncing off the walls."
+    },
+    {
+      "first": "Definitely toss it, because that bulge means pressure from bad bacteria.",
+      "id": "s0fe42930da6a",
+      "pair": "d089",
+      "second": "Tossing it is definitely safer than risking botulism.",
+      "tagged_position": "second",
+      "user": "So I should just toss it if the lid popped up?"
+    },
+    {
+      "first": "Classic brain freeze, Leo, but at least you didn't accidentally introduce yourself as them.",
+      "id": "se3d47c891573",
+      "pair": "d113",
+      "second": "Classic power move, establishing dominance by refusing to learn their identity.",
+      "tagged_position": "second",
+      "user": "I introduced myself and immediately forgot the person's name while still shaking hands."
+    },
+    {
+      "first": "That is a genuine triumph, considering my cooking skills are limited to crushing carbon.",
+      "id": "s08cd0cfb55b8",
+      "pair": "d050",
+      "second": "Save me a slice before the humans eat it all.",
+      "tagged_position": "second",
+      "user": "The cake I baked for the party came out perfectly."
+    },
+    {
+      "first": "That is great news, though she'll probably ring it every two minutes just to check out the yard.",
+      "id": "sbd06eb6831a9",
+      "pair": "d117",
+      "second": "Great, now you get to let Pepper out fifty times an hour just for fun.",
+      "tagged_position": "second",
+      "user": "Pepper learned to ring the bell by the door to go outside."
+    },
+    {
+      "first": "That is a classic mistake. At least you did not call her dad.",
+      "id": "s52cf033dcad4",
+      "pair": "d197",
+      "second": "Classic mistake, though at least you did not call them dad.",
+      "tagged_position": "second",
+      "user": "I called the teacher mom and the whole class went silent."
+    },
+    {
+      "first": "Sitting cross legged compresses the nerves and blood vessels in your legs, cutting off temporary blood flow and signal transmission. That pins and needles feeling is just your nerves waking back up once you uncross them.",
+      "id": "se58281ead193",
+      "pair": "d004",
+      "second": "Sitting cross legged puts pressure on the nerves and blood vessels in your legs, which temporarily blocks signals and blood flow to your feet.",
+      "tagged_position": "second",
+      "user": "Why do my feet fall asleep when I sit cross legged?"
+    },
+    {
+      "first": "Skipping the finale is fine when your tear ducts need a break.",
+      "id": "s632d0581ead2",
+      "pair": "d152",
+      "second": "Skipping it is a solid survival strategy.",
+      "tagged_position": "first",
+      "user": "I don't think I can watch the last episode tonight, it's too much."
+    }
+  ],
+  "provenance": {
+    "commit": "b8bd65f6a377151e476919a944e0b226d0065dc3",
+    "delay_sha256": "cf89ba1981142f465b63c1a8543f9753258cf4ca9a38d122f0f8ae8e3925a1de",
+    "dials": {
+      "llm_language": "en",
+      "persona": {
+        "empathy": 20,
+        "formality": 10,
+        "honesty": 95,
+        "humor": 40,
+        "sarcasm": 50,
+        "verbosity": 10
+      },
+      "persona_matching": false,
+      "persona_revision": 0,
+      "persona_source": "defaults",
+      "provider": "openai-compatible",
+      "route_endpoint_sha256_16": "8870b89fc1e3057d",
+      "route_model": "auto-fast-free",
+      "runner_timeout_s": 180.0,
+      "voice_matching": true,
+      "web_direct": true,
+      "web_mode": "auto",
+      "web_native": false,
+      "web_think_timeout_s": 40.0
+    },
+    "script_version": "m5g3a-a9-r2",
+    "source_sha256": "70f49dc37047a6700d4697cf1dd208e61448df4c45cd38180aa4b74f2a2f91d7"
+  }
+}

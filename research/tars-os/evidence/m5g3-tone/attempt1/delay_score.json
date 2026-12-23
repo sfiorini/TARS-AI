@@ -1,0 +1,43 @@
+{
+  "dials": {
+    "llm_language": "en",
+    "persona": {
+      "empathy": 20,
+      "formality": 10,
+      "honesty": 95,
+      "humor": 40,
+      "sarcasm": 50,
+      "verbosity": 10
+    },
+    "persona_matching": false,
+    "persona_revision": 0,
+    "persona_source": "defaults",
+    "provider": "openai-compatible",
+    "route_endpoint_sha256_16": "8870b89fc1e3057d",
+    "route_model": "auto-fast-free",
+    "runner_timeout_s": 180.0,
+    "voice_matching": true,
+    "web_direct": true,
+    "web_mode": "auto",
+    "web_native": false,
+    "web_think_timeout_s": 40.0
+  },
+  "gaps": [],
+  "interval_95_s": [
+    -0.0647,
+    0.0575
+  ],
+  "leaks": [],
+  "limit_s": 0.3,
+  "median_s": -0.0037,
+  "pairs": 240,
+  "provenance": {
+    "commit": "b8bd65f6a377151e476919a944e0b226d0065dc3",
+    "script_version": "m5g3a-a9-r2",
+    "source_sha256": "70f49dc37047a6700d4697cf1dd208e61448df4c45cd38180aa4b74f2a2f91d7"
+  },
+  "unusable": 0,
+  "usable": 240,
+  "usable_min": 200,
+  "verdict": "pass"
+}
