@@ -1,0 +1,17 @@
+{
+  "answering_models": {
+    "gemini-3.5-flash-lite": {
+      "failures": 0,
+      "replies": 36
+    }
+  },
+  "followup": null,
+  "provenance": {
+    "commit": "b8bd65f6a377151e476919a944e0b226d0065dc3",
+    "script_version": "m5g3a-a9-r2",
+    "source_sha256": "70f49dc37047a6700d4697cf1dd208e61448df4c45cd38180aa4b74f2a2f91d7"
+  },
+  "stage_one_failures": [],
+  "unnamed_answers": 0,
+  "verdict": "pass"
+}
