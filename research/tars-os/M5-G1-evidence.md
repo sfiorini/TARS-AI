@@ -1,7 +1,7 @@
 # M5-G1 Personality — evidence
 
 **Status (2026-12-22):** merged to `main` at `9256875` (branch `claude/m5-g1-persona`, `44b9acf`..`2ab26d5`), pushed.
-**Not deployed.** Owner character check: samples sent, answer pending.
+**Not deployed.** Owner character check: **passed, 5 of 6** (2026-12-22).
 
 ## Reviews
 - R1 at `4df49a9`: Sonnet and Sol both REJECTED (failed directory fsync called "not changed"; cancelled turn could write).
@@ -27,6 +27,8 @@
 
 ## Character check
 - `scripts/m5g1_persona_samples.py` on the Pi scratch copy, production provider (`openai-compatible`, `auto-fast-free`), 6 pairs at humor and
-  sarcasm 0 versus 90, shuffled; key not opened before the owner answers.
+  sarcasm 0 versus 90, shuffled; key not opened before the owner answered.
+- **Result (2026-12-22): owner picked 1B 2B 3A 4B 5B 6B; key 1B 2B 3A 4B 5A 6B. 5 of 6, target at least 5: PASS.** The miss is the router
+  instruction, where both replies are plain by design. The owner did not say whether the amount of humor is right; dials stay at their defaults.
 - Factual restraint: neither reply claims to have waved. One reply says TARS has no arms, which is false. The prompt gives the
   model no facts about its own body. Follow-up to decide after the owner's answers.

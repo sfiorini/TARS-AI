@@ -807,3 +807,9 @@ organizes and owns quality; the crew implements and reviews.
   only the limit between qualification and `approve`. Applies to all movements.
 - Neither answer authorizes hardware motion now: G3 is simulation only, and qualification (M6 P8 P5) is
   owner-present.
+
+## 2026-12-22: TARS reply route
+- The reply route `auto-fast-free` on the owner's gateway falls back from `gemini-3.5-flash-lite` to a `deepseek-v4.1-flash` endpoint. In 960
+  test replies 5 had an advertisement; the only one with a known model came from that endpoint.
+- **Owner: do not change it if it does not hurt testing; the owner will fix it later.** Until then agents leave the route alone. Changing the
+  route or its models means running the M5-G3 tone acceptance again (plan §3, "Route (A7)").
