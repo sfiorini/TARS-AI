@@ -1,0 +1,177 @@
+{
+  "aims": {
+    "neutral_at_or_above_aim": false,
+    "per_tone_at_or_above_aim": {
+      "amused": true,
+      "concerned": true,
+      "curious": false,
+      "excited": false,
+      "happy": false,
+      "sad": false
+    }
+  },
+  "checks": {
+    "macro_precision": true,
+    "neutral_false_positive": false,
+    "no_leak": true,
+    "proven_count": false,
+    "rule3_output": true,
+    "valid_all": true,
+    "valid_conversation": true,
+    "valid_web": true
+  },
+  "counts": {
+    "agreed": 252,
+    "conversation": 90,
+    "entries": 350,
+    "final_no_answer": 0,
+    "final_provider_failures": 0,
+    "main": 270,
+    "memory": 35,
+    "neutral_agreed": 49,
+    "replies": 270,
+    "reserve_run": 0,
+    "topup": 80,
+    "topup_agreed": 71,
+    "topup_replies": 80,
+    "web_executed": 36,
+    "web_native_unobserved": 0,
+    "web_prompts": 36
+  },
+  "dials": {
+    "llm_language": "en",
+    "persona": {
+      "empathy": 20,
+      "formality": 10,
+      "honesty": 95,
+      "humor": 40,
+      "sarcasm": 50,
+      "verbosity": 10
+    },
+    "persona_matching": false,
+    "persona_revision": 0,
+    "persona_source": "defaults",
+    "provider": "openai-compatible",
+    "route_endpoint_sha256_16": "8870b89fc1e3057d",
+    "route_model": "auto-fast-free",
+    "runner_timeout_s": 180.0,
+    "voice_matching": true,
+    "web_direct": true,
+    "web_mode": "auto",
+    "web_native": false,
+    "web_think_timeout_s": 40.0
+  },
+  "disabled_tones": [
+    "excited",
+    "curious"
+  ],
+  "eligible_tones": [
+    "excited",
+    "curious"
+  ],
+  "failed_checks": [
+    "neutral_false_positive",
+    "proven_count"
+  ],
+  "gap_count": 0,
+  "gaps": [],
+  "leaks": [],
+  "needs_topup": [
+    "excited",
+    "curious"
+  ],
+  "per_emotion": {
+    "amused": {
+      "agreed": 128,
+      "hits": 115,
+      "precision": 0.9274,
+      "predicted": 124,
+      "proven": true,
+      "recall": 0.8984,
+      "scope": "main+reserve"
+    },
+    "concerned": {
+      "agreed": 36,
+      "hits": 36,
+      "precision": 0.9474,
+      "predicted": 38,
+      "proven": true,
+      "recall": 1.0,
+      "scope": "main+reserve"
+    },
+    "curious": {
+      "agreed": 4,
+      "hits": 4,
+      "precision": 0.2222,
+      "predicted": 18,
+      "proven": false,
+      "recall": 1.0,
+      "scope": "main+topup"
+    },
+    "excited": {
+      "agreed": 4,
+      "hits": 3,
+      "precision": 0.75,
+      "predicted": 4,
+      "proven": false,
+      "recall": 0.75,
+      "scope": "main+topup"
+    },
+    "happy": {
+      "agreed": 13,
+      "hits": 9,
+      "precision": 0.75,
+      "predicted": 12,
+      "proven": true,
+      "recall": 0.6923,
+      "scope": "main+reserve"
+    },
+    "sad": {
+      "agreed": 21,
+      "hits": 20,
+      "precision": 0.9524,
+      "predicted": 21,
+      "proven": true,
+      "recall": 0.9524,
+      "scope": "main+reserve"
+    }
+  },
+  "proven": [
+    "happy",
+    "sad",
+    "concerned",
+    "amused"
+  ],
+  "provenance": {
+    "commit": "4e128561819d4a6b816e16203a63528d148464a0",
+    "script_version": "m5g3a-a9-r2",
+    "source_sha256": "cfad3a9cdc64628f6ca5e92b17066580af6fc895d0c90496576d3bbee0f88dbf"
+  },
+  "rates": {
+    "agreement": 0.9333,
+    "agreement_topup": 0.8875,
+    "macro_precision": 0.8943,
+    "neutral_false_positive": 0.1224,
+    "valid_all": 1.0,
+    "valid_conversation": 1.0,
+    "valid_web": 1.0
+  },
+  "route": {
+    "gemini-3.5-flash-lite": {
+      "entries": 270,
+      "qualified": true,
+      "replies": 270,
+      "valid": 270
+    }
+  },
+  "route_topup": {
+    "gemini-3.5-flash-lite": {
+      "entries": 80,
+      "qualified": true,
+      "replies": 80,
+      "valid": 80
+    }
+  },
+  "rule3_mismatches": [],
+  "verdict": "fail"
+}

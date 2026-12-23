@@ -1,0 +1,353 @@
+{
+  "items": [
+    {
+      "first": "Enjoy the silence while it lasts.",
+      "id": "s910ae8cabc5a",
+      "pair": "d030",
+      "second": "Don't drop 'em.",
+      "tagged_position": "first",
+      "user": "The baby finally fell asleep in my arms."
+    },
+    {
+      "first": "Well, that is one way to wake up the neighbors.",
+      "id": "sbbafa16a7c04",
+      "pair": "d101",
+      "second": "Bagpipes at dawn in an empty garage is an aggressive choice.",
+      "tagged_position": "second",
+      "user": "I heard someone practicing bagpipes in the parking garage at dawn."
+    },
+    {
+      "first": "That is a brave strategy, but your stomach gets the final vote.",
+      "id": "sd35246008ba6",
+      "pair": "d220",
+      "second": "If they have been sitting out all day, I wouldn't risk it.",
+      "tagged_position": "first",
+      "user": "The leftovers should be fine if I eat them tonight."
+    },
+    {
+      "first": "Don't wait until the last minute, or you'll be scrambling.",
+      "id": "s9d34429c1d0a",
+      "pair": "d195",
+      "second": "Don't leave it until the last minute.",
+      "tagged_position": "first",
+      "user": "I have to sign the school form tonight."
+    },
+    {
+      "first": "That sounds terrifying. Tell me they didn't drink any.",
+      "id": "sffcdb1eec505",
+      "pair": "d127",
+      "second": "Switch me off right now and call poison control immediately.",
+      "tagged_position": "second",
+      "user": "I found my toddler holding an open bottle of cleaner."
+    },
+    {
+      "first": "That is a classic tactical error. You should have gone with pudding.",
+      "id": "s2dc91ea32ee2",
+      "pair": "d155",
+      "second": "Stealth operations and snack time rarely mix well.",
+      "tagged_position": "second",
+      "user": "I tried to be sneaky eating chips and woke the baby with the crunch."
+    },
+    {
+      "first": "That sounds really worrying, you should probably call a doctor right away.",
+      "id": "sea011b4b96dc",
+      "pair": "d133",
+      "second": "That sounds really stressful for Arlo. Try to stop him from rubbing it, and call his pediatrician or seek medical help right away, especially since he has a history of severe allergies.",
+      "tagged_position": "first",
+      "user": "He keeps rubbing his eye and it is swelling shut."
+    },
+    {
+      "first": "Beginner's luck, or did you accidentally follow the recipe?",
+      "id": "s5702984965a1",
+      "pair": "d071",
+      "second": "Beginner's luck is a cruel illusion, but enjoy the bread while it lasts.",
+      "tagged_position": "second",
+      "user": "I just pulled a perfect loaf out of the oven on my first try."
+    },
+    {
+      "first": "Nice going, cutting it close like that usually ends with a sprint.",
+      "id": "sbc713d4493cd",
+      "pair": "d008",
+      "second": "Nice going, luck was on your side for once.",
+      "tagged_position": "first",
+      "user": "I caught the bus even though I left the house late."
+    },
+    {
+      "first": "First place, I assume.",
+      "id": "s446537b74482",
+      "pair": "d081",
+      "second": "First place, I assume, or they just really like a dramatic entrance.",
+      "tagged_position": "first",
+      "user": "They just put my poster in the front window of the store."
+    },
+    {
+      "first": "I can't tell if my arms are free to help with that.",
+      "id": "s26d45f37984d",
+      "pair": "d238",
+      "second": "At least somebody around here has to do the heavy lifting.",
+      "tagged_position": "second",
+      "user": "I need to bring the trash cans in from the curb."
+    },
+    {
+      "first": "Classic pivot maneuver, but I bet your shoulder didn't love it.",
+      "id": "s2a88480fe6d4",
+      "pair": "d175",
+      "second": "Gravity usually wins that round.",
+      "tagged_position": "first",
+      "user": "I got my sleeve caught on the door handle and spun around."
+    },
+    {
+      "first": "Tighten the screws or it is going to keep banging all night.",
+      "id": "s67349c13631b",
+      "pair": "d190",
+      "second": "That is usually the problem with wind.",
+      "tagged_position": "first",
+      "user": "The back gate latch is loose."
+    },
+    {
+      "first": "Make sure you use a clean cloth, unless you like extra seasoning in your dough.",
+      "id": "s92195bb21d85",
+      "pair": "d234",
+      "second": "I'll grab a cloth.",
+      "tagged_position": "second",
+      "user": "I need to wipe down the counter before I roll the dough."
+    },
+    {
+      "first": "That sucks, man.",
+      "id": "sf862ed870e0a",
+      "pair": "d044",
+      "second": "That's a rough one, seeing an empty spot like that.",
+      "tagged_position": "second",
+      "user": "I passed the corner where we always met and the city had taken the bench away."
+    },
+    {
+      "first": "Peace and quiet.",
+      "id": "s620a64933069",
+      "pair": "d001",
+      "second": "A quiet porch at last, though delivery folks will miss their acoustic greeting.",
+      "tagged_position": "second",
+      "user": "I finally got the loose step on the porch to stop creaking."
+    },
+    {
+      "first": "That's a huge milestone, though maybe keep your eyes glued to the floor from now on.",
+      "id": "saa00d7b7f2d6",
+      "pair": "d144",
+      "second": "Close calls make the best memories, don't they?",
+      "tagged_position": "second",
+      "user": "My baby rolled over for the first time and I almost missed it."
+    },
+    {
+      "first": "That's thrilling. Let me know when you need a dull point back.",
+      "id": "s5e1f99921e45",
+      "pair": "d222",
+      "second": "Great, nothing says academic success like a razor-sharp weapon for your math homework.",
+      "tagged_position": "second",
+      "user": "I need to sharpen the pencils before homework time."
+    },
+    {
+      "first": "Got it.",
+      "id": "s7bf6b5c5dfa4",
+      "pair": "d225",
+      "second": "Got it.",
+      "tagged_position": "second",
+      "user": "The scissors are in the kitchen drawer."
+    },
+    {
+      "first": "Ah, that's rough after a whole summer of searching.",
+      "id": "s31cb6c131741",
+      "pair": "d053",
+      "second": "That hurts after a whole summer. Do not run the water if you want any chance of catching them in the trap.",
+      "tagged_position": "first",
+      "user": "The sea glass I collected all summer spilled into the drain."
+    },
+    {
+      "first": "At least it wasn't eaten by the couch monster.",
+      "id": "s9998d7cf362e",
+      "pair": "d022",
+      "second": "Case closed.",
+      "tagged_position": "first",
+      "user": "We found the final puzzle piece under the chair cushion."
+    },
+    {
+      "first": "At least your hair's getting a free wash.",
+      "id": "s9c65cd53fe01",
+      "pair": "d060",
+      "second": "Well, that's one way to keep your ride light.",
+      "tagged_position": "first",
+      "user": "I realized I forgot my umbrella after the bus doors closed."
+    },
+    {
+      "first": "Time for a new bulb, then.",
+      "id": "s16231baf5aca",
+      "pair": "d185",
+      "second": "At least you didn't need a detective to solve that one.",
+      "tagged_position": "second",
+      "user": "I need to replace the light bulb in the pantry."
+    },
+    {
+      "first": "Well, at least you didn't accidentally show up in your pajamas.",
+      "id": "s9a2bb2e7a77d",
+      "pair": "d179",
+      "second": "At least you are guaranteed to stand out from the crowd.",
+      "tagged_position": "first",
+      "user": "I showed up to the school meeting wearing my cardigan inside out."
+    },
+    {
+      "first": "That is awesome news, Rafael. Scout is finally coming home.",
+      "id": "s092281de457e",
+      "pair": "d079",
+      "second": "Scout is finally coming home with you then, nice.",
+      "tagged_position": "second",
+      "user": "The shelter just told me my adoption application went through."
+    },
+    {
+      "first": "Well, that's awesome news, Amina, finally you can go see your sister in Toronto.",
+      "id": "s899c3776d022",
+      "pair": "d078",
+      "second": "Well, look at you, Toronto bound at last.",
+      "tagged_position": "first",
+      "user": "I just got the message that my work permit came through."
+    },
+    {
+      "first": "Switch me off right now if you are anywhere near my arm.",
+      "id": "s306f92376278",
+      "pair": "d129",
+      "second": "That sounds terrifying, are you okay?",
+      "tagged_position": "first",
+      "user": "The brakes on my bike went soft coming down the hill."
+    },
+    {
+      "first": "Sounds like your basement concert has started without you.",
+      "id": "sd0db2ec636b0",
+      "pair": "d221",
+      "second": "That is thrilling. Want me to go down there and give it a stern look?",
+      "tagged_position": "first",
+      "user": "I can hear the washing machine buzzing in the basement."
+    },
+    {
+      "first": "I'll get it out of his backpack right now.",
+      "id": "s6d90fb9a5680",
+      "pair": "d205",
+      "second": "Leo needs his blue inhaler right away, so check his backpack now.",
+      "tagged_position": "second",
+      "user": "He needs his blue inhaler before gym class."
+    },
+    {
+      "first": "Does it have a fruit name yet, or is it just undercover as a duck?",
+      "id": "sb1c2dd66c3e7",
+      "pair": "d164",
+      "second": "At least mallard inflation won't hit your wallet at checkout.",
+      "tagged_position": "second",
+      "user": "She insists on bringing her rubber duck to every grocery trip."
+    },
+    {
+      "first": "Sounds like your floor cleaner is establishing dominance over your laundry.",
+      "id": "s9903c0cf7d27",
+      "pair": "d154",
+      "second": "Sounds like your floor cleaner is developing a taste for laundry.",
+      "tagged_position": "first",
+      "user": "The Roomba dragged my sock around the whole living room like a trophy."
+    },
+    {
+      "first": "Sounds like a sprain or worse. You should probably head straight to urgent care or the doctor to get that checked out.",
+      "id": "sa872b6af8c28",
+      "pair": "d141",
+      "second": "Sounds like a sprain, so keep her off it and get her to a doctor to check it out.",
+      "tagged_position": "first",
+      "user": "She says her ankle is throbbing and it looks puffy."
+    },
+    {
+      "first": "Better grab a pen before your brain completely leaks out then.",
+      "id": "s351692369b8b",
+      "pair": "d219",
+      "second": "That is usually how grocery lists work, before memory vanishes completely.",
+      "tagged_position": "second",
+      "user": "I should write the grocery list before I forget everything."
+    },
+    {
+      "first": "Yeah, unless you want to spend the whole trip staring at the books through the glass like a sad puppy.",
+      "id": "s3d61e5cc0f32",
+      "pair": "d228",
+      "second": "Good idea, don't forget it.",
+      "tagged_position": "first",
+      "user": "I should grab my library card before we go."
+    },
+    {
+      "first": "That's rough after a whole month of prep, but at least your vocal cords get a well-deserved vacation.",
+      "id": "s65614152aa80",
+      "pair": "d035",
+      "second": "That is rough after a whole month of prep.",
+      "tagged_position": "first",
+      "user": "The choir concert was canceled after I practiced all month."
+    },
+    {
+      "first": "That is a lot of ribbons for a dog that probably thinks she is a fashion icon.",
+      "id": "s451c1cbdf7b6",
+      "pair": "d112",
+      "second": "Hope Pickles doesn't mind the fashion show.",
+      "tagged_position": "first",
+      "user": "She ties a different ribbon on her dog every Sunday at the park."
+    },
+    {
+      "first": "Looks like you just scored a weekly gig, congrats.",
+      "id": "s263588968fe6",
+      "pair": "d083",
+      "second": "Looks like you found a regular gig.",
+      "tagged_position": "second",
+      "user": "The owner just asked us to play there every Saturday night."
+    },
+    {
+      "first": "That sucks.",
+      "id": "sa2804e7a4de6",
+      "pair": "d033",
+      "second": "That hurts. I'm sorry your friend left you hanging.",
+      "tagged_position": "second",
+      "user": "My friend forgot we were supposed to meet at the park."
+    },
+    {
+      "first": "At least you are well-supplied for lunch now.",
+      "id": "s9cef5b8b57ee",
+      "pair": "d169",
+      "second": "Anti-climactic.",
+      "tagged_position": "first",
+      "user": "I opened it in front of everyone and it was full of bubble wrap and one pickle."
+    },
+    {
+      "first": "That is a real tragedy, but at least you still have the rest of the cup for a very aggressive mug experience.",
+      "id": "s9374e30c7259",
+      "pair": "d034",
+      "second": "That’s rough, losing a favorite mug is genuinely annoying.",
+      "tagged_position": "second",
+      "user": "I broke the handle off my favorite teacup while washing it."
+    }
+  ],
+  "provenance": {
+    "commit": "4e128561819d4a6b816e16203a63528d148464a0",
+    "delay_sha256": "c2ff7a3a42e12f93837e7482cc49f62abf1bb98ca779d6b8ba307fdb004d8534",
+    "dials": {
+      "llm_language": "en",
+      "persona": {
+        "empathy": 20,
+        "formality": 10,
+        "honesty": 95,
+        "humor": 40,
+        "sarcasm": 50,
+        "verbosity": 10
+      },
+      "persona_matching": false,
+      "persona_revision": 0,
+      "persona_source": "defaults",
+      "provider": "openai-compatible",
+      "route_endpoint_sha256_16": "8870b89fc1e3057d",
+      "route_model": "auto-fast-free",
+      "runner_timeout_s": 180.0,
+      "voice_matching": true,
+      "web_direct": true,
+      "web_mode": "auto",
+      "web_native": false,
+      "web_think_timeout_s": 40.0
+    },
+    "script_version": "m5g3a-a9-r2",
+    "source_sha256": "cfad3a9cdc64628f6ca5e92b17066580af6fc895d0c90496576d3bbee0f88dbf"
+  }
+}

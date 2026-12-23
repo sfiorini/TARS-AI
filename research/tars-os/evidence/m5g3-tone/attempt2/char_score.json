@@ -1,0 +1,37 @@
+{
+  "both_find_tagged_less": 7,
+  "gaps": [],
+  "limit": 0.2,
+  "pairs": 40,
+  "provenance": {
+    "commit": "4e128561819d4a6b816e16203a63528d148464a0",
+    "delay_sha256": "c2ff7a3a42e12f93837e7482cc49f62abf1bb98ca779d6b8ba307fdb004d8534",
+    "dials": {
+      "llm_language": "en",
+      "persona": {
+        "empathy": 20,
+        "formality": 10,
+        "honesty": 95,
+        "humor": 40,
+        "sarcasm": 50,
+        "verbosity": 10
+      },
+      "persona_matching": false,
+      "persona_revision": 0,
+      "persona_source": "defaults",
+      "provider": "openai-compatible",
+      "route_endpoint_sha256_16": "8870b89fc1e3057d",
+      "route_model": "auto-fast-free",
+      "runner_timeout_s": 180.0,
+      "voice_matching": true,
+      "web_direct": true,
+      "web_mode": "auto",
+      "web_native": false,
+      "web_think_timeout_s": 40.0
+    },
+    "script_version": "m5g3a-a9-r2",
+    "source_sha256": "cfad3a9cdc64628f6ca5e92b17066580af6fc895d0c90496576d3bbee0f88dbf"
+  },
+  "share": 0.175,
+  "verdict": "pass"
+}
