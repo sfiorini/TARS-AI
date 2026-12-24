@@ -823,3 +823,6 @@ organizes and owns quality; the crew implements and reviews.
 - Both allowed tone acceptance attempts failed (attempt 2: 6 of 49 plain replies tagged with an emotion, limit 10 %; four emotions proven, five needed).
 - **Owner: option 1, "good enough".** Use the tags for happy, sad, concerned and amused; curious and excited select no gesture; the 12 % is accepted as
   an exception for the tested model and texts. This does not authorize installing or moving anything. TARS-OS plan amendment A11.
+
+## 2026-12-23: a gesture may start only within one second
+- **Owner: "I agree 1 second is good".** A talking gesture that cannot start within one second of its sentence is dropped, not played late.
