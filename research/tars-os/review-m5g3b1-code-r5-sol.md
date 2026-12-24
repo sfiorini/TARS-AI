@@ -1,0 +1,17 @@
+# Code review G3b1 R5 (Sol)
+
+[P2] `motion_cli.py:818`, `maintenance_owner.py:528,2458` — The CLI claims an aborted probe is disarmed before verification. I reproduced this with a simulated probe awaiting confirmation and an injected disarm readback error. The stop answered `unconfirmed`, owner status reported `aborted` with `disarmed=False`, and the CLI printed “stopped or aborted and disarmed.” A failed disarm must supersede `aborted` with `faulted`. The CLI should claim disarm only when the owner confirms it.
+
+[P2] `servo.py:1588`, `maintenance_owner.py:1885` — A real staging write failure can still end as `aborted`. I blocked a staging write, fenced the run, advanced the lease clock past expiry, then released the write with an `OSError`. The servo latched a fault and the stop answered `unconfirmed`, but the holder remained `aborted`. The staging handler routed the write error to the expiry callback, whose `fault_if_live` correctly declined to fault the cancelled runner. Route actual staging failures to `on_start_failure` even if the lease elapsed during the write.
+
+[P2] `maintenance_owner.py:1776–1806,2157` — Sequence frame and final-readback failures bypass lease revocation. I paused publication of a live frame-attribution fault after `prepared.lock` was released. A concurrent `renew` succeeded for the already-faulted holder and extended the servo lease while disarm was pending. After releasing `prepared.lock`, terminalize and latch under the owner lock through `_end_holder_locked`, and reject renewal of an ended holder.
+
+[P2] `test_m5g3b1_stop_schedules.py:307,703,768` — The schedule oracle can still accept stale readback or a refused fresh arm. If readback A starts before stop B submits its ticket and a regression incorrectly advances the completed-ticket counter through B when A finishes, the oracle credits A to B. It checks notification and ticket number but does not record when the verifying readback began. Record each readback’s start, captured ticket range, and successful completion, then match those to the settle’s request and wait. The fresh-arm check also returns successfully on runtime or INA260 refusal. Require actual acceptance after establishing those prerequisites.
+
+[P3] `maintenance_owner.py:1856,2779` — Both observers still compute sample gaps from wall time at observation. The servo already captures monotonic acquisition time. Keep the wall timestamps for evidence and use acquisition time for the gap check.
+
+The round-four queued-probe admission wedge, pre-output cancellation ordering, lease-expiry recursion, and late-sample fault race are closed in code. The ordinary staging-error case is fixed. The lock-order test no longer leaves an unhandled thread exception, the settle-session test isolates settle, and the catalog test uses recorded transitions. Fast coverage excludes fallback fires, and a missed hook fails the whole-movement test. I found no path that accepts an `aborted` probe as completed evidence.
+
+Both new test files passed, as did the focused release, settle, session, and CLI files. Three separate simulated reproductions confirmed the product findings above. I did not rerun the full suite or the 200 schedules. The checkout is unchanged.
+
+SIGN-OFF: REJECTED — Probe CLI output can falsely confirm disarm, staging and frame faults can leave incorrect holder or lease state, and the schedule oracle still accepts invalid verification.
