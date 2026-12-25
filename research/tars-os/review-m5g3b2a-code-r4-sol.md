@@ -1,0 +1,13 @@
+# M5-G3b part 2a code review R4 (Sol)
+
+[P1] [servo.py:1722](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/servo.py:1722) The first staging burst can go out after Stop is counted. The loop checks the stop fence, then calls the voice predicate, which can wait on the runtime maintenance lock. I paused the predicate in the simulated servo loop, counted Stop with zero bursts sent, and observed one burst after releasing the predicate. Recheck the stop fence and cancellation signal after the predicate succeeds, immediately before the transport write.
+
+[P2] [maintenance_owner.py:1060](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/maintenance_owner.py:1060) A withdrawn start can disarm a newer holder. `_run` aborts the old holder and releases its suspension, then raises. A new operation can reserve and queue an arm before the old `_voice_start` handler calls the unconditional `disarm(wait=True)`, which clears the new arm. Give withdrawal a distinct cancellation path that skips the generic failed-start disarm.
+
+[P2] [core.py:1148](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/core.py:1148) A movement RPC worker from the previous boot can pass the reset bar. Pause an executor worker before its final check, bar its turn, then stop and restart the same `CoreLoop`. Cancelling the asyncio task leaves the running thread alive. When it resumes, the cleared bar lets it send the old RPC. Bind each send to its originating boot generation and check that generation together with the bar.
+
+[P3] [test_m5g3b2a_withdraw_steps.py:206](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/tests/test_m5g3b2a_withdraw_steps.py:206) The last-point test injects withdrawal before the driver’s gate reads. It would still pass if the predicate moved ahead of those reads, leaving a withdrawal during blocked I/O undetected. Inject withdrawal while the first burst’s MODE1 read is blocked.
+
+All four focused test files passed. I checked callback routing, expiry, failed disarm, lock order, the `aborted` outcome, and the deployment wording. The Part 1 test replaces the superseded completion requirement with a single-callback assertion and retains the talk completion coverage. The checkout stayed clean.
+
+SIGN-OFF: REJECTED — The first burst can pass a counted stop, and stale work can affect a newer operation or boot.
