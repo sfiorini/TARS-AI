@@ -1,0 +1,13 @@
+# M5-G3b part 2a code review R3 (Sol)
+
+[P1] A withdrawal can arrive before staging starts and still allow servo output. I paused `voice_start` at `ServoLoop.arm` entry, after the owner’s run check and before the arm was queued. With Stop and abort delivery disabled, I pressed Stop and confirmed that the withdrawal reached the runtime. Releasing the arm produced 44 additional simulated servo writes. Recheck withdrawal at the first-output commitment and route refusal through the unstarted cancellation path. [maintenance_owner.py:1738](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/maintenance_owner.py:1738)
+
+[P2] Refusing a withdrawn `voice_accept` leaves the owner prepared and the runtime suspended. I paused `voice_accept` after `voice_play` reserved the holder, delivered the withdrawal with Stop and abort delivery disabled, then released `voice_accept`. It refused the request but left the holder prepared. A fresh request can be blocked until the expiry watchdog runs. End the matching holder as aborted, revoke its lease, clear its authorization and timer, and release the suspension once disarm is verified. [maintenance_owner.py:978](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/maintenance_owner.py:978)
+
+[P3] Restarting the same `CoreLoop` instance with a generation file resets turn IDs but retains the previous boot’s `_motion_barred_through`. After a stop at turn 20, the first 20 turns of the restarted instance are barred. Scope the bar to the boot generation and refuse sends from old-generation workers. [core.py:1132](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/core.py:1132)
+
+[P3] The deployment docs describe the deadline as the final cutoff for a real answer. If `Thread.start()` stalls past the deadline and the sender publishes `stopped` before the timer publishes `unconfirmed`, core returns `stopped` as agreed. Document that the first result to resolve the reply wins. [deployment.md:1463](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/docs/deployment.md:1463)
+
+The real-path, settle, ticket, bar, core-stop, and withdrawal test files passed, as did outcome rows B14 and S19. The two additional simulator cases reproduced the P1 and P2 above. I checked lock ordering, reconnect behavior, the 64-entry bound, ordinary movement completion, and the send floor. The checkout stayed clean.
+
+SIGN-OFF: REJECTED — A withdrawal can still allow first output and can leave a refused acceptance holding the servo reservation.
