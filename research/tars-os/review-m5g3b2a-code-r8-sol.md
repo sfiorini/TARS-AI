@@ -1,0 +1,12 @@
+# M5-G3b part 2a code review R8 (Sol)
+
+Round 8 review of `756ca96`. No P0–P2 findings. Both round 7 blockers are closed. Final readback can no longer reopen an ended holder, and operator disarm during recovery records the tombstone so a delayed abort leaves the review open. I checked the operation and probe completion paths, lock order, verified-disarm listener, and reservation, lease, runtime, and session handling.
+
+- [P3] The final-readback test misses a transient overwrite in the safety-stop case. On `f1f1269`, `test_play-stop` passed because the listener restored `aborted` after completion wrote `disarm_pending`. Assert the holder state when the loop submits its completion disarm. Also call `safety_fence()` only in the stop case so the operator-disarm case runs with its original session and fence state. [test_m5g3b2a_r7_ended_holders.py:90](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/tests/test_m5g3b2a_r7_ended_holders.py:90)
+- [P3] The recovery test cannot detect missing timer cleanup. Voice start already removes the timer before the test enters recovery. I removed timer cleanup from `_retire_request_locked` in memory and the test still passed. Seed a timer double before disarm and assert both removal and cancellation. [test_m5g3b2a_r7_ended_holders.py:142](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/tests/test_m5g3b2a_r7_ended_holders.py:142)
+
+The disarm comparison table’s `operation faulted` row covers a holder without a runner. Add the post-start fault case. If disarm verifies and the request has no tombstone, a following abort returns `faulted` for a holder with a runner. If disarm cannot verify, include the error and retained reservation. [disarm-table-r7.md](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/disarm-table-r7.md) [maintenance_owner.py:2554](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/maintenance_owner.py:2554)
+
+All 24 tests in the three changed test files passed in simulation. The `test_play-disarm` case failed on `f1f1269` as expected, with `completed` overwriting `aborted`. The checkout is clean.
+
+SIGN-OFF: APPROVED — Both round 7 blockers are closed and the remaining findings concern test coverage and the comparison table.
