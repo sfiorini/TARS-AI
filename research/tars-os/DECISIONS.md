@@ -826,3 +826,15 @@ organizes and owns quality; the crew implements and reviews.
 
 ## 2026-12-23: a gesture may start only within one second
 - **Owner: "I agree 1 second is good".** A talking gesture that cannot start within one second of its sentence is dropped, not played late.
+
+## 2026-12-25 — Owner decisions after Deploy A
+
+- **Date and time (requirement):** the current system date and time MUST always be sent to the model. Reading for the
+  plan: every model request carries the robot's local date, weekday, time and time zone, read from the system clock when
+  the request is built, including the follow-up requests after a tool call and the internal memory requests. No switch turns it off.
+  It goes in the changing part of the prompt, not the cached prefix. If the clock is not yet synchronised after a cold
+  start, the time is still sent and marked as unconfirmed. A test must fail for any request without it.
+- **Order:** the owner-present movement tests come before the G4 web pages; the Stop button page is built first.
+- **Power for the movement tests:** the Pi has its own official charger; the motors run charger, battery, servos.
+- **Found in the owner's first test:** settings by voice, reminders and news/date failed; the conversation fixes are
+  proposed to come before G3b part 2c.
