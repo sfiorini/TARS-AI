@@ -1,0 +1,13 @@
+# M5-G5 C1 code review R2 (Sol)
+
+[P2] The wall-time qualifier fix can discard part of the task. “Remind me to ask who works at night at 8 PM” stored `ask who works at night` in `b4bbd92`. It now stores `ask who works`. Keep the task intact when the time comes last. Consume a qualifier only when it belongs to the time expression, and add a regression row for this sentence. [memory_rules.py:1023](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/memory_rules.py:1023)
+
+[P2] A comma still lets a compound delay set an early reminder. “Remind me in 1 hour 30, to call Bob” stores `30, to call Bob` for one hour from now. Also, “In 1 hour 30 minutes, remind me to call Bob” goes to the model instead of getting the fixed refusal. Reject punctuation between the second count and `to`, and recognize compound time-first openings as malformed reminder attempts. [memory_rules.py:841](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/memory_rules.py:841)
+
+[P2] The deployment check can still report the wrong clock state. The current Pi image writes no per-user journal, as the same guide documents. Where a per-user journal exists, grepping for any confirmation can still find one from before a later failure. Use the system journal or JSONL and check the latest clock transition from the current core invocation. [deployment.md:2004](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/docs/deployment.md:2004)
+
+[P2] JSON-escaped clock echoes still reach the provider error text. A mocked HTTP 400 with `\u005b` as the opening bracket retained the full date and time in the raised exception. Decode structured error strings before stripping and truncating them, and cover both the displayed detail and classification text in the HTTP capture test. [llm.py:593](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/llm.py:593)
+
+All four focused C1 test files passed on `3f604c0`. I verified 22 selected cases fail with the corresponding `b4bbd92` code loaded. I checked clock hang and recovery, signed replay and tool pairing, the shutdown fence, history and memory ordering, remember-note outcomes, and tool-free search requests. The checkout remained unchanged.
+
+SIGN-OFF: REJECTED — Reminder parsing can still store the wrong time or task text, the deployment check can misreport clock health, and escaped clock echoes remain in provider errors.
