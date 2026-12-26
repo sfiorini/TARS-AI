@@ -1,0 +1,9 @@
+# M5-G5 C1 code review R4 (Sol)
+
+[P2] “Remind me in 10 minutes 2-minute noodles” now gets a refusal. `022d7e8` stored “2-minute noodles” for ten minutes later, as the fix brief explicitly requires. Preserve a hyphenated duration adjective when it modifies a task noun. Add a positive regression test for this phrase and keep the refusal tests for “2 minute noodles” and “30-to call Bob.” [memory_rules.py](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/memory_rules.py:845)
+
+[P2] The detector still rejects some sentences the parser accepts. “In ١٠ minutes, remind me to stretch” parses as a ten-minute reminder, but the detector uses ASCII digits and core sends the sentence to the model before parsing. This mismatch predates round four and leaves its explicit parser-detector invariant unmet. Share the parser’s decimal-digit rule and add this case to the generated test and core outcome table. [memory_rules.py](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/memory_rules.py:859)
+
+All three focused test files passed at `f3fc0a3`. Against `022d7e8`, the new tests failed for punctuated compound delays, nonbreaking spaces, the ordinary-speech comma case, escaped slashes, and scan scaling. The 8,000-to-32,000 backslash scan went from 23.8–378.4 ms on the baseline to 0.16–0.64 ms on the fix. Disabling error-code cleanup made the HTTP capture test fail for all three providers. The deployment guide command still selects the latest clock message for the current service invocation. I reviewed it statically. The checkout stayed clean.
+
+SIGN-OFF: REJECTED — the count fix rejects a required hyphenated task, and the detector still routes some parser-accepted reminders to the model.
