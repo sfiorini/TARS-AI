@@ -1,0 +1,9 @@
+# M5-G5 plan review R4 (Sol)
+
+[P2] §1.1, §1.6 — Timestamp scrubbing needs a fallback for malformed tool arguments. Chat and Responses replay the original argument string even when the tool returns an invalid-JSON error. If the model omits the closing `}` from an argument containing an escaped `\u005b` timestamp header, decoding at send time can abort the follow-up. Passing the original through can replay the stale header. Replace undecodable arguments with `{}` in the outgoing copy, preserve the call ID and paired error result, and add a malformed-argument midnight capture for both providers. [Tool validation](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-docs/src/tarsos/llm.py:1068)
+
+[P2] §1.3, §1.6 — The reminder guard needs a single admission point. If the worker checks the live turn, a tap replaces it, and then the clock check succeeds, the guard can pass using a stale turn check. The table covers replacement on either side of the guard but leaves this interleaving open. Check the cached clock state first, then use one read of the published live-turn snapshot to decide admission immediately before insert. Test replacement between those checks and require no row. [Live-turn snapshot](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-docs/src/tarsos/core.py:2360)
+
+I checked both round-three reports against `cd51b74`, the relevant code, and existing tests. The revised plan covers both reviewers’ day-word examples, missing-store and post-commit fact status, signed reasoning blocks, and speaker attribution. I verified the JSON edge case with a local probe. No test suite ran and no files changed.
+
+SIGN-OFF: REJECTED — malformed tool replay needs a fallback, and reminder admission needs a single turn-liveness check that defines the cutoff.
