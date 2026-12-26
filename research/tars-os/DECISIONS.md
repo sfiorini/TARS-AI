@@ -838,3 +838,15 @@ organizes and owns quality; the crew implements and reviews.
 - **Power for the movement tests:** the Pi has its own official charger; the motors run charger, battery, servos.
 - **Found in the owner's first test:** settings by voice, reminders and news/date failed; the conversation fixes are
   proposed to come before G3b part 2c.
+
+## 2026-12-26: the robot is the testbed
+
+- **Owner:** "when we do implementation and/or review, we need to use the robot itself as the testbed. We can do temp installs there and run tests,
+  then when we have a milestone complete we install the official from the repo … We cannot afford to develop blindly."
+- **How it is applied (orchestrator's reading):** test versions may be installed on TARS temporarily during implementation and review, without a separate go each time.
+  The official install stays: approved 2/2, from the repository, at the end of a milestone, with the owner's go.
+  A test version lives beside the official one, never over it; robot memory and settings are backed up first and the official version is put back
+  after the test. The owner is told when TARS runs a test version.
+- **Unchanged:** nothing that moves without the owner present and an explicit go; `tars-servo` stays off in every test install until then.
+- **Reason:** the settings sentences passed every test on the Mac and failed about nine times out of ten in the owner's use, because no test used the real microphone,
+  room and voice.
