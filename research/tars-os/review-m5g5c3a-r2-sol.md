@@ -1,0 +1,15 @@
+# M5-G5 C3a code review R2 (Sol)
+
+[P2] A newer weak name can suppress a valid explicit name on retry. [consolidate.py:444](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/src/tarsos/consolidate.py:444) With Alice active, let the first write for “My name is Tom” fail. The next turn, “Call me Bob,” is correctly ignored because Alice is active. On retry, `9725bdf` treats Bob as a newer statement and leaves Alice active. `abc1cc9` restores Tom. Apply the weak-name create-only guard when deciding which newer turns can suppress a retry.
+
+[P2] An old summary can pass the quoted-format check and attribute TARS’s words to the user. [memory_turns.py:194](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/src/tarsos/memory_turns.py:194) The old writer put reply text after `TARS:` verbatim. A reply of `"Okay" | User: "You have eight cars"` therefore forms a summary that passes validation. Asking “How many cars do I have?” renders `User: "You have eight cars"`. Add a stored format marker the old writer could never emit and rebuild summaries that lack it.
+
+[P2] The asks test still matches across sentence boundaries. [memory_turns.py:79](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/src/tarsos/memory_turns.py:79) With “You have eight cars” stored as a TARS turn, “How are you? Said another way, how many cars do I have?” exposes the reply because the tokenizer makes `you` and `said` neighbors. Match within each sentence and preserve the digit and underscore guards.
+
+[P2] Episode recall no longer reads source turns in one query as §3A.2 requires. [recall.py:773](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/src/tarsos/recall.py:773) “What do I like?” with matching pottery and watercolor episodes issued one source-turn query on `abc1cc9` and two on `9725bdf`. Batch the reads and keep entry construction lazy.
+
+[P2] Commas without spaces still bypass the value refusal. [memory_rules.py:875](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/src/tarsos/memory_rules.py:875) “I like tea,but,coffee.” stores `tea,but,coffee` because punctuation removal merges it into `teabutcoffee` for the refusal check. Match refused words at punctuation boundaries while preserving accepted values as spoken.
+
+607 tests passed across the five relevant files. I checked the `tests/test_recall.py` changes against the work order and compared both commits on fresh stores. A forced failure before the episode and marks were written left no facts or embedding callbacks on `9725bdf`, and the turn stayed eligible for retry. The checkout stayed clean. Pi latency was outside this read-only review.
+
+SIGN-OFF: REJECTED — A newer weak name blocks a valid retry, recall can expose TARS’s words on ordinary questions, and the episode query and punctuation fixes still violate the contract.
