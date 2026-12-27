@@ -1,0 +1,13 @@
+# M5-G5 C2a code review R2 (Sol)
+
+[P2] “Okay” loses its confirmation meaning when followed by only a name or value. After “Turn your tumor down,” an UNKNOWN speaker’s “Okay, humor” is admitted but gets “What number should humor be?” and humor stays unchanged. After “Did you mean humor 4 percent?”, “Okay, 4” repeats the question without saving. Preserve the yes prefix for name-only and value-only answers, then check them against the held question. [settings_dialog.py:416](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/src/tarsos/settings_dialog.py:416)
+
+[P2] Signed answers can still save an unsigned value. With “What number should humor be?” pending, transcripts of “−50” (Unicode minus) and “No, - fifty” both pass the UNKNOWN gate and save 50. Preserve signs before tokenization, including signs attached to number words, and reject the signed span in both the gate and the exact grammar. [settings_dialog.py:37](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/src/tarsos/settings_dialog.py:37)
+
+[P2] The open `before` tail hides negation. With no question pending and humor at 60, “Set your humor before the meeting, not now” asks “Did you mean humor 40 percent?” and a following “yes” saves 40. Check for negation on the normalized words before collapsing the tail into a single item. [settings_dialog.py:519](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/src/tarsos/settings_dialog.py:519)
+
+[P3] The outcome table checks stop calls and movement calls in separate lists. Row P01, “Set your humor to seventy five percent,” would still pass with a trace that put movement before stop. Compare the combined trace against the expected order for each delivered turn. [test_m5g5c2a_outcomes.py:605](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/tests/test_m5g5c2a_outcomes.py:605)
+
+The targeted outcomes, reducer, settings, persona, Parakeet and part 2c core tests passed, including digital silence with the real Parakeet model. On `6d6bc53`, 41 selected regression cases failed. I reproduced all three blocking findings through the gate and core with a temporary store. The merge retained both sides of the `core.py` conflict, `git diff --check` passed, and the checkout stayed clean. I did not run the full suite or test on the robot.
+
+SIGN-OFF: REJECTED — Valid confirmations are still lost, signed answers can save unsigned values, and a negated sentence can propose an invented 40.
