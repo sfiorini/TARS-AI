@@ -1,0 +1,7 @@
+# M5-G5 C2b plan review R5 (Sol)
+
+[P2] A cancellation question can still leave the date ambiguous across midnight. The new rule requires time-only wording for a reminder due on the parse date when the request has no day filter. Say “Cancel my next reminder” just before midnight with two pending “check the oven” reminders, one at 11:59 PM that night and one at 11:59 PM the next night. The poller defers the first while the turn is open. If the question plays after midnight, “Cancel the reminder at 11:59 PM: check the oven?” can sound like the reminder due later that day. A yes cancels the prior day’s reminder. Proposed text “Every single-reminder cancellation question and success reply names the captured reminder’s weekday, date and time.” Add this case beside the day-filtered midnight test. [Plan line 329](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2b/docs/plans/2026-12-25-m5-g5-conversation.md:329)
+
+I checked the round-five diff, both round-four reports, the outcome table, and the relevant C2a parser, formatter and question rules. The round-four day-filtered P2 is closed and has a regression row. The revised “remind me about/of” fallback covers both round-four routing cases without changing what gets stored. The review was read-only. I ran no tests.
+
+SIGN-OFF: REJECTED — A single-reminder cancellation without a day filter can still leave the target date ambiguous across midnight.
