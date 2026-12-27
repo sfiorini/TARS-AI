@@ -1,0 +1,15 @@
+# M5-G5 C2b plan review R2 (Sol)
+
+Reviewed `c2476f1` against both round-one reports, §§1.3–1.6 and 1A, and the approved C2a code at `23dfcd6`. I checked the gate, write fence, store scope, recording, and test order, and ran three read-only probes of the current parser. I treated UNKNOWN-speaker confirmation and identical-row replacement as the two written decisions. Five P2 findings remain.
+
+[P2] Lines 146 and 343–386 give different outcomes for the same reminder. At 8 AM, “Remind me to call Bob for tomorrow at 9:00” stores a reminder for 9 AM today in C2a, as line 146 requires. The new rule treats “for tomorrow at 9:00” as task text and stores nothing. Proposed text “In C2b, both ‘tomorrow’ after for/about/of and an immediately following time belong to the task. Without a separate scheduling clause, use the fixed no-reminder reply. This supersedes the §1.6 row at line 146.”
+
+[P2] Lines 99 and 343–346 leave the invalid-time fallback unresolved. “Remind me about the oven tomorrow at 8” has an explicit but invalid time. The inherited `reminder_question` check sends it to the model, while the new time rules and table support a fixed no-reminder reply. Proposed text “If an explicit scheduling clause is invalid, give the fixed no-reminder reply before checking the §1.3 question fallback. Ordinary recall questions without a scheduling clause still go to the model.”
+
+[P2] Line 327 can steer the user to an unrelated reminder. If the next reminder is at 7 PM and two other reminders are at 8, “Cancel the 8 o’clock reminder” can suggest “Cancel my next reminder.” Following that instruction selects the 7 PM row. Proposed text “Suggest a selector only if it uniquely identifies one of the matches. Otherwise say that more than one reminder matches and open no question.”
+
+[P2] Lines 322 and 327 omit the selected date from a bulk confirmation. With two reminders today and two tomorrow, a recognition error that swaps “today” for “tomorrow” yields the same “Cancel all 2 reminders?” A yes can cancel the wrong day’s reminders. Proposed text “Name the selected day in a date-filtered bulk confirmation, for example ‘Cancel both reminders for tomorrow?’”
+
+[P2] Lines 350–351 and 377 leave the model with conflicting instructions about reminder evidence. C2a’s prospective recall can inject pending rows into the model request, so “it cannot see the reminders” is inaccurate. “Did you cancel my reminder?” also needs to report a recorded outcome, while line 350 broadly says never to say one was cancelled. Proposed text “For an unhandled current read or cancel request, say the requested operation did not run. Treat prospective recall as context and give the example command for a fresh read. For a question about a previous cancellation, report the recorded fixed outcome when it identifies the request. Never claim the model performed a cancellation.”
+
+SIGN-OFF: REJECTED — The plan still permits confirmation of the wrong reminder set and gives conflicting rules for scheduling and reporting outcomes.
