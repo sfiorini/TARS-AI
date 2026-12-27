@@ -1,0 +1,11 @@
+# Character page code review R4 (Sol)
+
+[P2] Defaults can still hide a voice conflict after a lost save. I reproduced this by saving Humor 60, losing the reply, and letting the first reread fail. I then pressed Defaults, which drafted Honesty 95 over the last-seen 85. Read again found Humor 60 and Honesty 70. The page said “Saved.” and the next Save submitted Honesty 95 against the fresh revision without a conflict warning. Record the drafts changed by Defaults in the lost save’s owner set and cover this path in the walk. [character_logic.js:539](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/src/tarsos/static/shell/character_logic.js:539)
+
+[P3] Some table rows pass without performing their final successful read. After a Save 503 and a tab read 503, the driver presses Read again while the page has no conflict or lost save. That produces no GET, and the expected text still matches because the save outcome already contains the 503 sentence. Trigger a tab read when Read again is unavailable, assert that it emits a GET, and check the message immediately after the Save as well. [test_m5g4_character_page.py:2145](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/tests/test_m5g4_character_page.py:2145)
+
+[P3] The stalled-body test exercises `readAnswer` in isolation. The source check would still pass if `call()` dispatched the result twice or failed to release the request. Add a fake-fetch test through `call()` that verifies one dispatch, abort before the follow-up, and timeout for a stalled 200. [test_m5g4_character_page.py:2257](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/tests/test_m5g4_character_page.py:2257)
+
+Character passed 365 tests and Stop passed 88. I checked direct edits during PATCH, token replacement, sentence deduplication, failed follow-up messages, and Forget token. Existing assertions were preserved or tightened. The Stop page and its shared assets are outside the diff, and the checkout is clean.
+
+SIGN-OFF: REJECTED — Defaults can hide a voice conflict while a lost save is being resolved.
