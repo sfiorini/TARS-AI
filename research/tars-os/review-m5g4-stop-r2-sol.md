@@ -1,0 +1,11 @@
+# M5-G4 Stop page code review R2 (Sol)
+
+[P2] A backward clock adjustment can make an expired Stop look successful. In Chromium, I held the response for 5.2 seconds and simulated the system clock stepping backward by 10 seconds. The page showed “Stopped.” The deadline uses `Date.now()` for both timestamps. Use monotonic elapsed time alongside a sleep-aware check, and add a regression test for a backward clock step. [live.js](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/static/shell/live.js:63)
+
+[P2] Trimming bypasses the printable ASCII requirement. In Chromium, pasting a token with a trailing nonbreaking space and clicking **Use token** stored the shortened token and showed “Ready.” Pasting it again and pressing **Stop** sent a POST. Validate the raw field value before trimming or falling back to a stored token. Cover Unicode whitespace at both ends in the two input paths. [live.js](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/static/shell/live.js:102)
+
+[P3] An unmatched touch mark can still swallow an unrelated click. In the event harness, a second touch sent a POST and ended without a click. The next click with `detail: 1` and no `pointerId` was silently dropped. I did not reproduce that click sequence with native browser input. Suppress clicks only when their pointer ID matches the press that sent, and let unidentifiable clicks send. [live.js](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-plan/src/tarsos/static/shell/live.js:136)
+
+Verification at `b9c9664` passed 73 Stop page, 12 Stop endpoint, 142 Memory API, and 40 Studio API tests. The current Stop page suite had 24 failures against `944435e` in a disposable copy. Chromium sent two requests for two touch points, one for the following pointerless activation, and one when Shift was pressed between mouse-down and mouse-up. No checkout changes or robot access.
+
+SIGN-OFF: REJECTED — A backward clock step can display success after the Stop deadline, and pasted Unicode whitespace bypasses token validation.
