@@ -1,0 +1,11 @@
+# C2a R6 Sol
+
+[P2] The startup checklist still starts audio after a failed model check. Pasting the block into a normal shell on a fresh or restored robot runs `enable --now tars-audio.service` even if the model directory is missing or a checksum fails. Audio can stay active with transcription disabled, and the block can still exit successfully. Make a successful checksum a shell prerequisite for starting audio. I reproduced the fall-through with stubbed commands. [docs/deployment.md:234](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/docs/deployment.md:234)
+
+[P2] The startup check accepts Whisper as proof of the Parakeet switch. On an already-running robot, `enable --now` can leave the current Whisper process running, and the generic `grep` matches its ready line. A missing ready line also lets the block continue. Restart audio when deploying the changed unit, then require `STT provider ready: sherpa-parakeet` from that invocation before continuing. [docs/deployment.md:236](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/docs/deployment.md:236)
+
+[P3] The new instruction to check Parakeet before every restart conflicts with the Whisper rollback. If damaged Parakeet files prompted the rollback, the blanket instruction tells the operator to stop before restarting with Whisper. Scope the checksum requirement in the guide and unit comment to starts using Parakeet. [docs/deployment.md:445](/private/tmp/claude-501/-Users-stefano-Projects-TARS-AI/62496bf4-24ae-4530-b94f-e0d614b60a22/scratchpad/wt-c2a/docs/deployment.md:445)
+
+The shipped unit selects the registered Parakeet provider exactly once, and the code default remains Whisper. The rollback now edits the installed unit and reloads systemd. The documented `rsync --delete` commands preserve the model, the memory-cap wording is corrected, and the older test now asserts the exact intended setting. Both focused files passed, 41 tests total. The `STATE.md` model inventory and deploy checks remain part of the orchestrator’s update on main. No robot or service calls were made.
+
+SIGN-OFF: REJECTED — The startup checklist can continue with transcription disabled or with Whisper still running.
